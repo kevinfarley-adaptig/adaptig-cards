@@ -563,7 +563,9 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
 .mobile-menu[hidden] { display: none; }
 .mobile-menu .wrap { display: grid; min-height: 0; gap: 0; justify-content: stretch; align-items: stretch; padding-top: 4px; padding-bottom: 10px; }
 .mobile-menu a { display: flex; align-items: baseline; gap: 14px; padding: 10px 0; font-family: var(--display); font-weight: 800; font-size: 20px; letter-spacing: -.02em; text-decoration: none; border-bottom: 1px solid var(--rule); }
-.mobile-menu a:last-child { border-bottom: 0; }
+.mobile-menu .mm-rest { display: grid; justify-items: start; gap: 0; padding: 14px 0 4px; }
+.mobile-menu .mm-rest span { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--board); margin-bottom: 2px; }
+.mobile-menu .mm-rest a { display: inline; padding: 5px 0; border-bottom: 0; font-family: inherit; font-weight: 500; font-size: 15px; letter-spacing: 0; color: var(--ink); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 4px; }
 .mobile-menu a b { font-weight: 700; font-size: 12px; letter-spacing: .1em; color: var(--board); width: 20px; }
 .mobile-menu a:active { background: var(--marker); }
 .name, .top .btn-small { white-space: nowrap; }
@@ -585,13 +587,13 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
       <a href="#work">The programme</a>
       <a href="#check">Two-minute check</a>
       <a href="#results">Results</a>
-      <a href="#writing">Writing</a>
+      <a href="#story">My story</a>
       <a href="#teachers">For teachers</a>
-      <div class="more"><button type="button" class="more-btn" aria-expanded="false" aria-controls="moreMenu">More</button><div class="more-menu" id="moreMenu"><a href="#views">What I've learned</a><a href="#story">My story</a><a href="#adaptig">Adaptig</a><a href="#faq">Questions</a><a href="#ngos">For NGOs and charities</a><a href="#contact">Get in touch</a></div></div>
+      <div class="more"><button type="button" class="more-btn" aria-expanded="false" aria-controls="moreMenu">More</button><div class="more-menu" id="moreMenu"><a href="#views">What I tell every school</a><a href="#adaptig">Who we are</a><a href="#writing">Articles for school leaders</a><a href="#faq">Questions school leaders ask</a><a href="#ngos">For NGOs and charities</a><a href="#contact">Get in touch</a></div></div>
     </nav>
     <div class="top-actions"><a class="btn btn-solid btn-small" href="https://ro.am/kevin.farley/">Book a call</a><button type="button" class="menu-btn" aria-expanded="false" aria-controls="mobileMenu"><span class="menu-ico" aria-hidden="true"><i></i><i></i><i></i></span><span class="menu-word">Menu</span></button></div>
   </div>
-  <nav class="mobile-menu" id="mobileMenu" aria-label="All sections" hidden><div class="wrap"><a href="#work" style="--i:0"><b>01</b>The programme</a><a href="#check" style="--i:1"><b>02</b>Two-minute check</a><a href="#results" style="--i:2"><b>03</b>Results</a><a href="#views" style="--i:3"><b>04</b>What I've learned</a><a href="#story" style="--i:4"><b>05</b>My story</a><a href="#adaptig" style="--i:5"><b>06</b>Adaptig</a><a href="#writing" style="--i:6"><b>07</b>Writing</a><a href="#teachers" style="--i:7"><b>08</b>For teachers</a><a href="#faq" style="--i:8"><b>09</b>Questions</a><a href="#ngos" style="--i:9"><b>10</b>For NGOs and charities</a><a href="#contact" style="--i:10"><b>11</b>Get in touch</a></div></nav>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Sections" hidden><div class="wrap"><a href="#work" style="--i:0"><b>01</b>The programme</a><a href="#check" style="--i:1"><b>02</b>Two-minute check</a><a href="#results" style="--i:2"><b>03</b>Results</a><a href="#story" style="--i:3"><b>04</b>My story</a><a href="#teachers" style="--i:4"><b>05</b>For teachers</a><a href="#contact" style="--i:5"><b>06</b>Get in touch</a><div class="mm-rest" style="--i:6"><span>Also on this page</span><a href="#views">What I tell every school</a><a href="#adaptig">Who we are</a><a href="#writing">Articles for school leaders</a><a href="#faq">Questions school leaders ask</a><a href="#ngos">For NGOs and charities</a></div></div></nav>
   <div class="readbar" aria-hidden="true"></div>
 </header>
 
@@ -1161,7 +1163,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
 <section class="adaptig" id="adaptig">
   <div class="wrap adaptig-grid">
     <div>
-      <p class="eyebrow">Adaptig</p>
+      <p class="eyebrow">Who we are</p>
       <h2>Bigger programmes run through Adaptig</h2>
       <p>I lead education at Adaptig, an AI training company headquartered in Hong Kong. The foundation, the plans and the build are Adaptig's Spark, Shape and Shift, delivered by Adaptig's trainers with me.</p>
       <a class="btn" href="https://adaptig.ai">Visit adaptig.ai</a>
@@ -1178,8 +1180,8 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
 <section id="writing">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">Writing</p>
-      <h2>Notes for school leaders</h2>
+      <p class="eyebrow">Articles for school leaders</p>
+      <h2>Adoption, policy and the school office</h2>
     </div>
     <div class="posts">
       <a class="post" href="articles/how-can-my-school-adopt-ai.html">
