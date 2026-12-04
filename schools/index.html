@@ -120,6 +120,12 @@ h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1;letter-spacing
 .js .scene.live .said2 p:last-child{opacity:var(--b,0)}
 .scene:not(.live) .said2 p{grid-area:auto}
 .scene:not(.live) .said2{gap:14px}
+/* the cue that says keep scrolling, only while the scene is pinned */
+.cue{display:none}
+.js .scene.live .cue{display:inline-flex;align-items:center;gap:10px;position:absolute;left:14px;bottom:calc(20px + env(safe-area-inset-bottom));height:46px;font-family:var(--display);font-weight:800;font-size:17px;line-height:1;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:0 18px 0 6px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cue i{width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;overflow:hidden;flex:none}
+.cue svg{width:16px;height:16px;animation:fall 1.3s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes fall{0%{transform:translateY(-24px)}60%,100%{transform:translateY(24px)}}
 
 /* 3. proof */
 .proof{background:var(--ink);color:var(--paper);padding:72px 0 64px;border-radius:36px 36px 0 0;position:relative;z-index:1}
@@ -158,9 +164,6 @@ h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1;letter-spacing
 .fill.af{width:17.24%}
 .js .time:not(.in) .fill.af{width:100%}
 .time .cap{font-size:17px;line-height:1.35;color:#ebe7dc;font-weight:500;margin-top:14px}
-.voices{margin-top:26px;display:grid;gap:12px}
-.voices blockquote{font-family:var(--display);font-weight:700;font-size:clamp(24px,6.4vw,34px);line-height:1.1;letter-spacing:-.02em}
-.voices p{font-size:15px;color:#bdbab0;margin-top:6px}
 
 /* 4. how it works */
 .how{background:var(--ink);position:relative;z-index:1}
@@ -199,13 +202,32 @@ h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1;letter-spacing
 .together b{color:var(--orange);font-weight:800}
 
 /* 6. what teachers and students say */
-.say{padding:56px 0 72px}
-.quotes{margin-top:26px;display:grid;gap:14px}
-.q{background:var(--paper-deep);border-radius:30px;padding:26px 24px 28px;position:relative;overflow:hidden}
-.q::before{content:"\201C";position:absolute;right:14px;top:-34px;font-family:var(--display);font-weight:800;font-size:190px;line-height:1;color:rgba(33,33,36,.07)}
-.q .for{font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#1f7a54}
-.q .for span{display:block;font-weight:600;letter-spacing:0;text-transform:none;color:var(--ink-soft);font-size:15px;margin-top:2px}
-.q blockquote{font-family:var(--display);font-weight:700;font-size:clamp(24px,6.3vw,32px);line-height:1.14;letter-spacing:-.02em;margin-top:14px;position:relative}
+.say{background:var(--ink);color:var(--paper);padding:54px 0 96px;margin-bottom:-36px;border-radius:36px 36px 0 0}
+.say h2{max-width:14ch}
+.lanes{margin-top:30px;display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.lane{min-width:0}
+.lane-for{max-width:1040px;margin:0 auto 12px;padding:0 22px;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.01em;line-height:1.1}
+.lane-for::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--c);align-self:center;flex:none}
+.lane-for span{font-family:var(--body);font-weight:500;font-size:15px;letter-spacing:0;color:#bdbab0}
+.l1{--c:var(--t-green)}.l2{--c:var(--sky)}.l3{--c:var(--t-orange)}
+/* without motion a lane is a row you swipe sideways */
+.belt{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;scroll-snap-type:x proximity}
+.belt::-webkit-scrollbar{display:none}
+.belt ul{list-style:none;margin:0;padding:0 22px;display:flex;gap:12px;width:max-content}
+.belt li{flex:none;width:min(78vw,330px);background:var(--c);color:var(--ink);border-radius:26px;padding:18px 20px 22px;scroll-snap-align:center;display:flex}
+.belt blockquote{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(18px,4.7vw,22px);line-height:1.18;letter-spacing:-.015em}
+.l3 .belt li{width:auto;max-width:min(78vw,330px);align-items:center}
+.l3 .belt blockquote{font-size:clamp(23px,6.2vw,28px);font-weight:800;white-space:nowrap}
+/* with motion the lanes drift in opposite directions and slide a little further as the page scrolls */
+.say.run .belt{overflow:visible;scroll-snap-type:none}
+.say.run .slide{display:flex;width:max-content;will-change:transform;transform:translate3d(calc(var(--p,0) * -170px),0,0)}
+.say.run .l2 .slide{transform:translate3d(calc((1 - var(--p,0)) * -170px),0,0)}
+.say.run .loop{display:flex;width:max-content;animation:belt var(--t,60s) linear infinite}
+.say.run .l2 .loop{animation-direction:reverse}
+.say.run .belt ul{padding:0 12px 0 0}
+.say.run .hold .loop{animation-play-state:paused}
+@media (hover:hover){.say.run .belt:hover .loop{animation-play-state:paused}}
+@keyframes belt{to{transform:translate3d(-50%,0,0)}}
 
 /* 7. talk to Kevin */
 .talk{background:var(--orange);color:var(--ink);padding:96px 0 44px;border-radius:36px 36px 0 0;position:relative;overflow:hidden}
@@ -232,7 +254,7 @@ h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1;letter-spacing
 .talk .deco{position:absolute;right:-48px;top:-48px;width:140px;opacity:.9;animation:spin 50s linear infinite}
 
 /* floating bar */
-.dock{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;display:flex;justify-content:center;pointer-events:none;transform:translateY(140%);transition:transform .45s var(--ease)}
+.dock{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;display:flex;justify-content:flex-end;pointer-events:none;transform:translateY(140%);transition:transform .45s var(--ease)}
 .dock.on{transform:none}
 .dock a{pointer-events:auto;display:flex;align-items:center;gap:12px;text-decoration:none;background:var(--orange);color:var(--ink);font-family:var(--display);font-weight:800;font-size:18px;border-radius:999px;padding:8px 22px 8px 8px;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
 .dock img{width:42px;height:42px;border-radius:50%;object-fit:cover;object-position:50% 30%;border:2px solid var(--ink)}
@@ -249,8 +271,10 @@ h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1;letter-spacing
   .quotes{grid-template-columns:1fr 1fr}
   .ways{grid-template-columns:1fr 1fr}
   .way.first{grid-column:1/-1}
-  .voices{grid-template-columns:1fr 1fr}
   .stage{--s:min(44vh,400px)}
+  .js .scene.live .cue{left:50%;transform:translateX(-50%);bottom:26px;height:52px;font-size:19px;padding:0 22px 0 7px}
+  .cue i{width:36px;height:36px}
+  .dock{left:24px;right:24px;bottom:20px}
   .proof h2{max-width:none}
 }
 @media (prefers-reduced-motion:reduce){
@@ -315,6 +339,7 @@ h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1;letter-spacing
       <div class="badge"><img src="a/asterisk-orange.png" alt=""></div>
     </div>
     <p class="one" aria-hidden="true">One approach. The whole school.</p>
+    <button class="cue" id="cue" type="button" aria-label="Keep scrolling"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg></i>Scroll</button>
   </div>
 </section>
 
@@ -354,10 +379,6 @@ h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1;letter-spacing
           <p class="cap">average time saving on a task they chose: 58 minutes down to 10 (staff estimates)</p>
         </div>
       </article>
-    </div>
-    <div class="voices">
-      <figure class="rv"><blockquote>"Very effective, not too rushed."</blockquote></figure>
-      <figure class="rv" style="--d:.12s"><blockquote>"Kevin was very knowledgeable."</blockquote><p>Staff at the Australian International School Hong Kong</p></figure>
     </div>
   </div>
 </section>
@@ -429,16 +450,46 @@ h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1;letter-spacing
 <!-- 6. Teachers and students -->
 <section class="say" id="say">
   <div class="wrap">
-    <h2 class="rv">What teachers and students say</h2>
-    <div class="quotes">
-      <figure class="q rv">
-        <p class="for">What teachers say <span>after one of Kevin's AI workshops</span></p>
-        <blockquote>"This really helped me to teach students to use AI to LEARN rather than just use it to do their homework."</blockquote>
-      </figure>
-      <figure class="q rv" style="--d:.1s">
-        <p class="for">What students say <span>after one of Kevin's AI workshops</span></p>
-        <blockquote>"Be active in using AI and don't use it lazily. People that use AI are going to replace people that don't."</blockquote>
-      </figure>
+    <h2 class="rv">What teachers, students and staff say</h2>
+  </div>
+  <div class="lanes">
+    <div class="lane l1">
+      <p class="lane-for rv">Teachers <span>after Kevin's AI workshops for teachers</span></p>
+      <div class="belt"><div class="slide"><div class="loop">
+        <ul>
+          <li><blockquote>"We really have to embrace AI as teachers, and we should be ready to discuss this with the whole department and the students."</blockquote></li>
+          <li><blockquote>"This really helped me to teach students to use AI to LEARN rather than just use it to do their homework."</blockquote></li>
+          <li><blockquote>"More workshops need to be as practical as this one was."</blockquote></li>
+          <li><blockquote>"The prompts were so awesome and it gave me a whole new way to think about AI."</blockquote></li>
+          <li><blockquote>"I got tons of brilliant ideas from this workshop! Can't wait to utilize them in my class."</blockquote></li>
+          <li><blockquote>"Thank you for showing us how to effectively use AI to make teaching more interesting and easier."</blockquote></li>
+          <li><blockquote>"The most important reminder was how to take advantage of AI to learn efficiently without sacrificing thinking."</blockquote></li>
+        </ul>
+      </div></div></div>
+    </div>
+    <div class="lane l2">
+      <p class="lane-for rv">Students <span>after Kevin's AI workshops for students</span></p>
+      <div class="belt"><div class="slide"><div class="loop">
+        <ul>
+          <li><blockquote>"At school they don't really teach us how to use it. They just teach us mostly to not use it to cheat."</blockquote></li>
+          <li><blockquote>"I actually find ways in which I can use AI that help me make work faster without removing the thinking process, which I find extremely satisfying."</blockquote></li>
+          <li><blockquote>"Use AI to help learn more and better. Use AI as an assistant, not as a director."</blockquote></li>
+          <li><blockquote>"He was very engaging, and we could all share what we thought. A nice balance between nice and firm."</blockquote></li>
+          <li><blockquote>"Be active in using AI and don't use it lazily. People that use AI are going to replace people that don't."</blockquote></li>
+          <li><blockquote>"At school we basically just learned how to write simple prompts. Through this class we learned how to write a clear prompt."</blockquote></li>
+        </ul>
+      </div></div></div>
+    </div>
+    <div class="lane l3">
+      <p class="lane-for rv">School staff <span>Australian International School Hong Kong</span></p>
+      <div class="belt"><div class="slide"><div class="loop">
+        <ul>
+          <li><blockquote>"Very effective, not too rushed."</blockquote></li>
+          <li><blockquote>"Kevin was very knowledgeable."</blockquote></li>
+          <li><blockquote>"Overall very satisfied."</blockquote></li>
+          <li><blockquote>"It was great!"</blockquote></li>
+        </ul>
+      </div></div></div>
     </div>
   </div>
 </section>
@@ -545,6 +596,7 @@ h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1;letter-spacing
         scene.style.setProperty('--b',clamp((p-.56)/.12).toFixed(3));
       }
     }
+    if(!calm&&say){var sr=say.getBoundingClientRect();if(sr.top<vh&&sr.bottom>0)say.style.setProperty('--p',clamp((vh-sr.top)/(vh+sr.height)).toFixed(4))}
     var past=hero.getBoundingClientRect().bottom<vh*.35, atTalk=talk.getBoundingClientRect().top<vh*.75;
     dock.classList.toggle('on',past&&!atTalk);
   }
@@ -552,6 +604,59 @@ h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1;letter-spacing
   w.addEventListener('scroll',onScroll,{passive:true});
   w.addEventListener('resize',onScroll);
   frame();
+
+  /* never rest half way between two scenes: when scrolling stops with a join on screen,
+     finish the move in the direction of travel. Scenes taller than the screen scroll freely inside. */
+  if(!calm){
+    var scenes=[].slice.call(d.querySelectorAll('.hero,.scene,.proof,.how,.who,.say,.talk'));
+    var lastY=w.pageYOffset, dir=1, timer=0, touching=false, busy=0;
+    function settle(){
+      timer=0;
+      if(touching)return;
+      if(Date.now()<busy){timer=setTimeout(settle,busy-Date.now()+20);return}
+      var y=w.pageYOffset, vh=w.innerHeight, max=root.scrollHeight-vh, prev=0, next=max, ok=y>=max-2, i, s, top, end;
+      for(i=0;i<scenes.length&&!ok;i++){
+        s=scenes[i]; top=Math.min(s.offsetTop,max); end=s.offsetTop+s.offsetHeight-vh;
+        if(Math.abs(y-top)<=2||(y>=top&&y<=end+2)){ok=true;break}
+        if(top<y&&top>prev)prev=top;
+        if(end>top&&end<y&&end>prev)prev=end;
+        if(top>y&&top<next)next=top;
+      }
+      if(ok)return;
+      var near=vh*.08, to=dir>0?(y-prev<near?prev:next):(next-y<near?next:prev);
+      if(Math.abs(to-y)<2)return;
+      busy=Date.now()+700;
+      w.scrollTo({top:to,behavior:'smooth'});
+    }
+    function wait(ms){clearTimeout(timer);timer=setTimeout(settle,ms)}
+    function hands(){busy=0}
+    w.addEventListener('scroll',function(){var y=w.pageYOffset;if(y!==lastY){dir=y>lastY?1:-1;lastY=y}wait(150)},{passive:true});
+    w.addEventListener('wheel',hands,{passive:true});
+    w.addEventListener('keydown',hands);
+    w.addEventListener('touchstart',function(){touching=true;busy=0;clearTimeout(timer)},{passive:true});
+    w.addEventListener('touchend',function(){touching=false;wait(180)},{passive:true});
+    w.addEventListener('touchcancel',function(){touching=false;wait(180)},{passive:true});
+  }
+
+  /* the quotes scene: each lane is doubled so it loops, drifts on its own, and slides with the scroll */
+  var say=d.getElementById('say');
+  if(!calm&&say){
+    [].forEach.call(say.querySelectorAll('.loop'),function(loop){
+      var ul=loop.querySelector('ul'), own=[].slice.call(ul.children), n=0;
+      say.classList.add('run');
+      while(ul.scrollWidth<w.innerWidth+260&&n++<8)own.forEach(function(li){var c=li.cloneNode(true);c.setAttribute('aria-hidden','true');ul.appendChild(c)});
+      var twin=ul.cloneNode(true);twin.setAttribute('aria-hidden','true');loop.appendChild(twin);
+      loop.style.setProperty('--t',Math.round(ul.scrollWidth/26)+'s');
+      var belt=loop.parentNode.parentNode, timer2=0;
+      function go(){timer2=setTimeout(function(){belt.classList.remove('hold')},1400)}
+      belt.addEventListener('pointerdown',function(){clearTimeout(timer2);belt.classList.add('hold')});
+      belt.addEventListener('pointerup',go);belt.addEventListener('pointercancel',go);belt.addEventListener('pointerleave',go);
+    });
+  }
+
+  /* the scroll cue also moves the page on when tapped */
+  var cue=d.getElementById('cue');
+  if(cue)cue.addEventListener('click',function(){w.scrollBy({top:w.innerHeight*.75,behavior:'smooth'})});
 
   /* forward this page */
   var share=d.getElementById('share'), label=d.getElementById('share-label');
