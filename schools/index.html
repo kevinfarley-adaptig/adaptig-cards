@@ -36,7 +36,7 @@
   color-scheme:light;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html{-webkit-text-size-adjust:100%}
 .hero,.proof,.how,.who,.say,.talk{overflow-x:clip}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.5;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 img{max-width:100%;height:auto;display:block}
@@ -842,7 +842,27 @@ h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1;letter-spacing
       else cards.forEach(function(c,i){var m=c.offsetLeft-reel.offsetLeft+c.offsetWidth/2, dd=Math.abs(m-mid);if(dd<bd){bd=dd;best=i}});
       if(best!==cur)show(best);
     }
-    function go(i){i=Math.max(0,Math.min(cards.length-1,i));reel.scrollTo({left:leftOf(i),behavior:calm?'auto':'smooth'})}
+    /* arrows and jump buttons: the row's own snapping is off while it moves, for the same iPhone reason as glide() */
+    var reelTimer=0;
+    function reelEnd(){clearInterval(reelTimer);reelTimer=0;reel.style.scrollSnapType=''}
+    function go(i){
+      i=Math.max(0,Math.min(cards.length-1,i));
+      var x=leftOf(i);
+      clearInterval(reelTimer);
+      reel.style.scrollSnapType='none';
+      if(calm){reel.scrollLeft=x;reelEnd();return}
+      reel.scrollTo({left:x,behavior:'smooth'});
+      var t0=Date.now(), last=reel.scrollLeft, still=0;
+      reelTimer=setInterval(function(){
+        var cx=reel.scrollLeft, age=Date.now()-t0;
+        still=Math.abs(cx-last)<1?still+1:0; last=cx;
+        if(Math.abs(cx-x)<2||(age>320&&still>=3)||age>2200){
+          if(Math.abs(cx-x)>=2)reel.scrollLeft=x;
+          reelEnd();
+        }
+      },80);
+    }
+    reel.addEventListener('touchstart',function(){if(reelTimer)reelEnd()},{passive:true});
     reel.addEventListener('scroll',function(){if(!rt){rt=true;requestAnimationFrame(read)}},{passive:true});
     prevB.addEventListener('click',function(){go(cur-1)});
     nextB.addEventListener('click',function(){go(cur+1)});
@@ -866,11 +886,33 @@ h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1;letter-spacing
     });
   });
 
-  /* the scroll cue also moves the page on when tapped */
-  if(cue)cue.addEventListener('click',function(){
-    var next=scene.classList.contains('solved')?d.getElementById('proof'):stopB;
-    w.scrollTo({top:Math.round(next.getBoundingClientRect().top+w.pageYOffset),behavior:'smooth'});
+  /* buttons that move the page (See how, the two results, Scroll, Talk to Kevin). iPhone Safari pulls a
+     smooth jump back to where it started while snapping is on, so snapping is switched off for the length of
+     the move and back on when the page has arrived. If the smooth move does not happen, the page jumps. */
+  var glideTimer=0;
+  function glideEnd(){clearInterval(glideTimer);glideTimer=0;root.style.scrollSnapType=''}
+  function glide(el){
+    var y=Math.max(0,Math.min(Math.round(el.getBoundingClientRect().top+w.pageYOffset),root.scrollHeight-w.innerHeight));
+    clearInterval(glideTimer);
+    root.style.scrollSnapType='none';
+    if(calm){w.scrollTo(0,y);glideEnd();return}
+    w.scrollTo({top:y,behavior:'smooth'});
+    var t0=Date.now(), last=w.pageYOffset, still=0;
+    glideTimer=setInterval(function(){
+      var cy=w.pageYOffset, age=Date.now()-t0;
+      still=Math.abs(cy-last)<1?still+1:0; last=cy;
+      if(Math.abs(cy-y)<2||(age>320&&still>=3)||age>2600){
+        if(Math.abs(cy-y)>=2)w.scrollTo(0,y);
+        glideEnd();
+      }
+    },80);
+  }
+  w.addEventListener('touchstart',function(){if(glideTimer)glideEnd()},{passive:true});
+  [].forEach.call(d.querySelectorAll('a[href^="#"]'),function(a){
+    var el=d.getElementById(a.getAttribute('href').slice(1));
+    if(el)a.addEventListener('click',function(e){e.preventDefault();glide(el)});
   });
+  if(cue)cue.addEventListener('click',function(){glide(scene.classList.contains('solved')?d.getElementById('proof'):stopB)});
 
   /* forward this page */
   var share=d.getElementById('share'), label=d.getElementById('share-label');
