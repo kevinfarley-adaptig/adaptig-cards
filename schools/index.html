@@ -92,40 +92,66 @@ h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1;letter-spacing
 .ticker em{font-style:normal;font-family:var(--body);font-weight:500;font-size:15px;opacity:.75;margin-left:-8px}
 @keyframes slide{to{transform:translateX(-50%)}}
 
-/* 2. the problem pulls together */
+/* 2. the problem pulls together: two full-screen steps, not a scrub.
+   Step one shows four parts of a school with four providers. Step two plays the merge on its own clock,
+   so it is seen whole however fast the page was swiped. Without JS or with reduced motion it sits merged. */
 .scene{position:relative;background:var(--paper);overflow-x:clip}
 .scene .pin{padding:64px 22px 56px;max-width:720px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:26px}
-.said2{display:grid;width:100%}
-.said2 p{grid-area:1/1;font-family:var(--display);font-weight:700;font-size:clamp(25px,6.6vw,40px);line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
+.said2{display:grid;width:100%;gap:14px}
+.said2 p{font-family:var(--display);font-weight:700;font-size:clamp(25px,6.6vw,40px);line-height:1.12;letter-spacing:-.02em;text-wrap:balance;transition:opacity .5s ease .45s}
 .said2 b{font-weight:800;color:var(--orange)}
 .stage{--s:min(76vw,340px);width:var(--s);height:var(--s);position:relative;flex:none}
-.grid{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:calc((1 - var(--j,1)) * 10px);border-radius:28px}
-.tile{border-radius:calc(22px - var(--j,1) * 22px);padding:14px 14px 12px;display:flex;flex-direction:column;justify-content:space-between;transform:translate(calc(var(--dx) * (1 - var(--m,1))),calc(var(--dy) * (1 - var(--m,1)))) rotate(calc(var(--r) * (1 - var(--m,1))));will-change:transform}
+.grid{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+.tile{padding:14px 14px 12px;display:flex;flex-direction:column;justify-content:space-between;transition:transform 1.05s var(--ease),border-radius .5s ease .55s}
 .tile b{font-family:var(--display);font-weight:800;font-size:clamp(17px,4.8vw,22px);letter-spacing:-.015em;line-height:1.05}
-.tile span{align-self:flex-start;font-size:12px;font-weight:700;border:1.5px dashed var(--ink);border-radius:999px;padding:2px 9px 3px;opacity:calc(1 - var(--m,1) * 1.6);background:rgba(249,245,234,.6)}
-.t1{background:var(--t-orange);--dx:-17%;--dy:-15%;--r:-9deg;border-top-left-radius:22px}
-.t2{background:var(--t-blue);--dx:19%;--dy:-7%;--r:7deg;border-top-right-radius:22px}
-.t3{background:var(--t-green);--dx:-21%;--dy:13%;--r:6deg;border-bottom-left-radius:22px}
-.t4{background:var(--sky);--dx:15%;--dy:19%;--r:-8deg;border-bottom-right-radius:22px}
+.tile span{align-self:flex-start;font-size:12px;font-weight:700;border:1.5px dashed var(--ink);border-radius:999px;padding:2px 9px 3px;background:rgba(249,245,234,.6);opacity:0;transition:opacity .3s ease}
+.t1{background:var(--t-orange);--dx:-19%;--dy:-7%;--r:-9deg;border-top-left-radius:22px}
+.t2{background:var(--t-blue);--dx:21%;--dy:-2%;--r:7deg;border-top-right-radius:22px}
+.t3{background:var(--t-green);--dx:-23%;--dy:15%;--r:6deg;border-bottom-left-radius:22px}
+.t4{background:var(--sky);--dx:17%;--dy:21%;--r:-8deg;border-bottom-right-radius:22px}
 .t2,.t4{align-items:flex-end;text-align:right}.t2 span,.t4 span{align-self:flex-end}
 .t3,.t4{flex-direction:column-reverse}
-.ring{position:absolute;inset:-9px;border:3px solid var(--ink);border-radius:30px;opacity:var(--j,1);transform:scale(calc(1.08 - var(--j,1) * .08));pointer-events:none}
-.badge{position:absolute;left:50%;top:50%;width:78px;height:78px;margin:-39px 0 0 -39px;border-radius:50%;background:var(--ink);display:grid;place-items:center;transform:scale(var(--j,1)) rotate(calc(var(--j,1) * 180deg));box-shadow:0 0 0 6px var(--paper)}
+.ring{position:absolute;inset:-9px;border:3px solid var(--ink);border-radius:30px;pointer-events:none;transition:opacity .45s ease .85s,transform .6s var(--ease) .85s}
+.badge{position:absolute;left:50%;top:50%;width:78px;height:78px;margin:-39px 0 0 -39px;border-radius:50%;background:var(--ink);display:grid;place-items:center;box-shadow:0 0 0 6px var(--paper);transition:transform .8s cubic-bezier(.3,1.5,.5,1) .95s}
 .badge img{width:40px}
-.one{font-family:var(--display);font-weight:800;font-size:clamp(18px,5.3vw,30px);white-space:nowrap;text-align:center;letter-spacing:-.02em;opacity:var(--j,1);transform:translateY(calc((1 - var(--j,1)) * 12px))}
-/* with JS the scene is pinned and scrubbed by scroll */
-.js .scene.live{height:290vh;height:290svh}
-.js .scene.live .pin{position:sticky;top:0;height:100vh;height:100svh;justify-content:center;padding-top:40px;padding-bottom:40px}
-.js .scene.live .said2 p:first-child{opacity:var(--a,1)}
-.js .scene.live .said2 p:last-child{opacity:var(--b,0)}
-.scene:not(.live) .said2 p{grid-area:auto}
-.scene:not(.live) .said2{gap:14px}
-/* the cue that says keep scrolling, only while the scene is pinned */
-.cue{display:none}
+.one{font-family:var(--display);font-weight:800;font-size:clamp(18px,5.3vw,30px);white-space:nowrap;text-align:center;letter-spacing:-.02em;transition:opacity .5s ease 1.25s,transform .6s var(--ease) 1.25s}
+.stop,.cue{display:none}
+/* live: pinned for two screens. .stop marks where each step rests. */
+.js .scene.live{height:200vh;height:200svh}
+.js .scene.live .stop{display:block;position:absolute;left:0;right:0;height:100vh;height:100svh;pointer-events:none}
+.js .scene.live .s-a{top:0}
+.js .scene.live .s-b{top:100vh;top:100svh}
+.js .scene.live .pin{position:sticky;top:0;height:100vh;height:100svh;justify-content:center;padding-top:22px;padding-bottom:calc(84px + env(safe-area-inset-bottom));gap:clamp(12px,2.6vh,26px)}
+.js .scene.live .said2{gap:0;margin-bottom:8px}
+.js .scene.live .said2 p{grid-area:1/1;font-size:clamp(20px,min(6.6vw,3.8vh),40px)}
+.js .scene.live .stage{--s:min(76vw,340px,41vh)}
+.js .scene.live .said2 p:first-child{opacity:0;transition-delay:0s}
+/* step one: apart */
+.js .scene.live:not(.solved) .said2 p{transition-delay:0s}
+.js .scene.live:not(.solved) .said2 p:first-child{opacity:1;transition-delay:.25s}
+.js .scene.live:not(.solved) .said2 p:last-child{opacity:0}
+.js .scene.live:not(.solved) .tile{transform:translate(var(--dx),var(--dy)) rotate(var(--r));border-radius:22px;transition:transform .8s var(--ease),border-radius .25s ease;animation:bob 3.6s ease-in-out infinite alternate}
+.js .scene.live:not(.solved) .t2{animation-duration:4.4s;animation-delay:-1.2s}
+.js .scene.live:not(.solved) .t3{animation-duration:4.9s;animation-delay:-2.1s}
+.js .scene.live:not(.solved) .t4{animation-duration:4s;animation-delay:-.6s}
+.js .scene.live:not(.solved) .tile span{opacity:1;transition-delay:.35s}
+.js .scene.live:not(.solved) .ring{opacity:0;transform:scale(1.08);transition-delay:0s;transition-duration:.2s}
+.js .scene.live:not(.solved) .badge{transform:scale(0) rotate(-180deg);transition:transform .25s ease}
+.js .scene.live:not(.solved) .one{opacity:0;transform:translateY(12px);transition-delay:0s;transition-duration:.2s}
+@keyframes bob{to{translate:0 -7px}}
+/* the cue says there is a next step, and takes you there when tapped */
 .js .scene.live .cue{display:inline-flex;align-items:center;gap:10px;position:absolute;left:14px;bottom:calc(20px + env(safe-area-inset-bottom));height:46px;font-family:var(--display);font-weight:800;font-size:17px;line-height:1;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:0 18px 0 6px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .cue i{width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;overflow:hidden;flex:none}
 .cue svg{width:16px;height:16px;animation:fall 1.3s cubic-bezier(.6,0,.3,1) infinite}
 @keyframes fall{0%{transform:translateY(-24px)}60%,100%{transform:translateY(24px)}}
+/* touch screens use the browser's own snapping: every scene starts on a snap point and the two steps always stop.
+   The extra 14svh under step two keeps the next scene out of sight when the browser bars fold away. */
+@media (hover:none) and (pointer:coarse){
+  html.js{scroll-snap-type:y mandatory}
+  .js .hero,.js .proof,.js .how,.js .who,.js .say,.js .talk{scroll-snap-align:start}
+  .js .scene.live .stop{scroll-snap-align:start;scroll-snap-stop:always}
+  .js .scene.live{height:214vh;height:214svh}
+}
 
 /* 3. proof */
 .proof{background:var(--ink);color:var(--paper);padding:72px 0 64px;border-radius:36px 36px 0 0;position:relative;z-index:1}
@@ -225,6 +251,7 @@ h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1;letter-spacing
 .say.run .loop{display:flex;width:max-content;animation:belt var(--t,60s) linear infinite}
 .say.run .l2 .loop{animation-direction:reverse}
 .say.run .belt ul{padding:0 12px 0 0}
+.say.run .belt li{scroll-snap-align:none}
 .say.run .hold .loop{animation-play-state:paused}
 @media (hover:hover){.say.run .belt:hover .loop{animation-play-state:paused}}
 @keyframes belt{to{transform:translate3d(-50%,0,0)}}
@@ -256,8 +283,8 @@ h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1;letter-spacing
 /* floating bar */
 .dock{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;display:flex;justify-content:flex-end;pointer-events:none;transform:translateY(140%);transition:transform .45s var(--ease)}
 .dock.on{transform:none}
-.dock a{pointer-events:auto;display:flex;align-items:center;gap:12px;text-decoration:none;background:var(--orange);color:var(--ink);font-family:var(--display);font-weight:800;font-size:18px;border-radius:999px;padding:8px 22px 8px 8px;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
-.dock img{width:42px;height:42px;border-radius:50%;object-fit:cover;object-position:50% 30%;border:2px solid var(--ink)}
+.dock a{pointer-events:auto;display:flex;align-items:center;gap:12px;text-decoration:none;background:var(--orange);color:var(--ink);font-family:var(--display);font-weight:800;font-size:16px;border-radius:999px;padding:6px 16px 6px 6px;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.dock img{width:36px;height:36px;border-radius:50%;object-fit:cover;object-position:50% 30%;border:2px solid var(--ink)}
 
 @media (min-width:860px){
   body{font-size:19px}
@@ -275,6 +302,8 @@ h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1;letter-spacing
   .js .scene.live .cue{left:50%;transform:translateX(-50%);bottom:26px;height:52px;font-size:19px;padding:0 22px 0 7px}
   .cue i{width:36px;height:36px}
   .dock{left:24px;right:24px;bottom:20px}
+  .dock a{font-size:18px;padding:8px 22px 8px 8px;box-shadow:4px 4px 0 var(--ink)}
+  .dock img{width:42px;height:42px}
   .proof h2{max-width:none}
 }
 @media (prefers-reduced-motion:reduce){
@@ -323,6 +352,7 @@ h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1;letter-spacing
 
 <!-- 2. The problem, and the four parts pulling into one -->
 <section class="scene" id="problem">
+  <i class="stop s-a" aria-hidden="true"></i><i class="stop s-b" aria-hidden="true"></i>
   <div class="pin">
     <div class="said2">
       <p>Schools are spending a lot of time and money on <b>different providers</b> for different parts of the school.</p>
@@ -578,6 +608,7 @@ h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1;letter-spacing
   /* the pinned scene, the progress bar, the hero shapes, the dock */
   var scene=d.getElementById('problem'), bar=d.getElementById('progress'), dock=d.getElementById('dock');
   var hero=d.querySelector('.hero'), talk=d.getElementById('talk'), floats=d.querySelectorAll('.float');
+  var stopB=scene.querySelector('.s-b');
   if(!calm&&scene)scene.classList.add('live');
   var ticking=false;
   function frame(){
@@ -586,15 +617,8 @@ h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1;letter-spacing
     bar.style.transform='scaleX('+(max>0?clamp(y/max):0)+')';
     if(!calm){
       if(y<vh*1.2)floats.forEach(function(f){f.style.transform='translate3d(0,'+(-y*parseFloat(f.getAttribute('data-par')))+'px,0)'});
-      var r=scene.getBoundingClientRect(), span=r.height-vh;
-      if(span>0 && r.top<vh && r.bottom>0){
-        var p=clamp(-r.top/span);
-        var m=ease(clamp((p-.08)/.47)), j=ease(clamp((p-.52)/.2));
-        scene.style.setProperty('--m',m.toFixed(4));
-        scene.style.setProperty('--j',j.toFixed(4));
-        scene.style.setProperty('--a',(1-clamp((p-.42)/.1)).toFixed(3));
-        scene.style.setProperty('--b',clamp((p-.56)/.12).toFixed(3));
-      }
+      /* step two begins once the page is half way from the first stop to the second */
+      scene.classList.toggle('solved',stopB.getBoundingClientRect().top<vh*.5);
     }
     if(!calm&&say){var sr=say.getBoundingClientRect();if(sr.top<vh&&sr.bottom>0)say.style.setProperty('--p',clamp((vh-sr.top)/(vh+sr.height)).toFixed(4))}
     var past=hero.getBoundingClientRect().bottom<vh*.35, atTalk=talk.getBoundingClientRect().top<vh*.75;
@@ -605,10 +629,12 @@ h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1;letter-spacing
   w.addEventListener('resize',onScroll);
   frame();
 
-  /* never rest half way between two scenes: when scrolling stops with a join on screen,
-     finish the move in the direction of travel. Scenes taller than the screen scroll freely inside. */
-  if(!calm){
-    var scenes=[].slice.call(d.querySelectorAll('.hero,.scene,.proof,.how,.who,.say,.talk'));
+  /* never rest half way between two scenes. Touch screens snap natively (see the CSS). With a mouse or
+     trackpad, when scrolling stops with a join on screen, finish the move in the direction of travel.
+     Scenes taller than the screen scroll freely inside. */
+  var touchy=w.matchMedia&&matchMedia('(hover:none) and (pointer:coarse)').matches;
+  if(!calm&&!touchy){
+    var scenes=[].slice.call(d.querySelectorAll('.hero,.stop,.proof,.how,.who,.say,.talk'));
     var lastY=w.pageYOffset, dir=1, timer=0, touching=false, busy=0;
     function settle(){
       timer=0;
@@ -616,7 +642,7 @@ h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1;letter-spacing
       if(Date.now()<busy){timer=setTimeout(settle,busy-Date.now()+20);return}
       var y=w.pageYOffset, vh=w.innerHeight, max=root.scrollHeight-vh, prev=0, next=max, ok=y>=max-2, i, s, top, end;
       for(i=0;i<scenes.length&&!ok;i++){
-        s=scenes[i]; top=Math.min(s.offsetTop,max); end=s.offsetTop+s.offsetHeight-vh;
+        s=scenes[i]; top=Math.round(s.getBoundingClientRect().top+y); end=top+s.offsetHeight-vh; top=Math.min(top,max);
         if(Math.abs(y-top)<=2||(y>=top&&y<=end+2)){ok=true;break}
         if(top<y&&top>prev)prev=top;
         if(end>top&&end<y&&end>prev)prev=end;
@@ -656,7 +682,10 @@ h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1;letter-spacing
 
   /* the scroll cue also moves the page on when tapped */
   var cue=d.getElementById('cue');
-  if(cue)cue.addEventListener('click',function(){w.scrollBy({top:w.innerHeight*.75,behavior:'smooth'})});
+  if(cue)cue.addEventListener('click',function(){
+    var next=scene.classList.contains('solved')?d.getElementById('proof'):stopB;
+    w.scrollTo({top:Math.round(next.getBoundingClientRect().top+w.pageYOffset),behavior:'smooth'});
+  });
 
   /* forward this page */
   var share=d.getElementById('share'), label=d.getElementById('share-label');
