@@ -575,6 +575,35 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
   @keyframes menuin { from { opacity: 0; transform: translateY(-10px); } }
   .mobile-menu:not([hidden]) a { animation: heroin .4s cubic-bezier(.2,.8,.2,1) backwards; animation-delay: calc(var(--i) * 28ms + 40ms); }
 }
+
+/* quotes row inside Results */
+.said { margin-top: 56px; }
+.said-h { font-weight: 800; font-size: clamp(26px, 3.6vw, 36px); letter-spacing: -.02em; max-width: 18em; }
+.said-tabs, .said-ctl { display: none; }
+.js .said-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.said-tab { display: inline-flex; align-items: center; gap: 8px; font-family: var(--display); font-weight: 700; font-size: 14px; line-height: 1; padding: 9px 14px; border-radius: 6px; border: 2px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.said-tab::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1.5px var(--ink); }
+.said-tab.on { background: var(--ink); color: var(--paper); }
+.said-tab.on::before { box-shadow: 0 0 0 1.5px var(--paper); }
+.said-tab[data-g="t"], .sq.t { --c: var(--marker); }
+.said-tab[data-g="s"], .sq.s { --c: var(--board); }
+.said-tab[data-g="o"], .sq.o { --c: var(--card); }
+.said-reel { list-style: none; display: flex; gap: 14px; margin: 20px -22px 0; padding: 4px 22px 10px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 22px; scrollbar-width: none; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+.said-reel::-webkit-scrollbar { display: none; }
+.said-reel:focus-visible { outline: 3px solid var(--board); outline-offset: 2px; }
+.sq { flex: none; width: min(82vw, 348px); min-height: 264px; background: var(--c); color: var(--ink); border: 2px solid var(--ink); border-radius: 10px; padding: 22px 22px 20px; scroll-snap-align: start; display: flex; flex-direction: column; justify-content: space-between; gap: 26px; }
+.sq.s { color: var(--paper); }
+.sq blockquote { margin: 0; font-family: var(--display); font-weight: 800; font-size: clamp(21px, 5.4vw, 24px); line-height: 1.14; letter-spacing: -.02em; text-wrap: balance; }
+.sq.big blockquote { font-size: clamp(27px, 7.4vw, 33px); line-height: 1.06; letter-spacing: -.025em; }
+.sq .by { font-size: 14px; line-height: 1.3; }
+.sq .by b { display: block; font-family: var(--display); font-weight: 800; font-size: 15px; }
+.js .said-ctl { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+.said-ctl button { width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--ink); background: transparent; color: var(--ink); display: grid; place-items: center; cursor: pointer; padding: 0; -webkit-tap-highlight-color: transparent; }
+.said-ctl button:disabled { opacity: .3; cursor: default; }
+.said-ctl svg { width: 20px; height: 20px; }
+.said-ctl span { font-family: var(--display); font-weight: 700; font-size: 15px; min-width: 104px; text-align: center; }
+@media (hover: hover) { .said-tab:not(.on):hover, .said-ctl button:not(:disabled):hover { background: var(--marker); } }
+@media (min-width: 1124px) { .sq { width: calc((100% - 28px) / 3); } }
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Kevin Farley","jobTitle":"Head of Adaptig for Education","url":"https://kevinfarley.com/","worksFor":{"@type":"Organization","name":"Adaptig","url":"https://adaptig.ai"},"sameAs":["https://www.linkedin.com/in/farleykm"],"address":{"@type":"PostalAddress","addressLocality":"Hong Kong"}}</script>
 </head>
@@ -1106,9 +1135,32 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
           <div><div class="viz shrink" aria-hidden="true"><i></i><i class="now" style="--f:0.172"></i></div><b>58 → 10 min</b><span>average time for their chosen task, before and after</span></div>
           <div><div class="viz dots" aria-hidden="true"><i class="y" style="--k:0"></i><i class="y" style="--k:1"></i><i class="y" style="--k:2"></i><i class="y" style="--k:3"></i><i class="y" style="--k:4"></i><i class="y" style="--k:5"></i><i class="y" style="--k:6"></i><i class="y" style="--k:7"></i><i class="y" style="--k:8"></i><i class="y" style="--k:9"></i><i class="y" style="--k:10"></i><i class="y" style="--k:11"></i><i class="y" style="--k:12"></i><i class="" style="--k:13"></i><i class="" style="--k:14"></i><i class="" style="--k:15"></i><i class="" style="--k:16"></i></div><b>13 of 17</b><span>do that task daily or weekly</span></div>
         </div>
-        <blockquote>"Kevin was very knowledgeable and worked hard with the environment and staff we had."</blockquote>
         <p class="basis">17 anonymous surveys, 1 December 2026. Time figures are participants' own estimates.</p>
       </article>
+    </div>
+    <div class="said">
+      <h3 class="said-h">What teachers, students and staff say</h3>
+      <div class="said-tabs" role="group" aria-label="Show quotes from"><button type="button" class="said-tab on" data-g="t" aria-pressed="true">Teachers</button><button type="button" class="said-tab" data-g="s" aria-pressed="false">Students</button><button type="button" class="said-tab" data-g="o" aria-pressed="false">Staff</button></div>
+      <ul class="said-reel" id="saidReel" tabindex="0" aria-label="Quotes from teachers, students and staff">
+        <li class="sq t big" data-g="t"><blockquote>"The workshop gave me a whole new way to think about AI."</blockquote><p class="by"><b>Teacher</b>after one of my AI workshops for teachers</p></li>
+        <li class="sq t big" data-g="t"><blockquote>"I got tons of brilliant ideas from this workshop!"</blockquote><p class="by"><b>Teacher</b>after one of my AI workshops for teachers</p></li>
+        <li class="sq t big" data-g="t"><blockquote>"More workshops need to be as practical as this one was."</blockquote><p class="by"><b>Teacher</b>after one of my AI workshops for teachers</p></li>
+        <li class="sq t big" data-g="t"><blockquote>"Such an inspiring workshop!"</blockquote><p class="by"><b>Teacher</b>after one of my AI workshops for teachers</p></li>
+        <li class="sq t big" data-g="t"><blockquote>"Super useful in my future teaching."</blockquote><p class="by"><b>Teacher</b>after one of my AI workshops for teachers</p></li>
+        <li class="sq t big" data-g="t"><blockquote>"This really helped me to teach students to use AI to LEARN."</blockquote><p class="by"><b>Teacher</b>after one of my AI workshops for teachers</p></li>
+        <li class="sq t" data-g="t"><blockquote>"Thank you for showing us how to make teaching more interesting and easier."</blockquote><p class="by"><b>Teacher</b>after one of my AI workshops for teachers</p></li>
+        <li class="sq s" data-g="s"><blockquote>"The workshop was very engaging, and we could all share what we thought."</blockquote><p class="by"><b>Student</b>after one of my AI workshops for students</p></li>
+        <li class="sq s" data-g="s"><blockquote>"I can use AI to make work faster without removing the thinking process."</blockquote><p class="by"><b>Student</b>after one of my AI workshops for students</p></li>
+        <li class="sq s big" data-g="s"><blockquote>"At school they just teach us to not use it to cheat."</blockquote><p class="by"><b>Student</b>after one of my AI workshops for students</p></li>
+        <li class="sq s big" data-g="s"><blockquote>"Through this class we learned how to write a clear prompt."</blockquote><p class="by"><b>Student</b>after one of my AI workshops for students</p></li>
+        <li class="sq s big" data-g="s"><blockquote>"Use AI as an assistant, not as a director."</blockquote><p class="by"><b>Student</b>after one of my AI workshops for students</p></li>
+        <li class="sq s big" data-g="s"><blockquote>"People that use AI are going to replace people that don't."</blockquote><p class="by"><b>Student</b>after one of my AI workshops for students</p></li>
+        <li class="sq o big" data-g="o"><blockquote>"Very effective, not too rushed."</blockquote><p class="by"><b>School staff</b>Australian International School Hong Kong</p></li>
+        <li class="sq o big" data-g="o"><blockquote>"Overall very satisfied."</blockquote><p class="by"><b>School staff</b>Australian International School Hong Kong</p></li>
+        <li class="sq o big" data-g="o"><blockquote>"Kevin was very knowledgeable."</blockquote><p class="by"><b>School staff</b>Australian International School Hong Kong</p></li>
+        <li class="sq o big" data-g="o"><blockquote>"It was great!"</blockquote><p class="by"><b>School staff</b>Australian International School Hong Kong</p></li>
+      </ul>
+      <div class="said-ctl"><button type="button" id="saidPrev" aria-label="Previous quotes" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><span id="saidN" aria-live="polite">1 of 17</span><button type="button" id="saidNext" aria-label="Next quotes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
     </div>
   </div>
 </section>
@@ -1618,6 +1670,51 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
     if (mm && !mm.hidden) { setMenu(false); mb.focus(); }
     if (more && more.classList.contains('open')) { setMore(false); moreBtn.focus(); }
   });
+})();
+// quotes row: tabs jump to a group, arrows step through, nothing moves on its own
+(function () {
+  var reel = document.getElementById('saidReel'); if (!reel) return;
+  var cards = [].slice.call(reel.children), tabs = [].slice.call(document.querySelectorAll('.said-tab'));
+  var prev = document.getElementById('saidPrev'), next = document.getElementById('saidNext'), nEl = document.getElementById('saidN');
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches, first = 0, last = 0, tick = false, snapT = 0;
+  function pos(i) { return cards[i].offsetLeft - cards[0].offsetLeft; }
+  function max() { return reel.scrollWidth - reel.clientWidth; }
+  function read() {
+    tick = false;
+    var R = reel.getBoundingClientRect(), f = -1, l = -1, near = 0, nd = 1e9;
+    cards.forEach(function (c, i) {
+      var r = c.getBoundingClientRect(), d = Math.abs(r.left - R.left);
+      if (d < nd) { nd = d; near = i; }
+      if (r.left >= R.left - 2 && r.right <= R.right + 2) { if (f < 0) f = i; l = i; }
+    });
+    if (f < 0) { f = l = near; }
+    first = f; last = l;
+    var g = cards[first].getAttribute('data-g');
+    tabs.forEach(function (b) { var on = b.getAttribute('data-g') === g; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    nEl.textContent = (first === last ? (first + 1) : (first + 1) + ' to ' + (last + 1)) + ' of ' + cards.length;
+    prev.disabled = reel.scrollLeft < 4; next.disabled = reel.scrollLeft > max() - 4;
+  }
+  function snapBack() { clearTimeout(snapT); snapT = 0; reel.style.scrollSnapType = ''; }
+  function go(i) {
+    var x = Math.max(0, Math.min(max(), pos(Math.max(0, Math.min(cards.length - 1, i)))));
+    // snapping fights a scripted scroll in Safari, so it is off while the row moves
+    clearTimeout(snapT); reel.style.scrollSnapType = 'none';
+    if (calm) { reel.scrollLeft = x; snapBack(); return; }
+    reel.scrollTo({ left: x, behavior: 'smooth' });
+    snapT = setTimeout(function () { if (Math.abs(reel.scrollLeft - x) > 2) reel.scrollLeft = x; snapBack(); }, 700);
+  }
+  reel.addEventListener('touchstart', function () { if (snapT) snapBack(); }, { passive: true });
+  reel.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(read); } }, { passive: true });
+  window.addEventListener('resize', read);
+  prev.addEventListener('click', function () { go(first - Math.max(1, last - first + 1)); });
+  next.addEventListener('click', function () { go(first + Math.max(1, last - first + 1)); });
+  tabs.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var g = b.getAttribute('data-g');
+      for (var i = 0; i < cards.length; i++) if (cards[i].getAttribute('data-g') === g) { go(i); break; }
+    });
+  });
+  read();
 })();
 </script>
 
