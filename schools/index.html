@@ -158,7 +158,7 @@ h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1;letter-spacing
 @keyframes bob{to{translate:0 -7px}}
 /* the cue says there is a next step, and takes you there when tapped. It is fixed to the screen like the
    Talk to Kevin button, so the two always sit on the same line. */
-.js .cue{display:inline-flex;align-items:center;gap:10px;position:fixed;z-index:39;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));height:52px;font-family:var(--display);font-weight:800;font-size:17px;line-height:1;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:0 18px 0 8px;cursor:pointer;-webkit-tap-highlight-color:transparent;transform:translateY(170%);visibility:hidden;transition:transform .45s var(--ease),visibility 0s .45s}
+.js .cue{display:inline-flex;align-items:center;gap:10px;position:fixed;z-index:39;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));height:52px;font-family:var(--display);font-weight:800;font-size:17px;line-height:1;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:0 18px 0 8px;cursor:pointer;-webkit-tap-highlight-color:transparent;transform:translateY(calc(100% + 28px + env(safe-area-inset-bottom)));visibility:hidden;transition:transform .45s var(--ease),visibility 0s .45s}
 .js .cue.on{transform:none;visibility:visible;transition-delay:0s}
 .cue i{width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;overflow:hidden;flex:none}
 .cue svg{width:16px;height:16px;animation:fall 1.3s cubic-bezier(.6,0,.3,1) infinite}
@@ -166,23 +166,27 @@ h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1;letter-spacing
 
 /* one-screen panels on phones: as tall as the screen with the browser bars folded away (lvh), with the content
    laid out in the height left when the bars show (svh). .snap is the point the page stops on. */
-.snap{display:none}
+.snap,.snap2{display:none}
 @media (max-width:859px){
-  .js .pp,.js .wp,.js .say{position:relative;min-height:100vh;min-height:100lvh}
-  .js .pp>.fit,.js .wp>.fit,.js .say>.fit{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:34px;padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+  .js .pp,.js .wp,.js .say,.js .how,.js .talk{position:relative;min-height:100vh;min-height:100lvh}
+  .js .pp>.fit,.js .wp>.fit,.js .say>.fit,.js .how-in>.fit,.js .talk>.fit{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:34px;padding-bottom:calc(74px + env(safe-area-inset-bottom))}
   .js .wp>.fit{padding-top:24px}
 }
 /* touch screens use the browser's own snapping. One-screen panels stop on their .snap point, the two steps
-   always stop, and the long scenes (how it works, talk to Kevin) scroll freely inside. */
+   always stop. On wide touch screens the long scenes scroll freely inside. */
 @media (hover:none) and (pointer:coarse){
   html.js{scroll-snap-type:y mandatory}
-  .js .hero,.js .how,.js .talk,.js .scene:not(.live){scroll-snap-align:start}
+  .js .hero,.js .scene:not(.live){scroll-snap-align:start}
+  @media (min-width:860px){.js .how,.js .talk{scroll-snap-align:start}}
   .js .snap{display:block;position:absolute;left:0;top:0;width:1px;height:1px;pointer-events:none;scroll-snap-align:start}
   .js .scene.live .stop{scroll-snap-align:start;scroll-snap-stop:always}
   .js .scene.live{height:214vh;height:calc(100lvh + 114svh)}
-  /* a panel whose content is taller than the screen (very small phones) scrolls freely inside instead */
-  .js .tall{scroll-snap-align:start}
-  .js .tall>.snap{display:none}
+  /* a panel whose content is taller than the screen (small phones, an opened stage) gets a second stop at its
+     bottom edge, so both its top and its bottom can be rested on */
+  .js .fit{position:relative}
+  .js .snap2{display:none;position:absolute;left:0;bottom:0;width:1px;height:1px;pointer-events:none;scroll-snap-align:end}
+  .js .tall .snap2{display:block}
+  @supports not (overflow:clip){.js .talk{scroll-snap-align:start}}
 }
 
 /* 3. proof */
@@ -239,17 +243,39 @@ h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1;letter-spacing
 .how-in{background:var(--paper);border-radius:36px 36px 0 0;padding:64px 0 40px}
 .how h2,.who h2,.say h2{font-size:clamp(34px,9vw,60px)}
 .stack{margin-top:30px;display:grid;gap:16px}
-.stagecard{position:sticky;top:calc(18px + var(--n) * 16px);border-radius:30px;padding:26px 24px 30px;min-height:290px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 -10px 30px rgba(33,33,36,.07)}
+.stagecard{position:relative;border-radius:30px;padding:26px 24px 30px;display:flex;flex-direction:column;overflow:hidden}
 .stagecard .step{font-family:var(--display);font-weight:800;font-size:15px;letter-spacing:.08em}
 .stagecard h3{font-size:clamp(58px,17vw,96px);letter-spacing:-.04em;margin-top:6px}
 .stagecard .what{font-weight:800;font-size:22px;line-height:1.2;margin-top:14px;max-width:22ch;text-wrap:balance}
-.stagecard .howp{font-size:17px;line-height:1.42;margin-top:10px;max-width:34ch}
+.more{display:grid;grid-template-rows:1fr}
+.more>div{min-height:0;overflow:hidden}
+.stagecard .howp{font-size:17px;line-height:1.42;padding-top:10px;max-width:34ch}
 .stagecard img{position:absolute;right:-18px;top:-14px;width:124px;opacity:.95;animation:spin 40s linear infinite}
 .c1{background:var(--t-orange)}.c1 h3,.c1 .step{color:#d9400f}
 .c2{background:var(--t-blue)}.c2 h3,.c2 .step{color:var(--blue)}
 .c3{background:var(--t-green)}.c3 h3,.c3 .step{color:#1f7a54}
 .c2 img{animation-duration:60s;animation-direction:reverse}
 .c3 img{animation:drift 10s ease-in-out infinite alternate}
+.tog{display:none}
+/* phones: the three stages share one screen. A card opens for its detail and closes again; one at a time. */
+@media (max-width:859px){
+  .js .how{display:flex;flex-direction:column}
+  .js .how-in{flex:1;padding:0}
+  .js .how-in>.fit{padding-top:22px}
+  .stack{margin-top:14px;gap:10px}
+  .stagecard{border-radius:26px;padding:14px 20px 16px}
+  .stagecard .step{font-size:13px}
+  .stagecard h3{font-size:clamp(38px,11.4vw,52px);margin-top:1px}
+  .stagecard .what{font-size:18px;margin-top:6px;max-width:calc(100% - 58px)}
+  .stagecard .howp{font-size:16.5px;line-height:1.38;padding-top:8px;max-width:calc(100% - 50px)}
+  .stagecard img{top:auto;right:-14px;bottom:-16px;width:78px}
+  .js .stagecard{cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .js .tog{display:inline-flex;align-items:center;gap:6px;position:absolute;right:12px;top:12px;font-family:var(--body);font-weight:800;font-size:14px;line-height:1;color:var(--ink);background:rgba(249,245,234,.75);border:2px solid var(--ink);border-radius:999px;padding:7px 10px 8px 13px;cursor:pointer}
+  .tog svg{width:14px;height:14px;transition:transform .35s var(--ease)}
+  .stagecard.open .tog svg{transform:rotate(180deg)}
+  .js .more{grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease)}
+  .js .stagecard.open .more{grid-template-rows:1fr}
+}
 
 /* 5. who is behind it */
 .who{padding:72px 0 30px;position:relative}
@@ -307,7 +333,8 @@ h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1;letter-spacing
 }
 
 /* 7. talk to Kevin */
-.talk{background:var(--orange);color:var(--ink);padding:96px 0 44px;border-radius:36px 36px 0 0;position:relative;overflow:hidden}
+/* overflow is clip, not hidden: hidden would make this a scroll container and its .snap point would stop working */
+.talk{background:var(--orange);color:var(--ink);padding:96px 0 44px;border-radius:36px 36px 0 0;position:relative;overflow:hidden;overflow:clip}
 .talk h2{font-size:clamp(46px,13vw,96px);letter-spacing:-.035em;line-height:.94;max-width:11ch}
 .me{display:flex;align-items:center;gap:14px;margin-top:26px}
 .me img{width:76px;height:76px;border-radius:50%;object-fit:cover;object-position:50% 30%;border:2.5px solid var(--ink);flex:none}
@@ -329,17 +356,59 @@ h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1;letter-spacing
 .foot{display:flex;justify-content:space-between;margin-top:44px;font-size:14px;font-weight:600}
 .talk .wrap{position:relative;z-index:1}
 .talk .deco{position:absolute;right:-48px;top:-48px;width:140px;opacity:.9;animation:spin 50s linear infinite}
+/* phones: everything on the last screen fits one screen, so it never has to scroll inside */
+@media (max-width:859px){
+  .js .talk{padding:0}
+  .js .talk>.fit{padding-top:28px;padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+  .talk h2{font-size:clamp(30px,9vw,60px);line-height:1;max-width:none;text-wrap:balance;padding-right:46px}
+  .me{margin-top:14px;gap:12px}
+  .me img{width:52px;height:52px}
+  .me b{font-size:19px}
+  .me span{font-size:14.5px;margin-top:1px}
+  .ways{grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .way{min-height:58px;padding:12px 14px 13px;gap:10px;border-radius:18px}
+  .way svg{width:22px;height:22px}
+  .way b{font-size:17px}
+  .way span,.way .go{display:none}
+  .way.first{grid-column:1/-1;min-height:70px;padding:14px 18px 15px;gap:14px}
+  .way.first svg{width:26px;height:26px}
+  .way.first b{font-size:24px}
+  .way.first span{display:block}
+  .way.first .go{display:block;width:20px;height:20px}
+  .fwd{margin-top:18px;padding-top:16px}
+  .fwd p{font-size:clamp(19px,5.4vw,24px);max-width:none;text-wrap:balance}
+  .share{margin-top:12px;font-size:16px;padding:9px 18px 11px}
+  .foot{margin-top:16px}
+  .talk .deco{width:110px;right:-40px;top:-40px}
+}
 
 /* floating bar */
-.dock{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;display:flex;justify-content:flex-end;pointer-events:none;transform:translateY(140%);transition:transform .45s var(--ease)}
-.dock.on{transform:none}
+.dock{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;display:flex;justify-content:flex-end;pointer-events:none;transform:translateY(calc(100% + 28px + env(safe-area-inset-bottom)));visibility:hidden;transition:transform .45s var(--ease),visibility 0s .45s}
+.dock.on{transform:none;visibility:visible;transition-delay:0s}
 .dock a{pointer-events:auto;display:flex;align-items:center;gap:12px;text-decoration:none;background:var(--orange);color:var(--ink);font-family:var(--display);font-weight:800;font-size:16px;border-radius:999px;padding:6px 16px 6px 6px;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
 .dock img{width:36px;height:36px;border-radius:50%;object-fit:cover;object-position:50% 30%;border:2px solid var(--ink)}
 
 /* small phones (by screen size, which does not change as the browser bars fold away) */
 @media (max-width:859px) and (max-device-height:820px){
   .js .pp>.fit,.js .wp>.fit,.js .say>.fit{padding-top:20px;padding-bottom:calc(66px + env(safe-area-inset-bottom))}
-  .proof h2,.who h2,.say h2{font-size:28px}
+  .proof h2,.who h2,.say h2,.how h2{font-size:28px}
+  .stack{margin-top:10px;gap:8px}
+  .stagecard{padding:11px 18px 13px}
+  .stagecard h3{font-size:34px}
+  .stagecard .what{font-size:16.5px;margin-top:4px}
+  .stagecard .howp{font-size:15.5px}
+  .js .tog{top:9px;right:10px}
+  .js .talk>.fit{padding-top:22px}
+  .talk h2{font-size:27px}
+  .me{margin-top:10px}
+  .me img{width:44px;height:44px}
+  .ways{margin-top:12px;gap:8px}
+  .way{min-height:50px;padding:9px 14px 10px}
+  .way.first{min-height:62px;padding:11px 18px 12px}
+  .fwd{margin-top:14px;padding-top:12px}
+  .fwd p{font-size:18px}
+  .share{margin-top:10px;padding:7px 16px 9px}
+  .foot{margin-top:12px}
   .school{padding:16px 18px 18px;margin-top:16px}
   .school .meta{font-size:14px}
   .stat .cap,.time .cap{font-size:15.5px}
@@ -359,7 +428,7 @@ h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1;letter-spacing
   .proof h2{grid-column:1/-1}
   .school,.pp+.pp .school{margin-top:0}
   .stack{grid-template-columns:repeat(3,1fr)}
-  .stagecard{position:relative;top:auto;min-height:380px}
+  .stagecard{min-height:380px}
   .stagecard img{width:92px;right:-24px;top:-24px}
   .f2{right:4%;bottom:10%}
   .who .wrap{display:grid;grid-template-columns:1fr auto 1fr;gap:30px 16px}
@@ -371,7 +440,7 @@ h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1;letter-spacing
   .ways{grid-template-columns:1fr 1fr}
   .way.first{grid-column:1/-1}
   .scene{--s:min(44vh,400px)}
-  .js .cue{left:50%;bottom:20px;height:58px;font-size:19px;padding:0 22px 0 9px;transform:translate(-50%,170%)}
+  .js .cue{left:50%;bottom:20px;height:58px;font-size:19px;padding:0 22px 0 9px;transform:translate(-50%,calc(100% + 40px))}
   .js .cue.on{transform:translate(-50%,0)}
   .cue i{width:36px;height:36px}
   .dock{left:24px;right:24px;bottom:20px}
@@ -483,34 +552,38 @@ h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1;letter-spacing
 
 <!-- 4. How it works -->
 <section class="how" id="how">
-  <div class="how-in">
+  <i class="snap" aria-hidden="true"></i>
+  <div class="how-in"><div class="fit">
     <div class="wrap">
       <h2 class="rv">How it works</h2>
       <div class="stack">
-        <article class="stagecard c1" style="--n:0">
+        <article class="stagecard c1">
           <img src="a/asterisk-orange.png" alt="">
           <p class="step">STAGE 1</p>
+          <button class="tog" type="button" aria-expanded="false" aria-controls="stage1"><span>Details</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
           <h3>Spark</h3>
           <p class="what">Raises AI literacy.</p>
-          <p class="howp">Hands-on sessions for office staff, teachers and students (ages 12–14 and 15+).</p>
+          <div class="more" id="stage1"><div><p class="howp">Hands-on sessions for office staff, teachers and students (ages 12–14 and 15+).</p></div></div>
         </article>
-        <article class="stagecard c2" style="--n:1">
+        <article class="stagecard c2">
           <img src="a/quatrefoil-blue.png" alt="">
           <p class="step">STAGE 2</p>
+          <button class="tog" type="button" aria-expanded="false" aria-controls="stage2"><span>Details</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
           <h3>Shift</h3>
           <p class="what">Embeds AI champions.</p>
-          <p class="howp">About ten staff champions build dozens of solutions over three months and present them to leadership.</p>
+          <div class="more" id="stage2"><div><p class="howp">About ten staff champions build dozens of solutions over three months and present them to leadership.</p></div></div>
         </article>
-        <article class="stagecard c3" style="--n:2">
+        <article class="stagecard c3">
           <img src="a/halfdome-green.png" alt="">
           <p class="step">STAGE 3</p>
+          <button class="tog" type="button" aria-expanded="false" aria-controls="stage3"><span>Details</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
           <h3>Shape</h3>
           <p class="what">Empowers leaders to drive the school forward into an AI-first future.</p>
-          <p class="howp">One-to-one sessions with each senior leader, who leave with a roadmap.</p>
+          <div class="more" id="stage3"><div><p class="howp">One-to-one sessions with each senior leader, who leave with a roadmap.</p></div></div>
         </article>
       </div>
     </div>
-  </div>
+  </div></div>
 </section>
 
 <!-- 5. Who is behind it -->
@@ -560,22 +633,22 @@ h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1;letter-spacing
       </div>
     </div>
     <ul class="reel" id="reel">
-      <li class="q t"><p class="by">Teacher <span>after one of Kevin's AI workshops for teachers</span></p><blockquote>"We really have to embrace AI as teachers, and we should be ready to discuss this with the whole department and the students."</blockquote></li>
-      <li class="q t"><p class="by">Teacher <span>after one of Kevin's AI workshops for teachers</span></p><blockquote>"This really helped me to teach students to use AI to LEARN rather than just use it to do their homework."</blockquote></li>
+      <li class="q t big"><p class="by">Teacher <span>after one of Kevin's AI workshops for teachers</span></p><blockquote>"The workshop gave me a whole new way to think about AI."</blockquote></li>
+      <li class="q t big"><p class="by">Teacher <span>after one of Kevin's AI workshops for teachers</span></p><blockquote>"I got tons of brilliant ideas from this workshop!"</blockquote></li>
       <li class="q t big"><p class="by">Teacher <span>after one of Kevin's AI workshops for teachers</span></p><blockquote>"More workshops need to be as practical as this one was."</blockquote></li>
-      <li class="q t"><p class="by">Teacher <span>after one of Kevin's AI workshops for teachers</span></p><blockquote>"The prompts were so awesome and it gave me a whole new way to think about AI."</blockquote></li>
-      <li class="q t"><p class="by">Teacher <span>after one of Kevin's AI workshops for teachers</span></p><blockquote>"I got tons of brilliant ideas from this workshop! Can't wait to utilize them in my class."</blockquote></li>
-      <li class="q t"><p class="by">Teacher <span>after one of Kevin's AI workshops for teachers</span></p><blockquote>"Thank you for showing us how to effectively use AI to make teaching more interesting and easier."</blockquote></li>
-      <li class="q t"><p class="by">Teacher <span>after one of Kevin's AI workshops for teachers</span></p><blockquote>"The most important reminder was how to take advantage of AI to learn efficiently without sacrificing thinking."</blockquote></li>
-      <li class="q s"><p class="by">Student <span>after one of Kevin's AI workshops for students</span></p><blockquote>"At school they don't really teach us how to use it. They just teach us mostly to not use it to cheat."</blockquote></li>
-      <li class="q s"><p class="by">Student <span>after one of Kevin's AI workshops for students</span></p><blockquote>"I actually find ways in which I can use AI that help me make work faster without removing the thinking process, which I find extremely satisfying."</blockquote></li>
-      <li class="q s"><p class="by">Student <span>after one of Kevin's AI workshops for students</span></p><blockquote>"Use AI to help learn more and better. Use AI as an assistant, not as a director."</blockquote></li>
-      <li class="q s"><p class="by">Student <span>after one of Kevin's AI workshops for students</span></p><blockquote>"He was very engaging, and we could all share what we thought. A nice balance between nice and firm."</blockquote></li>
-      <li class="q s"><p class="by">Student <span>after one of Kevin's AI workshops for students</span></p><blockquote>"Be active in using AI and don't use it lazily. People that use AI are going to replace people that don't."</blockquote></li>
-      <li class="q s"><p class="by">Student <span>after one of Kevin's AI workshops for students</span></p><blockquote>"At school we basically just learned how to write simple prompts. Through this class we learned how to write a clear prompt."</blockquote></li>
+      <li class="q t big"><p class="by">Teacher <span>after one of Kevin's AI workshops for teachers</span></p><blockquote>"Such an inspiring workshop!"</blockquote></li>
+      <li class="q t big"><p class="by">Teacher <span>after one of Kevin's AI workshops for teachers</span></p><blockquote>"Super useful in my future teaching."</blockquote></li>
+      <li class="q t big"><p class="by">Teacher <span>after one of Kevin's AI workshops for teachers</span></p><blockquote>"This really helped me to teach students to use AI to LEARN."</blockquote></li>
+      <li class="q t"><p class="by">Teacher <span>after one of Kevin's AI workshops for teachers</span></p><blockquote>"Thank you for showing us how to make teaching more interesting and easier."</blockquote></li>
+      <li class="q s"><p class="by">Student <span>after one of Kevin's AI workshops for students</span></p><blockquote>"The workshop was very engaging, and we could all share what we thought."</blockquote></li>
+      <li class="q s"><p class="by">Student <span>after one of Kevin's AI workshops for students</span></p><blockquote>"I can use AI to make work faster without removing the thinking process."</blockquote></li>
+      <li class="q s big"><p class="by">Student <span>after one of Kevin's AI workshops for students</span></p><blockquote>"At school they just teach us to not use it to cheat."</blockquote></li>
+      <li class="q s big"><p class="by">Student <span>after one of Kevin's AI workshops for students</span></p><blockquote>"Through this class we learned how to write a clear prompt."</blockquote></li>
+      <li class="q s big"><p class="by">Student <span>after one of Kevin's AI workshops for students</span></p><blockquote>"Use AI as an assistant, not as a director."</blockquote></li>
+      <li class="q s big"><p class="by">Student <span>after one of Kevin's AI workshops for students</span></p><blockquote>"People that use AI are going to replace people that don't."</blockquote></li>
       <li class="q o big"><p class="by">School staff <span>Australian International School Hong Kong</span></p><blockquote>"Very effective, not too rushed."</blockquote></li>
-      <li class="q o big"><p class="by">School staff <span>Australian International School Hong Kong</span></p><blockquote>"Kevin was very knowledgeable."</blockquote></li>
       <li class="q o big"><p class="by">School staff <span>Australian International School Hong Kong</span></p><blockquote>"Overall very satisfied."</blockquote></li>
+      <li class="q o big"><p class="by">School staff <span>Australian International School Hong Kong</span></p><blockquote>"Kevin was very knowledgeable."</blockquote></li>
       <li class="q o big"><p class="by">School staff <span>Australian International School Hong Kong</span></p><blockquote>"It was great!"</blockquote></li>
     </ul>
     <div class="wrap">
@@ -590,7 +663,9 @@ h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1;letter-spacing
 
 <!-- 7. Talk to Kevin -->
 <section class="talk" id="talk">
+  <i class="snap" aria-hidden="true"></i>
   <img class="deco" src="a/asterisk-beige.png" alt="" aria-hidden="true">
+  <div class="fit">
   <div class="wrap">
     <h2 class="rv">Talk to Kevin for more information</h2>
     <div class="me rv">
@@ -620,7 +695,7 @@ h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1;letter-spacing
       </a>
       <a class="way rv" href="../kevin/">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.500 20c1-3.700 4-5.500 7.500-5.500s6.500 1.800 7.500 5.500"/></svg>
-        <div><b>Save Kevin's contact</b><span>Opens his contact card</span></div>
+        <div><b>Save contact</b><span>Opens Kevin's contact card</span></div>
         <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
     </div>
@@ -632,6 +707,7 @@ h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1;letter-spacing
       </button>
     </div>
     <div class="foot"><span>© 2026 Adaptig</span><a href="https://adaptig.ai">adaptig.ai</a></div>
+  </div>
   </div>
 </section>
 
@@ -677,15 +753,13 @@ h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1;letter-spacing
   var live=!calm;
   if(live)scene.classList.add('live');
   /* how far the picture rises in step two: from where it sits under the first sentence to the top of the screen */
-  var probe=d.createElement('i');
-  probe.style.cssText='position:absolute;left:0;top:0;width:0;height:100vh;height:100svh;visibility:hidden;pointer-events:none';
-  d.body.appendChild(probe);
-  var panels=[].slice.call(d.querySelectorAll('.pp,.wp,.say'));
+  var panels=[].slice.call(d.querySelectorAll('.pp,.wp,.say,.how,.talk'));
+  panels.forEach(function(p){var f=p.querySelector('.fit'), s=d.createElement('i');s.className='snap2';s.setAttribute('aria-hidden','true');if(f)f.appendChild(s)});
   function place(){
     if(live)scene.style.setProperty('--up',Math.max(0,stage.offsetTop-40)+'px');
-    /* a one-screen panel that does not fit this screen is marked so it can scroll inside */
-    var sv=probe.offsetHeight||w.innerHeight;
-    panels.forEach(function(p){var f=p.querySelector('.fit');p.classList.toggle('tall',!!f&&f.offsetHeight>sv+2)});
+    /* a one-screen panel that does not fit the screen as it is now gets a second stop at its bottom */
+    var vh=w.innerHeight;
+    panels.forEach(function(p){var f=p.querySelector('.fit');p.classList.toggle('tall',!!f&&f.offsetHeight>vh+2)});
   }
   place();
   w.addEventListener('load',place);
@@ -778,6 +852,19 @@ h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1;letter-spacing
     })});
     show(0);
   }
+
+  /* the three stages: tap a card for its detail, tap again to close. One open at a time, so they stay on one screen. */
+  var stages=[].slice.call(d.querySelectorAll('.stagecard'));
+  stages.forEach(function(c){
+    var b=c.querySelector('.tog');
+    c.setOpen=function(on){c.classList.toggle('open',on);b.setAttribute('aria-expanded',on?'true':'false');b.firstElementChild.textContent=on?'Close':'Details'};
+    c.addEventListener('click',function(){
+      var on=!c.classList.contains('open');
+      stages.forEach(function(o){o.setOpen(false)});
+      c.setOpen(on);
+      setTimeout(place,460);
+    });
+  });
 
   /* the scroll cue also moves the page on when tapped */
   if(cue)cue.addEventListener('click',function(){
