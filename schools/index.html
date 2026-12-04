@@ -110,6 +110,14 @@ h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1;letter-spacing
 .scene .box{position:relative;padding:64px 22px 56px;max-width:720px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:26px}
 .said{width:100%;font-family:var(--display);font-weight:700;font-size:clamp(25px,6.6vw,40px);line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
 .said b{font-weight:800;color:var(--orange)}
+.said p{margin:0}
+.ans{width:100%}
+/* the answer names all three stages, each with the shape it carries further down the page */
+.three{list-style:none;margin:.62em 0 0;padding:0;display:grid;gap:.4em;font-size:.68em;line-height:1.2;letter-spacing:-.01em;text-wrap:wrap}
+.three li{display:grid;grid-template-columns:1.25em 3.3em 1fr;column-gap:.5em;align-items:start}
+.three img{width:1.25em;height:1.2em;object-fit:contain}
+.three strong{font-weight:800}
+.three span{font-family:var(--body);font-weight:600;letter-spacing:0}
 .stage{width:var(--s);height:var(--s);position:relative;flex:none}
 .grid{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
 .tile{padding:14px 14px 12px;display:flex;flex-direction:column;justify-content:space-between;transition:transform 1.05s var(--ease),border-radius .5s ease .55s}
@@ -389,6 +397,12 @@ h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1;letter-spacing
 .dock img{width:36px;height:36px;border-radius:50%;object-fit:cover;object-position:50% 30%;border:2px solid var(--ink)}
 
 /* small phones (by screen size, which does not change as the browser bars fold away) */
+@media (max-width:859px) and (max-device-height:600px){
+  .js .scene.live{--s:min(76vw,340px,33vh)}
+  @supports (height:1svh){.js .scene.live{--s:min(76vw,340px,33svh)}}
+  .js .scene.live .said{font-size:18px}
+  .three{gap:.3em;margin-top:.5em}
+}
 @media (max-width:859px) and (max-device-height:820px){
   .js .pp>.fit,.js .wp>.fit,.js .say>.fit{padding-top:20px;padding-bottom:calc(66px + env(safe-area-inset-bottom))}
   .proof h2,.who h2,.say h2,.how h2{font-size:28px}
@@ -504,7 +518,14 @@ h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1;letter-spacing
       <div class="ring"></div>
       <div class="badge"><img src="a/logo.png" alt="" width="440" height="112"></div>
     </div>
-    <p class="said s2"><span>We bring it together in <b>one approach</b> that empowers the people in your school by raising AI literacy for everyone.</span></p>
+    <div class="said s2"><div class="ans">
+      <p>We bring it together in <b>one approach</b> that empowers the people in your school.</p>
+      <ul class="three">
+        <li><img src="a/asterisk-orange.png" alt="" width="240" height="228"><strong>Spark</strong><span>AI literacy for everyone</span></li>
+        <li><img src="a/quatrefoil-blue.png" alt="" width="240" height="204"><strong>Shift</strong><span>AI champions who build dozens of solutions</span></li>
+        <li><img src="a/halfdome-green.png" alt="" width="240" height="233"><strong>Shape</strong><span>Leaders who drive the school forward</span></li>
+      </ul>
+    </div></div>
   </div></div>
 </section>
 
