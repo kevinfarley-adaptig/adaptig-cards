@@ -532,6 +532,47 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
   @keyframes sheetup { to { transform: translateY(-101%); } }
 }
 .worked { padding-bottom: 68px; }
+
+/* navigation menus */
+@media (min-width: 820px) and (max-width: 919px) { .nav { display: none; } }
+.nav { align-items: center; }
+.top-actions { display: flex; align-items: center; gap: 8px; }
+.more { position: relative; }
+.more-btn { font: inherit; color: var(--ink-soft); background: none; border: 0; padding: 6px 0; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.more-btn::after { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .2s ease; }
+.more-btn:hover, .more.open .more-btn { color: var(--ink); }
+.more.open .more-btn::after { transform: translateY(2px) rotate(225deg); }
+.more-btn:focus-visible, .menu-btn:focus-visible { outline: 3px solid var(--board); outline-offset: 3px; }
+.more-menu { position: absolute; right: -14px; top: calc(100% + 12px); min-width: 230px; padding: 8px; background: var(--card); border: 2px solid var(--ink); border-radius: 8px; box-shadow: 0 14px 40px rgba(20,32,28,.16);
+  display: grid; opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity .18s ease, transform .18s ease, visibility .18s; }
+.more.open .more-menu, .more:focus-within .more-menu { opacity: 1; visibility: visible; transform: none; }
+@media (hover: hover) { .more:hover .more-menu { opacity: 1; visibility: visible; transform: none; } .more-menu::before { content: ""; position: absolute; left: 0; right: 0; top: -14px; height: 14px; } }
+.nav .more-menu a { padding: 9px 12px; border-radius: 5px; color: var(--ink); white-space: nowrap; }
+.nav .more-menu a:hover { background: var(--marker); }
+.menu-btn { display: none; }
+.js .menu-btn { display: inline-flex; align-items: center; gap: 8px; font-family: var(--display); font-weight: 700; font-size: 14px; padding: 8px 12px; border-radius: 6px; border: 2px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; }
+@media (min-width: 920px) { .js .menu-btn { display: none; } }
+.menu-ico { display: grid; gap: 3px; width: 16px; }
+.menu-ico i { height: 2px; background: currentColor; border-radius: 1px; transition: transform .22s ease, opacity .22s ease; }
+.menu-btn[aria-expanded="true"] { background: var(--ink); color: var(--paper); }
+.menu-btn[aria-expanded="true"] .menu-ico i:nth-child(1) { transform: translateY(5px) rotate(45deg); }
+.menu-btn[aria-expanded="true"] .menu-ico i:nth-child(2) { opacity: 0; }
+.menu-btn[aria-expanded="true"] .menu-ico i:nth-child(3) { transform: translateY(-5px) rotate(-45deg); }
+.mobile-menu { position: absolute; left: 0; right: 0; top: 100%; background: var(--paper); border-top: 1px solid var(--rule); border-bottom: 2px solid var(--ink); box-shadow: 0 24px 40px rgba(20,32,28,.18);
+  max-height: calc(100vh - 60px); max-height: calc(100svh - 60px); overflow-y: auto; overscroll-behavior: contain; }
+.mobile-menu[hidden] { display: none; }
+.mobile-menu .wrap { display: grid; min-height: 0; gap: 0; justify-content: stretch; align-items: stretch; padding-top: 4px; padding-bottom: 10px; }
+.mobile-menu a { display: flex; align-items: baseline; gap: 14px; padding: 10px 0; font-family: var(--display); font-weight: 800; font-size: 20px; letter-spacing: -.02em; text-decoration: none; border-bottom: 1px solid var(--rule); }
+.mobile-menu a:last-child { border-bottom: 0; }
+.mobile-menu a b { font-weight: 700; font-size: 12px; letter-spacing: .1em; color: var(--board); width: 20px; }
+.mobile-menu a:active { background: var(--marker); }
+.name, .top .btn-small { white-space: nowrap; }
+@media (max-width: 380px) { .menu-word { display: none; } .top .wrap { gap: 10px; } .top .btn-small { padding: 8px 10px; } .js .menu-btn { padding: 10px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .mobile-menu:not([hidden]) { animation: menuin .28s cubic-bezier(.2,.8,.2,1); }
+  @keyframes menuin { from { opacity: 0; transform: translateY(-10px); } }
+  .mobile-menu:not([hidden]) a { animation: heroin .4s cubic-bezier(.2,.8,.2,1) backwards; animation-delay: calc(var(--i) * 28ms + 40ms); }
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Kevin Farley","jobTitle":"Head of Adaptig for Education","url":"https://kevinfarley.com/","worksFor":{"@type":"Organization","name":"Adaptig","url":"https://adaptig.ai"},"sameAs":["https://www.linkedin.com/in/farleykm"],"address":{"@type":"PostalAddress","addressLocality":"Hong Kong"}}</script>
 </head>
@@ -546,9 +587,11 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
       <a href="#results">Results</a>
       <a href="#writing">Writing</a>
       <a href="#teachers">For teachers</a>
+      <div class="more"><button type="button" class="more-btn" aria-expanded="false" aria-controls="moreMenu">More</button><div class="more-menu" id="moreMenu"><a href="#views">What I've learned</a><a href="#story">My story</a><a href="#adaptig">Adaptig</a><a href="#faq">Questions</a><a href="#ngos">For NGOs and charities</a><a href="#contact">Get in touch</a></div></div>
     </nav>
-    <a class="btn btn-solid btn-small" href="https://ro.am/kevin.farley/">Book a call</a>
+    <div class="top-actions"><a class="btn btn-solid btn-small" href="https://ro.am/kevin.farley/">Book a call</a><button type="button" class="menu-btn" aria-expanded="false" aria-controls="mobileMenu"><span class="menu-ico" aria-hidden="true"><i></i><i></i><i></i></span><span class="menu-word">Menu</span></button></div>
   </div>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="All sections" hidden><div class="wrap"><a href="#work" style="--i:0"><b>01</b>The programme</a><a href="#check" style="--i:1"><b>02</b>Two-minute check</a><a href="#results" style="--i:2"><b>03</b>Results</a><a href="#views" style="--i:3"><b>04</b>What I've learned</a><a href="#story" style="--i:4"><b>05</b>My story</a><a href="#adaptig" style="--i:5"><b>06</b>Adaptig</a><a href="#writing" style="--i:6"><b>07</b>Writing</a><a href="#teachers" style="--i:7"><b>08</b>For teachers</a><a href="#faq" style="--i:8"><b>09</b>Questions</a><a href="#ngos" style="--i:9"><b>10</b>For NGOs and charities</a><a href="#contact" style="--i:10"><b>11</b>Get in touch</a></div></nav>
   <div class="readbar" aria-hidden="true"></div>
 </header>
 
@@ -1548,6 +1591,31 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
     }
     b.textContent = '0' + tail; requestAnimationFrame(step);
   }
+})();
+(function () {
+  var mb = document.querySelector('.menu-btn'), mm = document.getElementById('mobileMenu');
+  var more = document.querySelector('.more'), moreBtn = document.querySelector('.more-btn');
+  function setMenu(open) {
+    mb.setAttribute('aria-expanded', open ? 'true' : 'false');
+    mb.querySelector('.menu-word').textContent = open ? 'Close' : 'Menu';
+    mm.hidden = !open;
+  }
+  function setMore(open) { moreBtn.setAttribute('aria-expanded', open ? 'true' : 'false'); more.classList.toggle('open', open); }
+  if (mb && mm) {
+    mb.addEventListener('click', function () { setMenu(mm.hidden); });
+    mm.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+    window.addEventListener('resize', function () { if (window.innerWidth >= 920) setMenu(false); });
+  }
+  if (more && moreBtn) {
+    moreBtn.addEventListener('click', function (e) { e.stopPropagation(); setMore(!more.classList.contains('open')); });
+    more.addEventListener('click', function (e) { if (e.target.closest('a')) setMore(false); });
+    document.addEventListener('click', function (e) { if (!more.contains(e.target)) setMore(false); });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (mm && !mm.hidden) { setMenu(false); mb.focus(); }
+    if (more && more.classList.contains('open')) { setMore(false); moreBtn.focus(); }
+  });
 })();
 </script>
 
