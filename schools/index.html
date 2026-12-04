@@ -120,6 +120,12 @@ h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1;letter-spacing
 .js .scene.live .said2 p:last-child{opacity:var(--b,0)}
 .scene:not(.live) .said2 p{grid-area:auto}
 .scene:not(.live) .said2{gap:14px}
+/* the cue that says keep scrolling, only while the scene is pinned */
+.cue{display:none}
+.js .scene.live .cue{display:inline-flex;align-items:center;gap:10px;position:absolute;left:14px;bottom:calc(20px + env(safe-area-inset-bottom));height:46px;font-family:var(--display);font-weight:800;font-size:17px;line-height:1;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:0 18px 0 6px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cue i{width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;overflow:hidden;flex:none}
+.cue svg{width:16px;height:16px;animation:fall 1.3s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes fall{0%{transform:translateY(-24px)}60%,100%{transform:translateY(24px)}}
 
 /* 3. proof */
 .proof{background:var(--ink);color:var(--paper);padding:72px 0 64px;border-radius:36px 36px 0 0;position:relative;z-index:1}
@@ -232,7 +238,7 @@ h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1;letter-spacing
 .talk .deco{position:absolute;right:-48px;top:-48px;width:140px;opacity:.9;animation:spin 50s linear infinite}
 
 /* floating bar */
-.dock{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;display:flex;justify-content:center;pointer-events:none;transform:translateY(140%);transition:transform .45s var(--ease)}
+.dock{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;display:flex;justify-content:flex-end;pointer-events:none;transform:translateY(140%);transition:transform .45s var(--ease)}
 .dock.on{transform:none}
 .dock a{pointer-events:auto;display:flex;align-items:center;gap:12px;text-decoration:none;background:var(--orange);color:var(--ink);font-family:var(--display);font-weight:800;font-size:18px;border-radius:999px;padding:8px 22px 8px 8px;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
 .dock img{width:42px;height:42px;border-radius:50%;object-fit:cover;object-position:50% 30%;border:2px solid var(--ink)}
@@ -251,6 +257,9 @@ h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1;letter-spacing
   .way.first{grid-column:1/-1}
   .voices{grid-template-columns:1fr 1fr}
   .stage{--s:min(44vh,400px)}
+  .js .scene.live .cue{left:50%;transform:translateX(-50%);bottom:26px;height:52px;font-size:19px;padding:0 22px 0 7px}
+  .cue i{width:36px;height:36px}
+  .dock{left:24px;right:24px;bottom:20px}
   .proof h2{max-width:none}
 }
 @media (prefers-reduced-motion:reduce){
@@ -315,6 +324,7 @@ h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1;letter-spacing
       <div class="badge"><img src="a/asterisk-orange.png" alt=""></div>
     </div>
     <p class="one" aria-hidden="true">One approach. The whole school.</p>
+    <button class="cue" id="cue" type="button" aria-label="Keep scrolling"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg></i>Scroll</button>
   </div>
 </section>
 
@@ -552,6 +562,43 @@ h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1;letter-spacing
   w.addEventListener('scroll',onScroll,{passive:true});
   w.addEventListener('resize',onScroll);
   frame();
+
+  /* never rest half way between two scenes: when scrolling stops with a join on screen,
+     finish the move in the direction of travel. Scenes taller than the screen scroll freely inside. */
+  if(!calm){
+    var scenes=[].slice.call(d.querySelectorAll('.hero,.scene,.proof,.how,.who,.say,.talk'));
+    var lastY=w.pageYOffset, dir=1, timer=0, touching=false, busy=0;
+    function settle(){
+      timer=0;
+      if(touching)return;
+      if(Date.now()<busy){timer=setTimeout(settle,busy-Date.now()+20);return}
+      var y=w.pageYOffset, vh=w.innerHeight, max=root.scrollHeight-vh, prev=0, next=max, ok=y>=max-2, i, s, top, end;
+      for(i=0;i<scenes.length&&!ok;i++){
+        s=scenes[i]; top=Math.min(s.offsetTop,max); end=s.offsetTop+s.offsetHeight-vh;
+        if(Math.abs(y-top)<=2||(y>=top&&y<=end+2)){ok=true;break}
+        if(top<y&&top>prev)prev=top;
+        if(end>top&&end<y&&end>prev)prev=end;
+        if(top>y&&top<next)next=top;
+      }
+      if(ok)return;
+      var near=vh*.08, to=dir>0?(y-prev<near?prev:next):(next-y<near?next:prev);
+      if(Math.abs(to-y)<2)return;
+      busy=Date.now()+700;
+      w.scrollTo({top:to,behavior:'smooth'});
+    }
+    function wait(ms){clearTimeout(timer);timer=setTimeout(settle,ms)}
+    function hands(){busy=0}
+    w.addEventListener('scroll',function(){var y=w.pageYOffset;if(y!==lastY){dir=y>lastY?1:-1;lastY=y}wait(150)},{passive:true});
+    w.addEventListener('wheel',hands,{passive:true});
+    w.addEventListener('keydown',hands);
+    w.addEventListener('touchstart',function(){touching=true;busy=0;clearTimeout(timer)},{passive:true});
+    w.addEventListener('touchend',function(){touching=false;wait(180)},{passive:true});
+    w.addEventListener('touchcancel',function(){touching=false;wait(180)},{passive:true});
+  }
+
+  /* the scroll cue also moves the page on when tapped */
+  var cue=d.getElementById('cue');
+  if(cue)cue.addEventListener('click',function(){w.scrollBy({top:w.innerHeight*.75,behavior:'smooth'})});
 
   /* forward this page */
   var share=d.getElementById('share'), label=d.getElementById('share-label');
