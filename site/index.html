@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kevin Farley</title>
+<meta name="description" content="Building real intelligence in education. Kevin Farley helps schools and universities adopt AI across the whole organisation. Head of Adaptig for Education, Hong Kong.">
+<link rel="canonical" href="https://kevinfarley.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kevinfarley.com/">
+<meta property="og:title" content="Kevin Farley: Building real intelligence in education">
+<meta property="og:description" content="AI adoption for schools and universities: lay the foundation, draw up the plans, build. Take the two-minute check to see where your school stands.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Schibsted+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Layout idea: a marked-up page. News-style grotesque headlines, a reading serif,
+     and one highlighter pen that marks the phrases that matter. Single light theme by choice. */
+  color-scheme: light;
+  --paper: #F1F4EE;
+  --card: #FFFFFF;
+  --ink: #14201C;
+  --ink-soft: #4A5852;
+  --board: #1F5A46;
+  --marker: #FFDD4A;
+  --rule: #D5DCD3;
+  /* Adaptig band only */
+  --adaptig-charcoal: #212124;
+  --adaptig-beige: #f9f5ea;
+  --adaptig-orange: #fa5929;
+  --display: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --body: "Literata", Georgia, "Times New Roman", serif;
+  --wrap: 1080px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 18px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { font-family: var(--display); line-height: 1.08; margin: 0; text-wrap: balance; letter-spacing: -0.02em; }
+p { margin: 0; }
+a { color: inherit; }
+a:focus-visible, .btn:focus-visible { outline: 3px solid var(--board); outline-offset: 3px; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 22px; }
+.eyebrow {
+  font-family: var(--display); font-weight: 700; font-size: 13px;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--board);
+}
+.mark {
+  background: linear-gradient(var(--marker), var(--marker)) no-repeat 0 88% / 100% 0.42em;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  padding: 0 0.06em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero .mark { animation: sweep 0.9s 0.35s cubic-bezier(.2,.7,.2,1) backwards; }
+  @keyframes sweep { from { background-size: 0% 0.42em; } }
+}
+
+/* Header */
+.top {
+  position: sticky; top: 0; z-index: 5;
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--rule);
+}
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; }
+.name { font-family: var(--display); font-weight: 800; font-size: 19px; text-decoration: none; letter-spacing: -0.02em; }
+.nav { display: none; gap: 26px; font-family: var(--display); font-weight: 500; font-size: 15px; }
+.nav a { text-decoration: none; color: var(--ink-soft); }
+.nav a:hover { color: var(--ink); }
+@media (min-width: 820px) { .nav { display: flex; } }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: var(--display); font-weight: 700; font-size: 16px;
+  padding: 13px 22px; border-radius: 6px; text-decoration: none;
+  border: 2px solid var(--ink); transition: transform .15s ease, background .15s ease;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn-solid { background: var(--ink); color: var(--paper); }
+.btn-line { background: transparent; color: var(--ink); }
+.btn-small { padding: 8px 14px; font-size: 14px; }
+
+/* Hero */
+.hero { padding: 56px 0 48px; }
+.hero-grid { display: grid; gap: 40px; align-items: center; }
+@media (min-width: 880px) { .hero-grid { grid-template-columns: 1.35fr 0.65fr; gap: 56px; } .hero { padding: 88px 0 72px; } }
+.hero h1 { font-weight: 800; font-size: clamp(38px, 7.2vw, 72px); margin-top: 18px; }
+.lede { font-size: clamp(18px, 2.2vw, 21px); color: var(--ink-soft); max-width: 34em; margin-top: 24px; }
+.steps { font-family: var(--display); font-weight: 700; font-size: clamp(20px, 2.8vw, 26px); letter-spacing: -0.01em; margin-top: 20px; }
+.lede strong { color: var(--ink); font-weight: 600; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.portrait {
+  aspect-ratio: 4 / 5; width: 100%; max-width: 340px; justify-self: center;
+  border: 2px dashed var(--board); border-radius: 8px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  text-align: center; padding: 20px; color: var(--board);
+  font-family: var(--display); font-weight: 500; font-size: 15px;
+  background: color-mix(in srgb, var(--board) 6%, var(--paper));
+}
+.portrait b { font-size: 44px; font-weight: 800; letter-spacing: -0.03em; }
+
+.portrait-img { width: 100%; height: auto; max-width: 340px; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; border-radius: 8px; justify-self: center; display: block; }
+
+/* Proof strip */
+.proof { border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule); }
+.proof-grid { display: grid; grid-template-columns: 1fr 1fr; }
+@media (min-width: 820px) { .proof-grid { grid-template-columns: repeat(4, 1fr); } }
+.fact { padding: 22px 18px 22px 0; }
+.fact + .fact { padding-left: 18px; border-left: 1px solid var(--rule); }
+@media (max-width: 819px) {
+  .fact:nth-child(3) { padding-left: 0; border-left: 0; }
+  .fact:nth-child(n+3) { border-top: 1px solid var(--rule); }
+}
+.fact b { display: block; font-family: var(--display); font-weight: 800; font-size: clamp(28px, 4.5vw, 40px); letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+.fact span { display: block; margin-top: 8px; font-size: 15px; line-height: 1.4; color: var(--ink-soft); }
+
+/* Sections */
+.worked { padding: 44px 0 0; }
+.worked-grid { display: grid; gap: 28px; margin-top: 18px; }
+@media (min-width: 820px) { .worked-grid { grid-template-columns: 0.8fr 1.2fr; gap: 56px; } }
+.worked h3 { font-weight: 800; font-size: 20px; }
+.worked h3.sub { margin-top: 22px; }
+.worked h3 span { font-weight: 500; font-size: 14px; color: var(--ink-soft); letter-spacing: 0; margin-left: 6px; }
+.names { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.names li { font-family: var(--display); font-weight: 500; font-size: 15px; line-height: 1.3; padding: 8px 12px; background: var(--card); border-radius: 4px; box-shadow: 0 1px 2px rgba(20,32,28,.08); }
+
+section { padding: 72px 0; scroll-margin-top: 64px; }
+.sec-head { max-width: 40em; margin-bottom: 36px; }
+.sec-head h2 { font-weight: 800; font-size: clamp(30px, 4.6vw, 46px); margin-top: 12px; }
+.sec-head p { margin-top: 16px; color: var(--ink-soft); }
+
+/* Work with me */
+.offers { display: grid; gap: 20px; }
+@media (min-width: 880px) { .offers { grid-template-columns: repeat(3, 1fr); } }
+.offer {
+  background: var(--card); border-radius: 8px; padding: 28px 26px 26px;
+  box-shadow: 0 1px 2px rgba(20,32,28,.06), 0 10px 28px rgba(20,32,28,.07);
+  display: flex; flex-direction: column; gap: 14px;
+}
+.offer h3 { font-weight: 800; font-size: 25px; }
+.offer .for { font-family: var(--display); font-weight: 500; font-size: 14px; color: var(--board); }
+.offer p { font-size: 17px; }
+.offer ul { margin: 4px 0 0; padding: 14px 0 0; list-style: none; border-top: 1px solid var(--rule); display: grid; gap: 8px; font-size: 16px; line-height: 1.4; }
+.offer li { padding-left: 18px; position: relative; }
+.offer li::before { content: ""; position: absolute; left: 0; top: 0.5em; width: 9px; height: 5px; background: var(--marker); }
+
+.starts { margin-top: 44px; padding-top: 28px; border-top: 2px solid var(--ink); }
+.starts-grid { display: grid; gap: 24px; margin-top: 16px; }
+@media (min-width: 820px) { .starts-grid { grid-template-columns: 1fr 1fr; gap: 56px; } }
+.starts h3 { font-weight: 700; font-size: 22px; }
+.starts p:not(.eyebrow) { margin-top: 8px; font-size: 17px; color: var(--ink-soft); }
+
+/* Journey click-through */
+.journey { display: grid; gap: 24px; align-items: stretch; }
+@media (min-width: 880px) { .journey { grid-template-columns: 1fr 1fr; gap: 40px; } }
+.scene { background: var(--card); border-radius: 8px; padding: 18px; display: flex; align-items: center;
+  box-shadow: 0 1px 2px rgba(20,32,28,.06), 0 10px 28px rgba(20,32,28,.07); }
+.scene svg { width: 100%; height: auto; display: block; }
+.scene g { transition: opacity .45s ease; }
+.ground { stroke: var(--ink); stroke-width: 2; }
+.found { fill: var(--ink); }
+.found-top { fill: var(--marker); }
+.plan { fill: none; stroke: var(--board); stroke-width: 2; stroke-dasharray: 6 5; }
+.measure { stroke: var(--board); stroke-width: 1.2; opacity: .6; }
+.wall { fill: var(--paper); stroke: var(--ink); stroke-width: 2.5; }
+.roof { fill: var(--board); stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; }
+.door { fill: var(--ink); }
+.win { fill: var(--marker); stroke: var(--ink); stroke-width: 2; }
+.bar, .pole { stroke: var(--ink); stroke-width: 2; }
+.flag { fill: var(--marker); stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
+.journey[data-step="1"] .g-build, .journey[data-step="2"] .g-build, .journey[data-step="3"] .g-plan { opacity: 0; }
+.journey[data-step="1"] .g-plan { opacity: .16; }
+.steps-ui { display: flex; flex-direction: column; gap: 18px; }
+.tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.tab { font-family: var(--display); font-weight: 700; font-size: 14px; padding: 12px 4px; white-space: nowrap; cursor: pointer;
+  background: transparent; color: var(--ink); border: 2px solid var(--ink); border-radius: 6px; }
+.tab b { display: inline-block; margin-right: 2px; color: var(--board); }
+.tab[aria-selected="true"] { background: var(--ink); color: var(--paper); }
+.tab[aria-selected="true"] b { color: var(--marker); }
+.tab:focus-visible { outline: 3px solid var(--board); outline-offset: 3px; }
+.panel { display: flex; flex-direction: column; gap: 12px; }
+.panel[hidden] { display: none; }
+.panel h3 { font-weight: 800; font-size: 28px; }
+.panel .for { font-family: var(--display); font-weight: 500; font-size: 14px; color: var(--board); }
+.panel ul { margin: 4px 0 0; padding: 14px 0 0; list-style: none; border-top: 1px solid var(--rule); display: grid; gap: 8px; font-size: 16px; line-height: 1.4; }
+.panel li { padding-left: 18px; position: relative; }
+.panel li::before { content: ""; position: absolute; left: 0; top: 0.5em; width: 9px; height: 5px; background: var(--marker); }
+.explain { margin: 4px 0 0; padding: 14px 0 0; border-top: 1px solid var(--rule); display: grid; gap: 12px; }
+.explain dt { font-family: var(--display); font-weight: 700; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--board); }
+.explain dd { margin: 3px 0 0; font-size: 16px; line-height: 1.45; }
+.panel .next { align-self: flex-start; margin-top: 8px; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .scene g { transition: none; } }
+
+/* Views */
+.views { background: var(--board); color: var(--paper); }
+.views .eyebrow { color: var(--marker); }
+.views .sec-head p { color: color-mix(in srgb, var(--paper) 80%, transparent); }
+.view-list { display: grid; gap: 0; }
+@media (min-width: 820px) { .view-list { grid-template-columns: 1fr 1fr; column-gap: 56px; } }
+.view { padding: 26px 0; border-top: 1px solid color-mix(in srgb, var(--paper) 28%, transparent); }
+.view h3 { font-weight: 700; font-size: 24px; }
+.view p { margin-top: 10px; font-size: 17px; color: color-mix(in srgb, var(--paper) 86%, transparent); }
+
+/* Story */
+.story-grid { display: grid; gap: 36px; }
+@media (min-width: 880px) { .story-grid { grid-template-columns: 0.8fr 1.2fr; gap: 64px; } }
+.timeline { list-style: none; margin: 0; padding: 0; display: grid; }
+.timeline li { display: grid; grid-template-columns: 92px 1fr; gap: 16px; padding: 18px 0; border-top: 1px solid var(--rule); }
+.timeline li:last-child { border-bottom: 1px solid var(--rule); }
+.when { font-family: var(--display); font-weight: 800; font-size: 15px; padding-top: 3px; font-variant-numeric: tabular-nums; }
+.timeline p { font-size: 17px; }
+.creds { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px; }
+.creds span { font-family: var(--display); font-weight: 500; font-size: 14px; padding: 6px 12px; border: 1.5px solid var(--ink); border-radius: 4px; }
+
+/* Adaptig band: Adaptig's own colours, used only here */
+.adaptig { background: var(--adaptig-charcoal); color: var(--adaptig-beige); }
+.adaptig .eyebrow { color: var(--adaptig-orange); }
+.adaptig-grid { display: grid; gap: 36px; align-items: start; }
+@media (min-width: 880px) { .adaptig-grid { grid-template-columns: 1fr 1fr; gap: 64px; } }
+.adaptig h2 { font-weight: 800; font-size: clamp(30px, 4.6vw, 46px); margin-top: 12px; }
+.adaptig p { margin-top: 16px; color: color-mix(in srgb, var(--adaptig-beige) 82%, transparent); }
+.adaptig .btn { margin-top: 28px; background: var(--adaptig-orange); border-color: var(--adaptig-orange); color: var(--adaptig-charcoal); }
+.lines { list-style: none; margin: 0; padding: 0; }
+.lines li { display: grid; grid-template-columns: 78px 1fr; gap: 14px; padding: 16px 0; border-top: 1px solid color-mix(in srgb, var(--adaptig-beige) 24%, transparent); font-size: 17px; }
+.lines li:last-child { border-bottom: 1px solid color-mix(in srgb, var(--adaptig-beige) 24%, transparent); }
+.lines b { font-family: var(--display); font-weight: 800; color: var(--adaptig-beige); }
+.lines span { color: color-mix(in srgb, var(--adaptig-beige) 82%, transparent); }
+
+/* Check */
+.check-sec { padding-top: 0; }
+.check { background: var(--card); border-radius: 8px; padding: 26px 22px; max-width: 720px;
+  box-shadow: 0 1px 2px rgba(20,32,28,.06), 0 10px 28px rgba(20,32,28,.07); }
+.check .for { font-family: var(--display); font-weight: 500; font-size: 14px; color: var(--board); }
+.check h3 { font-weight: 800; font-size: clamp(22px, 3.4vw, 28px); margin-top: 8px; }
+.check h4 { font-family: var(--display); font-weight: 700; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--board); margin: 22px 0 0; }
+.prog { height: 6px; background: var(--rule); border-radius: 3px; margin-bottom: 18px; overflow: hidden; }
+.prog span { display: block; height: 100%; width: 12.5%; background: var(--board); transition: width .3s ease; }
+.opts { display: grid; gap: 10px; margin-top: 18px; }
+.opt { font-family: var(--display); font-weight: 700; font-size: 17px; text-align: left; padding: 15px 16px; cursor: pointer;
+  background: var(--paper); color: var(--ink); border: 2px solid var(--ink); border-radius: 6px; }
+.opt:hover, .opt:focus-visible { background: var(--marker); }
+.opt:focus-visible { outline: 3px solid var(--board); outline-offset: 3px; }
+.back { margin-top: 18px; background: none; border: 0; padding: 4px 0; cursor: pointer; font-family: var(--display); font-weight: 500; font-size: 15px; color: var(--ink-soft); text-decoration: underline; }
+.back:focus-visible { outline: 3px solid var(--board); outline-offset: 3px; }
+.check-r p { margin-top: 12px; }
+.check-r ul { margin: 10px 0 0; padding-left: 20px; display: grid; gap: 6px; font-size: 17px; }
+.meters { display: grid; gap: 12px; margin-top: 20px; }
+.meter-row { display: grid; grid-template-columns: 96px 1fr; gap: 12px; align-items: center; font-family: var(--display); font-size: 15px; }
+.meter-row b { font-weight: 700; }
+.meter-bar { height: 12px; background: var(--rule); border-radius: 6px; overflow: hidden; }
+.meter-bar span { display: block; height: 100%; background: var(--board); border-radius: 6px; }
+.meter-row em { grid-column: 2; font-style: normal; font-weight: 500; color: var(--ink-soft); margin-top: -6px; }
+.levelline { color: var(--ink-soft); }
+.ladder { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-top: 16px; }
+@media (min-width: 620px) { .ladder { grid-template-columns: repeat(4, 1fr); } }
+.ladder span { font-family: var(--display); font-weight: 500; font-size: 13px; text-align: center; padding: 8px 4px; border-radius: 4px; background: var(--paper); color: var(--ink-soft); }
+.ladder span.on { background: var(--ink); color: var(--paper); font-weight: 700; }
+.movehead { font-family: var(--display); font-weight: 700; font-size: 19px; margin-top: 8px !important; }
+.mailnote { font-family: var(--display); font-size: 14px; color: var(--ink-soft); overflow-wrap: anywhere; }
+.hero-check { margin-top: 16px; font-family: var(--display); font-size: 15px; color: var(--ink-soft); }
+
+/* Forms */
+.form { display: grid; gap: 12px; margin-top: 22px; max-width: 520px; }
+.form label { display: grid; gap: 4px; font-family: var(--display); font-weight: 500; font-size: 14px; color: var(--ink-soft); }
+.form input, .form select { font: inherit; font-size: 16px; padding: 11px 12px; border: 2px solid var(--ink); border-radius: 6px; background: var(--paper); color: var(--ink); }
+.form input:focus-visible, .form select:focus-visible { outline: 3px solid var(--board); outline-offset: 2px; }
+.form .check-line { display: flex; gap: 8px; align-items: center; }
+.form .check-line input { width: 18px; height: 18px; }
+.form .btn { justify-self: start; cursor: pointer; }
+.hp { position: absolute; left: -9999px; }
+.sent { margin-top: 14px; font-family: var(--display); font-weight: 700; color: var(--board); }
+
+/* Teachers */
+.teachers .offer h3 { font-size: 22px; }
+.teachers .cta { margin-top: 26px; }
+.teachers .mailnote { margin-top: 12px; }
+.book { margin-top: 40px; padding-top: 28px; border-top: 2px solid var(--ink); display: grid; gap: 20px; align-items: center; }
+@media (min-width: 820px) { .book { grid-template-columns: 1fr auto; gap: 48px; } }
+.book h3 { font-weight: 800; font-size: 24px; margin-top: 10px; }
+.book p:not(.eyebrow) { margin-top: 10px; color: var(--ink-soft); max-width: 36em; }
+.book .btn { justify-self: start; }
+
+/* Results */
+.results-grid { display: grid; gap: 20px; }
+@media (min-width: 880px) { .results-grid { grid-template-columns: 1fr 1fr; } }
+.case { background: var(--card); border-radius: 8px; padding: 28px 26px; box-shadow: 0 1px 2px rgba(20,32,28,.06), 0 10px 28px rgba(20,32,28,.07); display: flex; flex-direction: column; gap: 12px; }
+.case h3 { font-weight: 800; font-size: 25px; }
+.case .for { font-family: var(--display); font-weight: 500; font-size: 14px; color: var(--board); }
+.case p { font-size: 17px; }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 6px 0 0; padding: 16px 0 0; border-top: 1px solid var(--rule); }
+.stats b { display: block; font-family: var(--display); font-weight: 800; font-size: 30px; letter-spacing: -0.02em; line-height: 1; }
+.stats span { display: block; font-size: 14px; line-height: 1.35; color: var(--ink-soft); margin-top: 6px; }
+.case blockquote { margin: 4px 0 0; padding-left: 14px; border-left: 4px solid var(--marker); font-style: italic; font-size: 17px; }
+.case .basis { font-family: var(--display); font-size: 13px; color: var(--ink-soft); }
+
+/* Writing */
+.posts { display: grid; gap: 20px; }
+@media (min-width: 880px) { .posts { grid-template-columns: repeat(3, 1fr); } }
+.post { background: var(--card); border-radius: 8px; padding: 26px; text-decoration: none; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 1px 2px rgba(20,32,28,.06), 0 10px 28px rgba(20,32,28,.07); transition: transform .15s ease; }
+.post:hover { transform: translateY(-3px); }
+.post h3 { font-weight: 800; font-size: 22px; }
+.post p { font-size: 16px; color: var(--ink-soft); }
+.post .more { margin-top: auto; font-family: var(--display); font-weight: 700; font-size: 15px; color: var(--board); }
+
+/* FAQ */
+.faq { max-width: 760px; }
+.faq details { border-top: 1px solid var(--rule); padding: 18px 0; }
+.faq details:last-child { border-bottom: 1px solid var(--rule); }
+.faq summary { font-family: var(--display); font-weight: 700; font-size: 20px; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+.faq summary::after { content: "+"; font-weight: 800; color: var(--board); }
+.faq details[open] summary::after { content: "–"; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq details p { margin-top: 10px; font-size: 17px; color: var(--ink-soft); }
+
+/* NGOs */
+.ngo { padding: 56px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); background: color-mix(in srgb, var(--board) 6%, var(--paper)); }
+.ngo-grid { display: grid; gap: 28px; align-items: start; }
+@media (min-width: 880px) { .ngo-grid { grid-template-columns: 1.2fr 0.8fr; gap: 64px; } }
+.ngo h2 { font-weight: 800; font-size: clamp(26px, 3.6vw, 36px); margin-top: 12px; }
+.ngo p:not(.eyebrow) { margin-top: 14px; color: var(--ink-soft); max-width: 34em; }
+.ngo .btn { margin-top: 22px; }
+.ngo h3 { font-weight: 800; font-size: 20px; }
+
+/* Contact */
+.contact { text-align: left; }
+.contact h2 { font-weight: 800; font-size: clamp(32px, 5.6vw, 58px); max-width: 16em; margin-top: 12px; }
+.contact p { margin-top: 18px; color: var(--ink-soft); max-width: 34em; }
+.links { margin-top: 26px; font-family: var(--display); font-size: 15px; color: var(--ink-soft); display: grid; gap: 4px; overflow-wrap: anywhere; }
+footer { border-top: 1px solid var(--rule); padding: 24px 0 36px; font-family: var(--display); font-size: 14px; color: var(--ink-soft); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Kevin Farley","jobTitle":"Head of Adaptig for Education","url":"https://kevinfarley.com/","worksFor":{"@type":"Organization","name":"Adaptig","url":"https://adaptig.ai"},"sameAs":["https://www.linkedin.com/in/farleykm"],"address":{"@type":"PostalAddress","addressLocality":"Hong Kong"}}</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="name" href="#top">Kevin Farley</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#work">The programme</a>
+      <a href="#results">Results</a>
+      <a href="#check">Two-minute check</a>
+      <a href="#writing">Writing</a>
+      <a href="#teachers">For teachers</a>
+    </nav>
+    <a class="btn btn-solid btn-small" href="https://ro.am/kevin.farley/">Book a call</a>
+  </div>
+</header>
+
+<main id="top">
+
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">AI in education · Hong Kong</p>
+      <h1>Building <span class="mark">real intelligence</span> in education.</h1>
+      <p class="steps">Lay the foundation. Draw up the plans. Build.</p>
+      <p class="lede">I'm Kevin Farley, <strong>Head of Adaptig for Education</strong>. I taught for more than 15 years, then spent four years running AI training for Taiwan's Ministry of Education. Today I help schools and universities adopt AI across the whole organisation.</p>
+      <div class="cta">
+        <a class="btn btn-solid" href="https://ro.am/kevin.farley/">Book a call</a>
+        <a class="btn btn-line" href="https://www.linkedin.com/in/farleykm">Connect on LinkedIn</a>
+      </div>
+      <p class="hero-check">Or <a href="#check">see where your school stands in two minutes</a>.</p>
+    </div>
+    <img class="portrait-img" src="kevin.jpg" alt="Kevin Farley" width="720" height="644">
+  </div>
+</div>
+
+<div class="proof">
+  <div class="wrap proof-grid">
+    <div class="fact"><b>15+</b><span>years in education, across EAP, Economics and IB</span></div>
+    <div class="fact"><b>500+</b><span>teachers trained for Taiwan's Ministry of Education and the Taipei City Department of Education</span></div>
+    <div class="fact"><b>4</b><span>years running AI training for teachers</span></div>
+    <div class="fact"><b>12</b><span>chapters in the AI teacher training handbook I wrote</span></div>
+  </div>
+</div>
+
+<section class="worked" id="schools">
+  <div class="wrap">
+    <p class="eyebrow">Schools and organisations I work with</p>
+    <div class="worked-grid">
+      <div>
+        <h3>Hong Kong <span>with Adaptig</span></h3>
+        <ul class="names">
+          <li>Kellett School</li>
+          <li>Australian International School Hong Kong</li>
+        </ul>
+        <h3 class="sub">Youth organisations <span>Hong Kong</span></h3>
+        <ul class="names">
+          <li>Foundation for Shared Impact</li>
+          <li>Foundation for Youth Development</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Taiwan</h3>
+        <ul class="names">
+          <li>Ministry of Education</li>
+          <li>Taipei City Department of Education</li>
+          <li>National Taiwan Normal University</li>
+          <li>Jianguo High School</li>
+          <li>Zhongzheng Senior High School</li>
+          <li>Chenggong High School</li>
+          <li>Nangang Senior High School</li>
+          <li>Wanfang High School</li>
+          <li>Mingdao High School</li>
+          <li>Dayi Junior High School</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Results</p>
+      <h2>What staff said after the first workshop</h2>
+      <p>Both schools started with their support staff: the people at a computer all day. Figures come from anonymous surveys collected at the end of each session.</p>
+    </div>
+    <div class="results-grid">
+      <article class="case">
+        <p class="for">Kellett School, Hong Kong · October 2026 · Microsoft Copilot</p>
+        <h3>Kellett School</h3>
+        <p>Two hands-on workshops for Kellett's professional support staff, one led by me and one by my Adaptig colleague Karena Belin. Staff worked on their own tasks: email triage, payment reimbursement, drafting briefs, analysing Excel data and building their first Copilot agents. Kellett also signed up for the leadership and AI champions programmes.</p>
+        <div class="stats">
+          <div><b>100%</b><span>rated the content Very good or Excellent</span></div>
+          <div><b>8.8/10</b><span>average score for recommending it to a colleague</span></div>
+          <div><b>75%</b><span>median time saving staff expect on the task they practised</span></div>
+          <div><b>16 of 24</b><span>do that task every day</span></div>
+        </div>
+        <p class="basis">24 anonymous surveys, 14 October 2026. Time savings are participants' own estimates.</p>
+      </article>
+      <article class="case">
+        <p class="for">Australian International School Hong Kong · December 2026 · Microsoft Copilot</p>
+        <h3>Australian International School Hong Kong</h3>
+        <p>A hands-on Copilot workshop for school staff. Each person picked a task they already do, said how long it takes today, and estimated how long it will take with Copilot.</p>
+        <div class="stats">
+          <div><b>4.8/5</b><span>trainer rating</span></div>
+          <div><b>9.2/10</b><span>average score for recommending it to a colleague</span></div>
+          <div><b>58 → 10 min</b><span>average time for their chosen task, before and after</span></div>
+          <div><b>13 of 17</b><span>do that task daily or weekly</span></div>
+        </div>
+        <blockquote>"Kevin was very knowledgeable and worked hard with the environment and staff we had."</blockquote>
+        <p class="basis">17 anonymous surveys, 1 December 2026. Time figures are participants' own estimates.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">The programme</p>
+      <h2>Foundation, plans, then the build</h2>
+      <p>We lay the foundation with your staff while your leadership draws up the plans. The building comes after, on solid ground and to a plan.</p>
+    </div>
+    <div class="journey" id="journey" data-step="1">
+      <div class="scene">
+        <svg viewBox="0 34 400 240" role="img" aria-label="A school being built in three steps: foundation, plans, then the finished building">
+          <line x1="20" y1="258" x2="380" y2="258" class="ground"/>
+          <g class="g-found">
+            <rect x="60" y="236" width="280" height="22" rx="2" class="found"/>
+            <rect x="60" y="236" width="280" height="6" class="found-top"/>
+          </g>
+          <g class="g-plan">
+            <rect x="90" y="140" width="220" height="96" class="plan"/>
+            <polygon points="78,140 200,86 322,140" class="plan"/>
+            <rect x="185" y="186" width="30" height="50" class="plan"/>
+            <rect x="112" y="162" width="34" height="30" class="plan"/>
+            <rect x="254" y="162" width="34" height="30" class="plan"/>
+            <line x1="200" y1="86" x2="200" y2="52" class="plan"/>
+            <line x1="90" y1="124" x2="310" y2="124" class="measure"/>
+            <line x1="90" y1="118" x2="90" y2="130" class="measure"/>
+            <line x1="310" y1="118" x2="310" y2="130" class="measure"/>
+            <line x1="340" y1="140" x2="340" y2="236" class="measure"/>
+            <line x1="334" y1="140" x2="346" y2="140" class="measure"/>
+            <line x1="334" y1="236" x2="346" y2="236" class="measure"/>
+          </g>
+          <g class="g-build">
+            <rect x="90" y="140" width="220" height="96" class="wall"/>
+            <polygon points="78,140 200,86 322,140" class="roof"/>
+            <rect x="185" y="186" width="30" height="50" class="door"/>
+            <rect x="112" y="162" width="34" height="30" class="win"/>
+            <rect x="254" y="162" width="34" height="30" class="win"/>
+            <line x1="129" y1="162" x2="129" y2="192" class="bar"/>
+            <line x1="271" y1="162" x2="271" y2="192" class="bar"/>
+            <line x1="200" y1="86" x2="200" y2="48" class="pole"/>
+            <polygon points="200,48 232,56 200,64" class="flag"/>
+            <circle cx="200" cy="118" r="9" class="win"/>
+          </g>
+        </svg>
+      </div>
+      <div class="steps-ui">
+        <div class="tabs" role="tablist" aria-label="Steps in the process">
+          <button class="tab" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true" data-go="1"><b>1</b> Foundation</button>
+          <button class="tab" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" data-go="2"><b>2</b> Plans</button>
+          <button class="tab" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" data-go="3"><b>3</b> Build</button>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1">
+          <p class="for">Start here · Everyone · Adaptig Spark</p>
+          <h3>The foundation</h3>
+          <p>Lay a solid foundation of AI literacy across your organisation through hands-on, in-person workshops.</p>
+          <dl class="explain">
+            <div><dt>What happens</dt><dd>Four-hour, in-person workshops where each person uses AI on their own real tasks.</dd></div>
+            <div><dt>Who takes part</dt><dd>All staff, in groups of about 20.</dd></div>
+            <div><dt>What you end up with</dt><dd>A shared basic level, a common language, and a first view of who your champions are.</dd></div>
+          </dl>
+          <button class="btn btn-line btn-small next" data-go="2">Next: the plans</button>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" hidden>
+          <p class="for">Alongside · Leadership · Adaptig Shape</p>
+          <h3>The plans</h3>
+          <p>Align leadership on the possibilities of AI and build a roadmap for the organisation.</p>
+          <dl class="explain">
+            <div><dt>What happens</dt><dd>One-to-one sessions with each leader, live online, across six modules.</dd></div>
+            <div><dt>Who takes part</dt><dd>Your senior leadership team.</dd></div>
+            <div><dt>What you end up with</dt><dd>Leaders who agree on what AI is for here, and a working roadmap with clear priorities.</dd></div>
+          </dl>
+          <button class="btn btn-line btn-small next" data-go="3">Next: the build</button>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" hidden>
+          <p class="for">Then · Champions · Adaptig Shift</p>
+          <h3>The build</h3>
+          <p>Build an execution team of AI champions who create real solutions and drive change from within your organisation.</p>
+          <dl class="explain">
+            <div><dt>What happens</dt><dd>A programme of six live modules. Each champion solves a real problem from their own job.</dd></div>
+            <div><dt>Who takes part</dt><dd>A cohort of about ten champions, spotted during the foundation workshops.</dd></div>
+            <div><dt>What you end up with</dt><dd>Working solutions, gains measured and presented to leadership, and a team that keeps it going.</dd></div>
+          </dl>
+          <button class="btn btn-line btn-small next" data-go="1">Back to the foundation</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="check-sec" id="check">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Two-minute check</p>
+      <h2>Where is your school on the AI adoption journey?</h2>
+      <p>Eight quick questions. See your next step straight away.</p>
+    </div>
+    <div class="check" id="checkBox">
+      <div class="check-q" id="checkQ">
+        <div class="prog"><span id="progBar"></span></div>
+        <p class="for" id="qCount">Question 1 of 8</p>
+        <h3 id="qText">How many of your staff use AI in their work each week?</h3>
+        <div class="opts" id="qOpts">
+          <button class="opt" data-v="0">A few keen people</button>
+          <button class="opt" data-v="1">Around half</button>
+          <button class="opt" data-v="2">Most of us</button>
+        </div>
+        <button class="back" id="qBack" hidden>Back</button>
+      </div>
+      <div class="check-r" id="checkR" hidden>
+        <p class="for">Your result</p>
+        <h3 id="rHead"></h3>
+        <p class="levelline" id="rLevel"></p>
+        <div class="ladder" id="rLadder"></div>
+        <h4>Your next move</h4>
+        <p class="movehead" id="rMove"></p>
+        <p id="rText"></p>
+        <div class="meters" id="rMeters"></div>
+        <h4>How to get there</h4>
+        <ul id="rSteps"></ul>
+        <h4>Get your full report</h4>
+        <p>The full report goes deeper on each area and sets out your next 90 days. Leave your details and I'll send it to you.</p>
+        <form class="form js-form" id="rForm" name="adoption-check" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="adoption-check">
+          <p class="hp"><label>Leave this empty <input name="bot-field"></label></p>
+          <input type="hidden" name="level" id="fLevel">
+          <input type="hidden" name="next_move" id="fMove">
+          <input type="hidden" name="areas" id="fAreas">
+          <input type="hidden" name="answers" id="fAnswers">
+          <label>Name <input name="name" required autocomplete="name"></label>
+          <label>Email <input type="email" name="email" required autocomplete="email"></label>
+          <label>School <input name="school" required autocomplete="organization"></label>
+          <label>Role <input name="role"></label>
+          <button class="btn btn-solid" type="submit">Send me my full report</button>
+        </form>
+        <p class="sent" hidden>Thanks. Your answers are with me and I'll send your report within two working days.</p>
+        <div class="cta">
+          <a class="btn btn-line" href="https://ro.am/kevin.farley/">Talk it through on a call</a>
+        </div>
+        <p class="mailnote">Prefer email? <a id="rMail" href="#">Send me your result by email</a> or write to kevin@adaptig.com.</p>
+        <button class="back" id="rAgain">Start again</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="views" id="views">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">What I've learned</p>
+      <h2>Four things I tell every school</h2>
+    </div>
+    <div class="view-list">
+      <div class="view">
+        <h3>Train people before you buy tools.</h3>
+        <p>Buying everyone a subscription without training is like giving your staff a car without teaching them to drive.</p>
+      </div>
+      <div class="view">
+        <h3>One workshop won't change teaching.</h3>
+        <p>Teachers change how they work when they get follow-up and coaching in person. Plan for that from day one.</p>
+      </div>
+      <div class="view">
+        <h3>Don't build your policy on AI detectors.</h3>
+        <p>They miss a lot, and they wrongly flag honest students, most often those writing in a second language. Redesign the work itself.</p>
+      </div>
+      <div class="view">
+        <h3>Lay the foundation first.</h3>
+        <p>Most schools have one or two keen users and many staff who have barely started. The biggest gain comes when everyone shares the basics and the same language.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="story">
+  <div class="wrap story-grid">
+    <div class="sec-head" style="margin-bottom:0">
+      <p class="eyebrow">My story</p>
+      <h2>Newsroom, classroom, then AI</h2>
+      <p>I started as a newspaper journalist and became a teacher. A student and a chatbot changed my direction.</p>
+      <div class="creds">
+        <span>CELTA</span><span>IB certified</span><span>IELTS Examiner</span>
+      </div>
+    </div>
+    <ol class="timeline">
+      <li><span class="when">Before</span><p>Newspaper journalist, then more than 15 years teaching EAP, Economics and IB.</p></li>
+      <li><span class="when">2022</span><p>I caught a student cheating with ChatGPT. I set out to learn everything I could about it.</p></li>
+      <li><span class="when">2022 on</span><p>Four years of AI training for Taiwan's Ministry of Education and the Taipei City Department of Education. More than 500 teachers, plus workshops for students at schools and at National Taiwan Normal University.</p></li>
+      <li><span class="when">2025</span><p>My school banned AI while students used it anyway. I left the classroom to work on the problem full time, and moved to Hong Kong.</p></li>
+      <li><span class="when">Now</span><p>Head of Adaptig for Education, working with schools and universities across Hong Kong and beyond.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="adaptig" id="adaptig">
+  <div class="wrap adaptig-grid">
+    <div>
+      <p class="eyebrow">Adaptig</p>
+      <h2>Bigger programmes run through Adaptig</h2>
+      <p>I lead education at Adaptig, an AI training company headquartered in Hong Kong. The foundation, the plans and the build are Adaptig's Spark, Shape and Shift, delivered by Adaptig's trainers with me.</p>
+      <a class="btn" href="https://adaptig.ai">Visit adaptig.ai</a>
+    </div>
+    <ul class="lines">
+      <li><b>Spark</b><span>The foundation: AI literacy for everyone</span></li>
+      <li><b>Shape</b><span>The plans: leadership and the roadmap</span></li>
+      <li><b>Shift</b><span>The build: your team of AI champions</span></li>
+      <li><b>Show</b><span>A 45-minute keynote to open the conversation</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="writing">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Writing</p>
+      <h2>Notes for school leaders</h2>
+    </div>
+    <div class="posts">
+      <a class="post" href="articles/how-can-my-school-adopt-ai.html">
+        <p class="eyebrow">Getting started</p>
+        <h3>How can my school adopt AI?</h3>
+        <p>The order I recommend: foundation for every member of staff, plans with leadership, then a team of champions who build.</p>
+        <span class="more">Read</span>
+      </a>
+      <a class="post" href="articles/ai-in-schools-policy-asia-pacific-2026.html">
+        <p class="eyebrow">Policy</p>
+        <h3>How 11 school systems are handling AI in schools</h3>
+        <p>From the UAE to South Korea: who requires what, as of December 2026, and what it means for international schools.</p>
+        <span class="more">Read</span>
+      </a>
+      <a class="post" href="articles/ai-training-school-admin-staff.html">
+        <p class="eyebrow">Support staff</p>
+        <h3>Your school office is using AI. Has anyone trained it?</h3>
+        <p>Office staff are at a computer all day, and most AI users bring their own tools to work. What that means for a school.</p>
+        <span class="more">Read</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="teachers" id="teachers">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">For teachers</p>
+      <h2>Three free pages you can use this week</h2>
+      <p>The programme is for whole schools. These are for you and your classroom, whatever your school is doing.</p>
+    </div>
+    <div class="offers">
+      <article class="offer">
+        <p class="for">One page · For your own planning</p>
+        <h3>Better prompts on one page</h3>
+        <p>A five-part way to ask AI for what you need, so the first answer is close to classroom-ready.</p>
+      </article>
+      <article class="offer">
+        <p class="for">One page · For your students</p>
+        <h3>A 20-minute lesson: using AI to learn</h3>
+        <p>A short lesson you can teach as it stands, showing students how to use AI to learn something properly.</p>
+      </article>
+      <article class="offer">
+        <p class="for">One page · For any piece of work</p>
+        <h3>AI rules for this assignment</h3>
+        <p>A sheet that tells students exactly what AI use is allowed on a task, before they start.</p>
+      </article>
+    </div>
+    <form class="form js-form" name="teacher-pages" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="teacher-pages">
+      <p class="hp"><label>Leave this empty <input name="bot-field"></label></p>
+      <label>Name <input name="name" required autocomplete="name"></label>
+      <label>Email <input type="email" name="email" required autocomplete="email"></label>
+      <label>School <input name="school" autocomplete="organization"></label>
+      <label>Which AI tool does your school use?
+        <select name="tool"><option>Not sure</option><option>Gemini</option><option>Copilot</option><option>ChatGPT</option><option>Claude</option><option>Other</option></select>
+      </label>
+      <label class="check-line"><input type="checkbox" name="book_waitlist" value="yes"> Also tell me when the book is out</label>
+      <button class="btn btn-solid" type="submit">Send me the three pages</button>
+    </form>
+    <p class="sent" hidden>Thanks. I'll email you the three pages shortly.</p>
+    <div class="book">
+      <div>
+        <p class="eyebrow">Coming soon</p>
+        <h3>A practical guide to using AI in teaching</h3>
+        <p>Eleven chapters, each ending with something to try that day on your own real work. Editions for Gemini, Copilot, ChatGPT and Claude.</p>
+      </div>
+      <a class="btn btn-line" href="#teachers">Tell me when it's out</a>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Questions school leaders ask</p>
+      <h2>AI adoption in schools: common questions</h2>
+    </div>
+    <div class="faq">
+<details><summary>How can my school adopt AI?</summary><p>In three steps. Lay a foundation of AI skills with every member of staff, teachers and office staff, through hands-on workshops on their own tasks. At the same time, leadership agrees what AI is for at the school and writes a short roadmap. Then a team of around ten AI champions builds real solutions and measures the results.</p></details>
+<details><summary>Where should a school start with AI?</summary><p>With hands-on training for all staff, using the AI tool the school already has. Include the office team as well as teachers: they spend the most time at a computer and are often the last to be trained.</p></details>
+<details><summary>Should we buy AI tools first or train staff first?</summary><p>Train first. South Korea put AI textbooks into schools in 2025, and four months later a new law made them optional. Singapore went the other way and requires every teacher to complete an AI module by the end of 2026.</p></details>
+<details><summary>Do we need an AI policy before we start?</summary><p>You need guidance that staff know and follow, and it is easier to write once leadership and staff share the basics. Write it alongside the training. Don&#x27;t build it on AI detectors: they miss a lot and wrongly flag honest students, most often those writing in a second language.</p></details>
+<details><summary>Which AI tool do you train on?</summary><p>The one your school already has: Microsoft Copilot, Google Gemini, ChatGPT or Claude. The skills carry over when the tools change.</p></details>
+<details><summary>Do you work with schools outside Hong Kong?</summary><p>Yes. I&#x27;m based in Hong Kong and have trained teachers and students in Taiwan for the Ministry of Education. Larger programmes run through Adaptig, which has trainers in other countries.</p></details>
+    </div>
+  </div>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How can my school adopt AI?", "acceptedAnswer": {"@type": "Answer", "text": "In three steps. Lay a foundation of AI skills with every member of staff, teachers and office staff, through hands-on workshops on their own tasks. At the same time, leadership agrees what AI is for at the school and writes a short roadmap. Then a team of around ten AI champions builds real solutions and measures the results."}}, {"@type": "Question", "name": "Where should a school start with AI?", "acceptedAnswer": {"@type": "Answer", "text": "With hands-on training for all staff, using the AI tool the school already has. Include the office team as well as teachers: they spend the most time at a computer and are often the last to be trained."}}, {"@type": "Question", "name": "Should we buy AI tools first or train staff first?", "acceptedAnswer": {"@type": "Answer", "text": "Train first. South Korea put AI textbooks into schools in 2025, and four months later a new law made them optional. Singapore went the other way and requires every teacher to complete an AI module by the end of 2026."}}, {"@type": "Question", "name": "Do we need an AI policy before we start?", "acceptedAnswer": {"@type": "Answer", "text": "You need guidance that staff know and follow, and it is easier to write once leadership and staff share the basics. Write it alongside the training. Don't build it on AI detectors: they miss a lot and wrongly flag honest students, most often those writing in a second language."}}, {"@type": "Question", "name": "Which AI tool do you train on?", "acceptedAnswer": {"@type": "Answer", "text": "The one your school already has: Microsoft Copilot, Google Gemini, ChatGPT or Claude. The skills carry over when the tools change."}}, {"@type": "Question", "name": "Do you work with schools outside Hong Kong?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. I'm based in Hong Kong and have trained teachers and students in Taiwan for the Ministry of Education. Larger programmes run through Adaptig, which has trainers in other countries."}}]}</script>
+
+<section class="ngo" id="ngos">
+  <div class="wrap ngo-grid">
+    <div>
+      <p class="eyebrow">For NGOs and charities</p>
+      <h2>Good work deserves good tools</h2>
+      <p>I believe everyone should have the chance to use AI well, whatever their budget. I set aside time each year to help NGOs and charities. If that's you, tell me what you're working on and I'll help however I can.</p>
+      <a class="btn btn-line" href="https://ro.am/kevin.farley/">Get in touch</a>
+    </div>
+    <div>
+      <h3>NGOs I've worked with</h3>
+      <ul class="names">
+        <li>Hong Kong Dignity Institute</li>
+        <li>Unique Minds HK</li>
+        <li>Foundation for Youth Development</li>
+        <li>Foundation for Shared Impact</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <p class="eyebrow">Get in touch</p>
+    <h2>Ready to plan <span class="mark">AI adoption</span> for your school or university?</h2>
+    <p>Tell me what you're working on and I'll tell you how I can help.</p>
+    <div class="cta">
+      <a class="btn btn-solid" href="https://ro.am/kevin.farley/">Book a call</a>
+      <a class="btn btn-line" href="https://www.linkedin.com/in/farleykm">Message me on LinkedIn</a>
+    </div>
+    <div class="links">
+      <span>ro.am/kevin.farley</span>
+      <span>linkedin.com/in/farleykm</span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Kevin Farley · Hong Kong</span>
+    <span>Head of Adaptig for Education</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.getElementById('journey');
+  if (!root) return;
+  var tabs = root.querySelectorAll('.tab');
+  var panels = root.querySelectorAll('.panel');
+  function show(n, focus) {
+    root.dataset.step = n;
+    tabs.forEach(function (t) { t.setAttribute('aria-selected', t.dataset.go === String(n) ? 'true' : 'false'); });
+    panels.forEach(function (p) { p.hidden = p.id !== 'panel-' + n; });
+    if (focus) { var t = document.getElementById('tab-' + n); if (t) t.focus(); }
+  }
+  root.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-go]');
+    if (b) show(b.dataset.go, b.classList.contains('next'));
+  });
+})();
+</script>
+
+<script>
+(function () {
+  var Q = [
+    ["f", "How many of your staff use AI in their work each week?", ["A few keen people", "Around half", "Most of us"]],
+    ["f", "Have your staff had hands-on AI training?", ["Not yet", "Some have", "Most have"]],
+    ["f", "Do staff share a common way of talking about AI, such as how to write a good prompt?", ["Not yet", "In pockets", "Yes, across the school"]],
+    ["p", "Has your leadership team agreed what AI is for at your school?", ["Not yet", "We're discussing it", "Yes, it's agreed"]],
+    ["p", "Do you have AI guidance that staff know and follow?", ["Not yet", "Drafted or partly in use", "Yes, in daily use"]],
+    ["p", "Is there a plan for AI over the next year or two?", ["Not yet", "An informal one", "Written, with priorities"]],
+    ["b", "Do you have named staff who lead AI use among their colleagues?", ["Not yet", "Informally", "Yes, a named team"]],
+    ["b", "Has AI changed how a real task gets done at your school?", ["Not yet", "One or two examples", "Several, and we track them"]]
+  ];
+  var R = {
+    A: ["Ready to lay the foundation",
+        "Some of your staff use AI and there has been some training, in bits and pieces. What turns that into progress is a clear strategy: everyone brought to a shared basic level, while your leadership starts on the plans.",
+        ["Run a hands-on session for all staff, using their own real tasks", "Have leadership agree what AI is for at your school", "Notice who takes to it quickly. They are your future champions"]],
+    B: ["Plans in hand. Time to lay the foundation",
+        "Your leadership has direction, which many schools are still working towards. The next move is giving every member of staff the skills to follow it.",
+        ["Run hands-on sessions for all staff, using their own real tasks", "Share the plan with staff in plain language", "Notice who takes to it quickly. They are your future champions"]],
+    C: ["Foundation laid. Time to draw up the plans",
+        "Your staff have the basics and a shared language. The next move is leadership agreeing priorities, so that energy has somewhere to go.",
+        ["Have leadership agree what AI is for at your school", "Turn that into a short written roadmap with priorities", "Give staff clear guidance they can follow day to day"]],
+    D: ["Foundation and plans in place. Ready to build",
+        "Your staff have the skills and your leadership has a direction. The next move is a team of champions who build real solutions.",
+        ["Name a group of around ten champions from across the school", "Give each one a real problem from their own job to solve", "Measure what changes and show it to leadership"]],
+    E: ["You're building. Time to extend",
+        "You have the foundation, the plans and people building on them. The next move is spreading what works.",
+        ["Share your champions' solutions across departments", "Report the measured gains to leadership and governors", "Bring a second group of champions through"]]
+  };
+  var NAMES = { f: "Foundation", p: "Plans", b: "Build" };
+  var LEVELS = [
+    ["AI curious", "There is interest, some use and some training, in bits and pieces, without a clear strategy yet."],
+    ["AI literate", "Your staff share the basics and a common language for AI."],
+    ["AI native", "AI is part of how work gets done at your school."],
+    ["AI institutionalised", "AI use runs on agreed plans and a named team, and does not depend on a few people."]
+  ];
+  var ans = [], i = 0;
+  var $ = function (id) { return document.getElementById(id); };
+  if (!$("checkBox")) return;
+
+  function label(r) { return r < 0.34 ? "Getting started" : r < 0.75 ? "Under way" : "In place"; }
+  function ratios() {
+    var t = { f: [0, 0], p: [0, 0], b: [0, 0] };
+    Q.forEach(function (q, n) { t[q[0]][0] += ans[n]; t[q[0]][1] += 2; });
+    return { f: t.f[0] / t.f[1], p: t.p[0] / t.p[1], b: t.b[0] / t.b[1] };
+  }
+  function showQ() {
+    $("checkQ").hidden = false; $("checkR").hidden = true;
+    $("qCount").textContent = "Question " + (i + 1) + " of " + Q.length;
+    $("qText").textContent = Q[i][1];
+    $("progBar").style.width = ((i + 1) / Q.length * 100) + "%";
+    var box = $("qOpts"); box.textContent = "";
+    Q[i][2].forEach(function (txt, v) {
+      var b = document.createElement("button");
+      b.className = "opt"; b.dataset.v = v; b.textContent = txt; box.appendChild(b);
+    });
+    $("qBack").hidden = i === 0;
+  }
+  function showR() {
+    var r = ratios(), ok = function (x) { return x >= 0.5; };
+    var key = !ok(r.f) ? (ok(r.p) ? "B" : "A") : !ok(r.p) ? "C" : !ok(r.b) ? "D" : "E";
+    var res = R[key];
+    $("checkQ").hidden = true; $("checkR").hidden = false;
+    var lv = key === "A" || key === "B" ? 0 : key === "C" || key === "D" ? 1 : (r.f >= 0.75 && r.p >= 0.75 && r.b >= 0.75) ? 3 : 2;
+    $("rHead").textContent = "Your school is " + LEVELS[lv][0];
+    $("rLevel").textContent = LEVELS[lv][1];
+    var lad = $("rLadder"); lad.textContent = "";
+    LEVELS.forEach(function (L, n) {
+      var sp = document.createElement("span"); sp.textContent = L[0];
+      if (n === lv) sp.className = "on"; lad.appendChild(sp);
+    });
+    $("rMove").textContent = res[0];
+    $("rText").textContent = res[1];
+    var m = $("rMeters"); m.textContent = "";
+    ["f", "p", "b"].forEach(function (k) {
+      var row = document.createElement("div"); row.className = "meter-row";
+      var n = document.createElement("b"); n.textContent = NAMES[k];
+      var bar = document.createElement("div"); bar.className = "meter-bar";
+      var fill = document.createElement("span"); fill.style.width = Math.max(8, Math.round(r[k] * 100)) + "%";
+      bar.appendChild(fill);
+      var e = document.createElement("em"); e.textContent = label(r[k]);
+      row.appendChild(n); row.appendChild(bar); row.appendChild(e); m.appendChild(row);
+    });
+    var ul = $("rSteps"); ul.textContent = "";
+    res[2].forEach(function (t) { var li = document.createElement("li"); li.textContent = t; ul.appendChild(li); });
+    var body = "Hi Kevin,\n\nI took the AI adoption check on your site.\n\nLevel: " + LEVELS[lv][0] + "\nNext move: " + res[0] +
+      "\nFoundation: " + label(r.f) + "\nPlans: " + label(r.p) + "\nBuild: " + label(r.b) + "\n\nMy answers:\n" +
+      Q.map(function (q, n) { return (n + 1) + ". " + q[1] + " " + q[2][ans[n]]; }).join("\n") +
+      "\n\nPlease send me the full report for my school.\n\nName:\nSchool:\nRole:\n";
+    $("fLevel").value = LEVELS[lv][0];
+    $("fMove").value = res[0];
+    $("fAreas").value = "Foundation: " + label(r.f) + "; Plans: " + label(r.p) + "; Build: " + label(r.b);
+    $("fAnswers").value = Q.map(function (q, n) { return (n + 1) + ". " + q[1] + " " + q[2][ans[n]]; }).join("\n");
+    $("rMail").href = "mailto:kevin@adaptig.com?subject=" + encodeURIComponent("My school's AI adoption check: " + LEVELS[lv][0]) +
+      "&body=" + encodeURIComponent(body);
+  }
+  $("qOpts").addEventListener("click", function (e) {
+    var b = e.target.closest(".opt"); if (!b) return;
+    ans[i] = Number(b.dataset.v);
+    if (i < Q.length - 1) { i++; showQ(); } else { showR(); }
+  });
+  $("qBack").addEventListener("click", function () { if (i > 0) { i--; showQ(); } });
+  $("rAgain").addEventListener("click", function () { ans = []; i = 0; showQ(); });
+})();
+</script>
+
+<script>
+document.querySelectorAll(".js-form").forEach(function (f) {
+  f.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var btn = f.querySelector("button[type=submit]"); btn.disabled = true;
+    fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams(new FormData(f)).toString() })
+      .then(function (r) { if (!r.ok) throw r; f.hidden = true; f.nextElementSibling.hidden = false; })
+      .catch(function () {
+        btn.disabled = false;
+        var lines = [];
+        new FormData(f).forEach(function (v, k) { if (k !== "form-name" && k !== "bot-field" && v) lines.push(k.replace(/_/g, " ") + ": " + v); });
+        var subj = f.getAttribute("name") === "adoption-check" ? "My school's AI adoption check" : "Please send me the three free pages";
+        window.location.href = "mailto:kevin@adaptig.com?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(lines.join("\n"));
+      });
+  });
+});
+</script>
+</body>
+</html>
