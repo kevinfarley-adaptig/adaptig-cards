@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Two-minute AI adoption check for schools | Kevin Farley</title>
+<script>document.documentElement.classList.add("js")</script>
+<meta name="description" content="Eight quick questions show where your school is on the AI adoption journey and what to do next.">
+<link rel="canonical" href="https://kevinfarley.com/check.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kevinfarley.com/check.html">
+<meta property="og:title" content="Two-minute AI adoption check for schools | Kevin Farley">
+<meta property="og:description" content="Eight quick questions show where your school is on the AI adoption journey and what to do next.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Schibsted+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="page-check">
+
+<header class="top">
+  <div class="wrap">
+    <a class="name" href="index.html">Kevin Farley</a>
+    <nav class="nav" aria-label="Pages">
+      <a href="how-it-works.html">How it works</a>
+      <a href="results.html">Results</a>
+      <a href="check.html" aria-current="page">Two-minute check</a>
+      <a href="about.html">About me</a>
+      <a href="for-teachers.html">For teachers</a>
+      <a href="articles.html">Articles for school leaders</a>
+    </nav>
+    <div class="top-actions"><a class="btn btn-solid btn-small" href="https://ro.am/kevin.farley/">Book a call</a><button type="button" class="menu-btn" aria-expanded="false" aria-controls="mobileMenu"><span class="menu-ico" aria-hidden="true"><i></i><i></i><i></i></span><span class="menu-word">Menu</span></button></div>
+  </div>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Pages" hidden><div class="wrap"><a href="how-it-works.html" style="--i:0"><b>01</b>How it works</a><a href="results.html" style="--i:1"><b>02</b>Results</a><a href="check.html" style="--i:2" aria-current="page"><b>03</b>Two-minute check</a><a href="about.html" style="--i:3"><b>04</b>About me</a><a href="for-teachers.html" style="--i:4"><b>05</b>For teachers</a><a href="articles.html" style="--i:5"><b>06</b>Articles for school leaders</a><div class="mm-rest" style="--i:6"><span>Also</span><a href="about.html#ngos">For NGOs and charities</a><a href="how-it-works.html#faq">Questions school leaders ask</a><a href="#contact">Get in touch</a></div></div></nav>
+  <div class="readbar" aria-hidden="true"></div>
+</header>
+
+<main id="top">
+
+<section class="check-sec" id="check">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Two-minute check</p>
+      <h1>Where is your school on the AI adoption journey?</h1>
+      <p>Answer eight quick questions and see your next step straight away.</p>
+    </div>
+    <div class="check" id="checkBox">
+      <div class="check-q" id="checkQ">
+        <div class="prog"><span id="progBar"></span></div>
+        <p class="for" id="qCount">Question 1 of 8</p>
+        <h3 id="qText">How many of your staff use AI in their work each week?</h3>
+        <div class="opts" id="qOpts">
+          <button class="opt" data-v="0">A few keen people</button>
+          <button class="opt" data-v="1">Around half</button>
+          <button class="opt" data-v="2">Most of us</button>
+        </div>
+        <button class="back" id="qBack" hidden>Back</button>
+      </div>
+      <div class="check-r" id="checkR" hidden>
+        <p class="for">Your result</p>
+        <h3 id="rHead"></h3>
+        <p class="levelline" id="rLevel"></p>
+        <div class="ladder" id="rLadder"></div>
+        <h4>Your next move</h4>
+        <p class="movehead" id="rMove"></p>
+        <p id="rText"></p>
+        <div class="meters" id="rMeters"></div>
+        <h4>How to get there</h4>
+        <ul id="rSteps"></ul>
+        <h4>Get your full report</h4>
+        <p>The full report goes deeper on each area and sets out your next 90 days. Leave your details and I'll send it to you.</p>
+        <form class="form js-form" id="rForm" name="adoption-check" method="POST" action="thanks-report.html" data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="adoption-check">
+          <p class="hp"><label>Leave this empty <input name="bot-field"></label></p>
+          <input type="hidden" name="level" id="fLevel">
+          <input type="hidden" name="next_move" id="fMove">
+          <input type="hidden" name="areas" id="fAreas">
+          <input type="hidden" name="answers" id="fAnswers">
+          <label>Name <input name="name" required autocomplete="name"></label>
+          <label>Email <input type="email" name="email" required autocomplete="email"></label>
+          <label>School <input name="school" required autocomplete="organization"></label>
+          <label>Role <input name="role"></label>
+          <button class="btn btn-solid" type="submit">Send me my full report</button>
+        </form>
+        <p class="sent" hidden>Your answers are with me, and I'll send your report within two working days.</p>
+        <div class="cta">
+          <a class="btn btn-line" href="https://ro.am/kevin.farley/">Talk it through on a call</a>
+        </div>
+        <p class="mailnote">If you prefer email, <a id="rMail" href="#">send me your result by email</a> or write to kevin@adaptig.com.</p>
+        <button class="back" id="rAgain">Start again</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <p class="eyebrow">Get in touch</p>
+    <h2>Ready to plan <span class="mark rvm">AI adoption</span> for your school or university?</h2>
+    <p>Tell me what you're working on and I'll tell you how I can help.</p>
+    <div class="cta">
+      <a class="btn btn-solid" href="https://ro.am/kevin.farley/">Book a call</a>
+      <a class="btn btn-line" href="https://www.linkedin.com/in/farleykm">Message me on LinkedIn</a>
+    </div>
+    <div class="links">
+      <span>ro.am/kevin.farley</span>
+      <span>linkedin.com/in/farleykm</span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav class="foot-nav" aria-label="All pages"><a href="index.html">Home</a><a href="how-it-works.html">How it works</a><a href="results.html">Results</a><a href="check.html">Two-minute check</a><a href="about.html">About me</a><a href="for-teachers.html">For teachers</a><a href="articles.html">Articles for school leaders</a><a href="about.html#ngos">For NGOs and charities</a><a href="how-it-works.html#faq">Questions school leaders ask</a></nav>
+    <span>© 2026 Kevin Farley · Hong Kong</span>
+    <span>Head of Adaptig for Education</span>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>
