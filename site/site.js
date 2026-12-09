@@ -115,7 +115,7 @@
     ["p", "Has your leadership team agreed what AI is for at your school?", ["Not yet", "We're discussing it", "Yes, it's agreed"]],
     ["p", "Do you have AI guidance that staff know and follow?", ["Not yet", "Drafted or partly in use", "Yes, in daily use"]],
     ["p", "Is there a plan for AI over the next year or two?", ["Not yet", "An informal one", "Written, with priorities"]],
-    ["b", "Do you have named staff who lead AI use among their colleagues?", ["Not yet", "Informally", "Yes, a named team"]],
+    ["b", "Do you have a team of staff who build AI solutions for real school tasks and share them with colleagues?", ["Not yet", "A team exists, but it has not built anything yet", "Yes, and their solutions are in use"]],
     ["b", "Has AI changed how a real task gets done at your school?", ["Not yet", "One or two examples", "Several, and we track them"]]
   ];
   var R = {
@@ -146,7 +146,7 @@
   var $ = function (id) { return document.getElementById(id); };
   if (!$("checkBox")) return;
 
-  function label(r) { return r < 0.34 ? "Getting started" : r < 0.75 ? "Under way" : "In place"; }
+  function label(r) { return r < 0.34 ? "Getting started" : r <= 0.75 ? "Under way" : "In place"; }
   function ratios() {
     var t = { f: [0, 0], p: [0, 0], b: [0, 0] };
     Q.forEach(function (q, n) { t[q[0]][0] += ans[n]; t[q[0]][1] += 2; });
@@ -166,11 +166,11 @@
     var qq = $("checkQ"); qq.classList.remove("swap"); void qq.offsetWidth; qq.classList.add("swap");
   }
   function showR() {
-    var r = ratios(), ok = function (x) { return x >= 0.5; };
+    var r = ratios(), ok = function (x) { return x > 0.75; };
     var key = !ok(r.f) ? (ok(r.p) ? "B" : "A") : !ok(r.p) ? "C" : !ok(r.b) ? "D" : "E";
     var res = R[key];
     $("checkQ").hidden = true; $("checkR").hidden = false;
-    var lv = key === "A" || key === "B" ? 0 : key === "C" || key === "D" ? 1 : (r.f >= 0.75 && r.p >= 0.75 && r.b >= 0.75) ? 3 : 2;
+    var lv = key === "A" || key === "B" ? 0 : key === "C" || key === "D" ? 1 : (r.f === 1 && r.p === 1 && r.b === 1) ? 3 : 2;
     $("rHead").textContent = "Your school is " + LEVELS[lv][0];
     $("rLevel").textContent = LEVELS[lv][1];
     var lad = $("rLadder"); lad.textContent = "";
@@ -179,7 +179,8 @@
       if (n === lv) sp.className = "on"; lad.appendChild(sp);
     });
     $("rMove").textContent = res[0];
-    $("rText").textContent = res[1];
+    var gap = { A: "the foundation and the plans are", B: "the foundation is", C: "the plans are" }[key];
+    $("rText").textContent = res[1] + (gap && r.b >= 0.75 ? " You already have people building with AI. Until " + gap + " in place, what they build stays with them." : "");
     var m = $("rMeters"); m.textContent = "";
     ["f", "p", "b"].forEach(function (k) {
       var row = document.createElement("div"); row.className = "meter-row";
