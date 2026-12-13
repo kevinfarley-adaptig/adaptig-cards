@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spark AI Bootcamp for Teens</title>
+<meta name="description" content="A one-afternoon AI bootcamp for teens aged 12–15 in Hong Kong. Accelerate learning, not replace thinking. 12:30–5pm, only 12 seats, from HKD 1,200.">
+<meta property="og:title" content="Spark AI Bootcamp for Teens">
+<meta property="og:description" content="For ages 12–15. Accelerate learning, not replace thinking. 12:30–5pm · only 12 seats · from HKD 1,200. Book on WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kevinfarley-adaptig.github.io/adaptig-cards/bootcamp-2/">
+<meta property="og:image" content="https://kevinfarley-adaptig.github.io/adaptig-cards/bootcamp-2/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://kevinfarley-adaptig.github.io/adaptig-cards/bootcamp-2/">
+<link rel="preload" href="a/display.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Plan: a school wall with a stencilled rule on it, "NO AI", sprayed over in orange to read "KNOW AI".
+   Three paints only: wall (Charcoal), stencil paint (Paper Beige), and orange for what Kevin adds and what a parent can press.
+   Layout: the page is the afternoon itself, a painted line from 12:30 drop-off to 5:00 pick-up. Booking bar fixed at the bottom. */
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:200 800;font-display:swap;src:url('a/display.woff2') format('woff2')}
+@font-face{font-family:'Figtree';font-style:normal;font-weight:300 900;font-display:swap;src:url('a/body.woff2') format('woff2')}
+:root{
+  --wall:#212124;
+  --paint:#f9f5ea;
+  --fix:#fa5929;
+  --paint-dim:rgba(249,245,234,.68);
+  --wall-dim:rgba(33,33,36,.7);
+  --display:'Bricolage Grotesque',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --body:'Figtree',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --line-paint:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 10%22 preserveAspectRatio=%22none%22%3E%3Cpath fill=%22%23f9f5ea%22 d=%22M0.0 2.0L14.2 2.0L25.8 1.3L40.0 1.8L50.3 2.2L64.7 1.7L77.1 2.8L90.2 4.6L102.4 4.6L116.1 4.5L129.8 3.1L143.2 4.5L156.9 4.8L169.9 4.9L182.3 1.6L196.4 2.0L209.8 2.2L219.9 2.2L235.2 1.8L249.8 1.9L259.8 1.8L273.7 2.6L285.0 1.7L301.0 2.1L312.7 2.2L324.9 2.5L338.5 2.4L352.0 2.2L365.6 2.4L379.5 2.2L389.6 2.4L403.3 1.4L415.7 2.6L429.5 2.7L443.4 2.4L455.3 2.2L468.4 2.6L480.7 3.2L496.5 2.9L510.6 4.7L522.3 4.7L535.3 4.7L549.3 1.4L562.6 2.9L571.9 2.5L588.8 1.4L600.0 1.4L600.0 7.9L587.2 7.7L575.4 7.3L561.8 7.9L547.1 8.2L533.0 5.5L521.3 5.4L509.9 5.4L496.4 7.5L481.2 7.4L470.0 8.2L455.0 7.5L441.6 7.5L431.3 7.3L416.0 7.7L402.8 7.6L389.4 8.3L377.3 8.4L366.7 7.1L350.3 8.0L339.3 7.5L326.1 8.2L311.3 7.8L301.2 8.6L288.1 8.4L273.0 8.3L260.9 8.3L248.9 7.4L234.4 8.6L219.9 7.6L208.8 7.7L195.2 8.1L181.3 7.9L167.7 5.8L158.1 5.6L144.8 5.9L131.3 7.6L119.4 5.6L105.7 5.3L90.2 5.4L78.0 7.1L64.1 8.4L50.3 8.7L38.0 7.2L27.1 7.7L11.4 7.9L0.0 7.5Z%22/%3E%3C/svg%3E");
+  --line-paint-b:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 10%22 preserveAspectRatio=%22none%22%3E%3Cpath fill=%22%23f9f5ea%22 d=%22M0.0 2.3L13.5 2.7L25.8 2.8L40.9 1.8L50.3 2.5L64.7 2.5L77.2 4.5L91.3 4.5L105.9 4.8L118.4 4.6L132.3 4.2L143.3 2.2L156.5 1.7L171.2 1.6L183.5 1.8L196.5 2.2L210.3 3.0L221.8 2.4L234.0 2.3L248.3 1.7L262.5 2.3L274.5 3.1L285.4 1.5L298.8 2.9L311.2 1.9L324.4 1.7L337.2 3.9L350.9 5.0L367.2 4.6L378.7 2.0L389.4 2.1L406.0 2.2L417.3 2.3L428.8 2.6L443.8 3.1L458.4 2.7L467.6 2.5L480.7 2.5L495.7 1.7L507.6 2.0L522.2 1.9L534.5 2.8L547.5 2.4L559.3 2.8L574.0 2.3L585.8 1.9L600.0 2.4L600.0 8.5L588.6 7.7L573.8 7.1L559.6 7.6L546.3 6.7L534.9 7.6L522.9 7.6L508.5 8.8L497.6 7.5L481.3 6.8L469.8 7.8L455.6 7.3L443.1 7.6L430.2 7.7L416.3 8.4L405.4 8.3L391.1 7.2L379.2 7.1L363.8 5.2L352.9 5.6L338.2 5.1L327.9 7.6L312.5 8.0L301.5 7.8L287.0 8.0L273.0 7.4L259.6 8.4L246.1 8.3L233.6 8.0L221.8 8.5L207.9 7.9L194.3 7.2L182.6 8.4L169.4 8.1L157.8 8.3L143.6 8.3L129.1 5.5L118.6 5.9L105.5 5.5L93.3 5.1L76.4 5.5L66.8 7.5L50.3 7.4L39.3 8.6L25.7 7.4L13.5 7.7L0.0 8.4Z%22/%3E%3C/svg%3E");
+  --line-wall:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 10%22 preserveAspectRatio=%22none%22%3E%3Cpath fill=%22%23212124%22 d=%22M0.0 1.3L13.5 2.1L24.9 2.2L38.7 2.2L53.9 2.4L63.9 1.4L79.6 1.4L90.9 1.8L104.7 1.9L115.5 2.1L131.6 1.8L143.8 1.7L155.9 2.5L170.0 2.1L182.8 2.7L196.2 1.7L208.6 2.5L220.0 2.4L234.4 4.1L247.3 4.5L260.0 4.4L272.3 2.4L286.1 2.1L299.4 1.8L312.6 1.4L326.8 1.7L338.2 2.3L351.9 1.9L366.4 2.3L378.6 2.2L390.7 2.6L404.3 2.6L416.9 3.3L429.1 1.9L442.5 2.1L458.4 1.4L470.2 1.9L483.2 4.3L496.4 4.4L507.0 4.6L520.8 4.2L534.0 3.9L547.2 4.4L561.2 1.7L573.8 1.8L585.1 2.0L600.0 2.0L600.0 7.4L586.6 7.6L574.4 8.2L560.6 7.5L549.1 5.7L536.1 5.2L522.9 5.2L509.7 6.0L494.6 5.8L481.0 5.4L468.6 7.4L457.3 7.8L444.6 8.5L429.2 7.7L417.9 7.6L404.7 7.6L393.0 7.7L376.8 7.4L367.2 7.3L351.2 8.5L339.7 8.6L324.5 8.1L314.5 7.9L299.4 8.6L286.0 8.8L274.1 6.6L259.8 5.7L248.2 5.7L233.3 5.0L223.3 7.5L209.3 7.0L197.6 7.6L182.9 7.7L170.3 7.0L158.2 7.3L143.6 8.1L131.9 7.7L117.4 7.2L106.2 8.0L92.5 8.4L77.3 7.7L67.0 7.6L51.7 7.0L40.6 7.9L27.0 7.8L14.7 7.8L0.0 7.9Z%22/%3E%3C/svg%3E");
+  --spine:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 10 600%22 preserveAspectRatio=%22none%22%3E%3Cpath fill=%22%23f9f5ea%22 d=%22M2.5 0.0L2.5 13.2L3.3 26.2L2.1 38.2L1.6 51.2L2.2 66.7L2.8 79.6L2.5 90.3L2.3 106.1L4.1 118.2L4.9 130.1L4.6 142.5L1.9 158.5L2.1 168.1L1.3 183.1L2.0 196.0L2.2 210.1L1.9 223.2L5.1 232.9L3.9 247.0L4.4 260.2L1.9 275.4L4.0 288.5L4.2 298.6L4.4 312.5L2.7 325.8L3.2 337.4L1.7 352.6L2.6 363.4L1.4 378.9L2.0 391.3L2.0 404.1L2.5 416.4L2.6 429.5L2.9 441.9L2.5 458.0L1.9 469.3L1.7 481.3L1.7 494.9L1.6 509.9L2.1 523.2L2.8 534.4L2.8 549.3L2.5 560.8L1.8 572.8L2.7 586.5L2.5 600.0L7.3 600.0L7.5 588.0L8.0 572.5L7.9 560.5L7.7 549.3L7.5 535.3L7.6 520.9L7.9 508.0L8.2 495.3L8.4 481.8L7.1 471.3L8.4 457.4L7.9 443.8L7.9 429.7L6.8 417.5L7.9 403.2L7.4 390.2L8.2 377.1L7.6 366.6L8.5 352.4L7.7 340.1L8.3 324.9L5.3 314.3L5.3 300.3L5.1 286.1L8.4 274.6L5.2 259.5L5.3 248.5L5.8 234.2L7.6 220.2L7.2 209.5L7.4 196.2L7.9 182.4L8.2 170.3L7.3 156.6L5.3 144.7L5.6 129.6L4.9 116.6L8.6 105.7L7.3 90.4L7.9 77.6L7.1 67.1L7.5 51.3L8.5 40.9L7.7 25.5L6.7 12.2L7.9 0.0Z%22/%3E%3C/svg%3E");
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--wall);color:var(--paint);font-family:var(--body);font-size:17px;line-height:1.5;padding-bottom:84px;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+p,h1,h2,h3,ol,ul,dl,dd{margin:0}
+ol,ul{padding:0;list-style:none}
+.wrap{max-width:640px;margin:0 auto;padding:0 22px}
+section{padding:64px 0}
+.paper{background:var(--paint);color:var(--wall)}
+
+/* stencil lettering: the brand face, cut with a bridge through every letter */
+.st{font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:.015em;line-height:.94}
+.st b{display:inline-block;font-weight:800;-webkit-mask:linear-gradient(90deg,#000 0 calc(50% - .034em),transparent calc(50% - .034em) calc(50% + .034em),#000 calc(50% + .034em));mask:linear-gradient(90deg,#000 0 calc(50% - .034em),transparent calc(50% - .034em) calc(50% + .034em),#000 calc(50% + .034em))}
+.st b.h{-webkit-mask:linear-gradient(#000 0 53%,transparent 53% 59.5%,#000 59.5%);mask:linear-gradient(#000 0 53%,transparent 53% 59.5%,#000 59.5%)}
+.st b.n{-webkit-mask:none;mask:none}
+.st i{display:inline-block;width:.3em}
+.st .w{display:inline-block;white-space:nowrap}
+h2.st{font-size:clamp(36px,10.6vw,60px);margin-bottom:30px}
+.rule{height:9px;border:0;margin:0;background:var(--line-paint) center/100% 100% no-repeat}
+.paper .rule{background-image:var(--line-wall)}
+.lab{font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--paint-dim)}
+.paper .lab{color:var(--wall-dim)}
+
+/* buttons: the only orange a parent can press */
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--fix);color:var(--wall);text-decoration:none;font-family:var(--display);font-weight:800;font-size:19px;letter-spacing:-.005em;padding:17px 22px;min-height:60px;border-radius:3px;border:0;cursor:pointer;transition:transform .1s}
+.btn:active{transform:translateY(2px)}
+.btn:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--paint);outline-offset:3px}
+.paper .btn:focus-visible,.paper summary:focus-visible{outline-color:var(--wall)}
+.btn svg{width:22px;height:22px;flex:none}
+.btn.plain{background:none;color:inherit;box-shadow:inset 0 0 0 2.5px currentColor;font-size:17px;min-height:54px;padding:13px 18px}
+.note{font-size:14px;color:var(--paint-dim);margin-top:13px}
+.paper .note{color:var(--wall-dim)}
+
+/* top label */
+.label{background:var(--paint);color:var(--wall)}
+.label .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:13px;padding-bottom:12px}
+.label img{width:100px}
+.label span{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+
+/* the wall: a small notice in a big empty field */
+.hero{padding:0 0 46px}
+.field{padding:54px 0 76px}
+.field img{width:min(78%,430px);margin-left:-6px}
+.hero h1{font-family:var(--display);font-weight:700;font-size:clamp(30px,8.4vw,44px);line-height:1.04;letter-spacing:-.025em;text-wrap:balance}
+.hero h1 span{display:block}
+.hero h1 .two{color:var(--fix);margin-top:.14em}
+.lede{font-size:18px;line-height:1.45;margin:18px 0 26px;max-width:36ch;color:var(--paint-dim)}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:9px 20px;margin:0 0 28px;padding:20px 0}
+.facts dt{font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--paint-dim);padding-top:4px}
+.facts dd{font-weight:600}
+.hero .rule+.facts{margin-top:0}
+
+/* the afternoon, as one painted line from drop-off to pick-up */
+.line{position:relative;padding-left:30px;display:grid;gap:54px}
+.line::before{content:"";position:absolute;left:0;top:6px;bottom:0;width:11px;background:var(--spine) center/100% 100% no-repeat}
+.stop time{display:block;font-size:clamp(64px,19vw,96px);margin:0 0 12px -3px}
+.stop .lab{margin-bottom:8px}
+.stop h3{font-family:var(--display);font-weight:700;font-size:25px;line-height:1.1;letter-spacing:-.015em;text-wrap:balance}
+.stop .think{font-family:var(--display);font-weight:700;font-size:clamp(27px,7.6vw,36px);line-height:1.06;letter-spacing:-.02em;text-wrap:balance}
+.stop>p+p{margin-top:8px}
+.typed{margin-top:22px}
+.typed .prompt{font-size:18px;line-height:1.4;margin-top:8px;max-width:30ch}
+.typed .struck{text-decoration:line-through;text-decoration-color:var(--fix);text-decoration-thickness:3px;color:var(--paint-dim)}
+details.more{margin-top:20px}
+details.more summary,.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px;font-weight:700}
+summary::-webkit-details-marker{display:none}
+details.more summary{padding:13px 0}
+.plus{flex:none;font:800 26px/1 var(--display);transition:transform .18s}
+details[open]>summary .plus{transform:rotate(45deg)}
+.outs{counter-reset:o;display:grid;gap:18px;padding:8px 0 6px}
+.outs li{counter-increment:o;display:grid;grid-template-columns:34px 1fr;gap:8px}
+.outs li::before{content:counter(o);font:800 24px/1.1 var(--display)}
+.outs b{display:block;line-height:1.3}
+.outs span{display:block;margin-top:3px;color:var(--paint-dim)}
+.home{margin-top:30px}
+.home ul{display:grid;gap:16px;margin-top:14px}
+.home b{display:block;font-family:var(--display);font-size:20px;line-height:1.15;letter-spacing:-.01em}
+.home span{display:block;margin-top:3px;color:var(--paint-dim)}
+
+/* quotes */
+.quotes{display:grid;gap:0}
+.quotes li{padding:26px 0 24px;font-family:var(--display);font-weight:700;font-size:clamp(24px,6.8vw,32px);line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+.quotes li+li{background:var(--line-wall) top/100% 9px no-repeat}
+.quotes .who{display:block;font:600 14px/1.35 var(--body);letter-spacing:0;color:var(--wall-dim);margin-top:12px}
+
+/* rates: twelve painted spots */
+.rates li{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:17px 0;color:var(--paint-dim);transition:color .15s}
+.rates li+li{background:var(--line-paint-b) top/100% 8px no-repeat}
+.rates strong{font-family:var(--display);font-size:21px;letter-spacing:-.01em;line-height:1.15}
+.rates .sub{display:block;font:400 14px var(--body);letter-spacing:0;margin-top:2px}
+.rates .price{font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rates .price small{font:600 14px var(--body);letter-spacing:0}
+.rates li.on{color:var(--paint)}
+.rates li.on strong::before{content:"";display:inline-block;width:.52em;height:.52em;background:var(--fix);margin-right:.5em;vertical-align:.06em}
+.calc{display:none;margin-top:40px}
+.js .calc{display:block}
+.calc .q{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.calc .q label{font-family:var(--display);font-weight:700;font-size:21px;letter-spacing:-.01em}
+.stepper{display:flex;align-items:center;gap:8px}
+.stepper button{width:46px;height:46px;border-radius:3px;border:0;box-shadow:inset 0 0 0 2.5px var(--paint);background:none;font:800 24px/1 var(--display);color:var(--paint);cursor:pointer}
+.stepper button:disabled{opacity:.28;cursor:default}
+.stepper output{min-width:38px;text-align:center;font:800 30px/1 var(--display);font-variant-numeric:tabular-nums}
+.spots{display:grid;grid-template-columns:repeat(6,1fr);gap:12px 10px;margin:26px 0 12px}
+.spots i{aspect-ratio:1;display:grid;place-items:center;font-style:normal;font-size:19px;color:var(--paint-dim);box-shadow:inset 0 0 0 3px var(--paint-dim);border-radius:49% 51% 50% 50%/51% 49% 52% 48%;transition:background .15s,color .15s,box-shadow .15s}
+.spots i:nth-child(3n){border-radius:52% 48% 49% 51%/48% 52% 50% 50%}
+.spots i:nth-child(4n+1){border-radius:50% 50% 52% 48%/49% 51% 48% 52%}
+.spots i.mine{background:var(--fix);color:var(--wall);box-shadow:none}
+.spotcap{font-size:14px;color:var(--paint-dim);font-weight:600}
+.total{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:26px 0 22px;padding-top:22px;background:var(--line-paint) top/100% 9px no-repeat}
+.total .sum{font:800 clamp(34px,10.4vw,50px)/.95 var(--display);letter-spacing:-.035em;white-space:nowrap;font-variant-numeric:tabular-nums;margin-top:8px}
+.total .each{text-align:right;font-size:13.5px;font-weight:600;color:var(--paint-dim)}
+.total .each b{display:block;color:var(--paint);font-size:15px}
+.nojs-book{margin-top:26px}
+.js .nojs-book{display:none}
+.side{margin-top:54px;padding-top:30px;background:var(--line-paint-b) top/100% 9px no-repeat}
+.paper .side{background-image:var(--line-wall)}
+.side h3{font-family:var(--display);font-weight:700;font-size:24px;line-height:1.1;letter-spacing:-.015em;margin:8px 0}
+.side p{margin-bottom:20px}
+
+/* teacher */
+.teacher .frame{width:200px;margin:0 0 26px}
+.teacher .frame img{width:100%;aspect-ratio:520/465;object-fit:cover;filter:grayscale(1) contrast(1.08);-webkit-mask:url('a/arch.png') center/100% 100% no-repeat;mask:url('a/arch.png') center/100% 100% no-repeat}
+.teacher .name{font-family:var(--display);font-weight:700;font-size:27px;letter-spacing:-.02em;line-height:1.1}
+.teacher .role{color:var(--wall-dim);margin-top:4px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:26px 0 30px}
+.stats div>b.st{display:block;font-size:clamp(30px,9.4vw,46px)}
+.stats div>span{display:block;font-size:13px;line-height:1.3;color:var(--wall-dim);font-weight:600;margin-top:8px}
+.pull{font-family:var(--display);font-weight:700;font-size:clamp(27px,7.6vw,38px);line-height:1.06;letter-spacing:-.02em;text-wrap:balance;margin-bottom:22px}
+.story p+p{margin-top:12px}
+.org{margin-top:22px;font-size:15px;color:var(--wall-dim)}
+
+/* bring + faq */
+.bring{display:grid;gap:0}
+.bring li{display:grid;grid-template-columns:52px 1fr;gap:10px;padding:20px 0}
+.bring li+li{background:var(--line-wall) top/100% 8px no-repeat}
+.bring li>span.st{font-size:40px}
+.bring div>b{display:block;font-family:var(--display);font-size:21px;letter-spacing:-.01em;line-height:1.2}
+.bring div span{display:block;margin-top:3px;color:var(--wall-dim)}
+.faq details{padding:18px 0}
+.faq details+details{background:var(--line-wall) top/100% 8px no-repeat}
+.faq summary{font-family:var(--display);font-size:20px;letter-spacing:-.01em;line-height:1.2}
+.faq details p{margin-top:10px;color:var(--wall-dim);max-width:56ch}
+
+/* close */
+.close{padding:78px 0 84px}
+.close h2.st{font-size:clamp(46px,14vw,78px);margin-bottom:20px}
+.close p{margin-bottom:26px;color:var(--paint-dim)}
+footer{padding:0 0 30px;font-size:14px;color:var(--paint-dim)}
+
+/* fixed booking bar */
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--paint);color:var(--wall);padding:11px 22px calc(11px + env(safe-area-inset-bottom));z-index:10}
+.bar .inner{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:14px}
+.bar .info{font-size:13px;line-height:1.3;flex:1;color:var(--wall-dim);font-weight:600}
+.bar .info b{display:block;font:800 19px/1.15 var(--display);letter-spacing:-.02em;color:var(--wall)}
+.bar .btn{font-size:17px;padding:10px 22px;min-height:48px;flex:none}
+
+@media (min-width:900px){
+  body{font-size:18px}
+  section{padding:96px 0}
+  .field{padding:90px 0 130px}
+  .field img{width:430px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="label">
+  <div class="wrap">
+    <img src="a/logo.png" alt="Adaptig" width="440" height="112">
+    <span>Spark for Students</span>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="field">
+      <img src="a/notice.webp" width="1290" height="438" alt="A stencilled school notice that read NO AI. Someone has sprayed a K and a W on it in orange, so it now reads KNOW AI.">
+    </div>
+    <h1><span>Your child is already using AI.</span><span class="two">We make sure they use it to get ahead.</span></h1>
+    <p class="lede">In one afternoon, your child learns to study faster with AI, check what it gets wrong, and turn an idea into a finished project.</p>
+    <hr class="rule">
+    <dl class="facts">
+      <dt>When</dt><dd>Date to be confirmed</dd>
+      <dt>Time</dt><dd>12:30–5:00pm</dd>
+      <dt>Where</dt><dd>Hong Kong, venue to be confirmed</dd>
+      <dt>Ages</dt><dd>12–15</dd>
+      <dt>Seats</dt><dd>12 only</dd>
+      <dt>Price</dt><dd>From HKD 1,200 per child</dd>
+    </dl>
+    <a class="btn" data-wa="book" href="https://wa.me/85267966993?text=Hi%20Kevin%2C%20I%27d%20like%20to%20book%20the%20Spark%20AI%20Bootcamp.%0AChild%27s%20name%3A%0AAge%3A%0ANumber%20of%20children%3A" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>Book on WhatsApp</a>
+    <p class="note">Opens a chat with Kevin. Pay by FPS or PayMe.</p>
+  </div>
+</div>
+
+<section id="afternoon">
+  <div class="wrap">
+    <h2 class="st"><span aria-hidden="true"><span class="w"><b class="h">T</b><b>h</b><b>e</b></span><i></i><span class="w"><b>a</b><b class="h">f</b><b class="h">t</b><b>e</b><b>r</b><b>n</b><b>o</b><b>o</b><b>n</b></span></span><span style="position:absolute;clip:rect(0 0 0 0);clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap">The afternoon</span></h2>
+    <ol class="line">
+      <li class="stop">
+        <time class="st"><span aria-hidden="true"><span class="w"><b class="n">1</b><b>2</b><b class="n">:</b><b>3</b><b>0</b></span></span><span style="position:absolute;clip:rect(0 0 0 0);clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap">12:30</span></time>
+        <p class="lab">They arrive thinking</p>
+        <p class="think">“AI can do my homework for me.”</p>
+        <div class="typed">
+          <p class="lab">A typical prompt at 12:30</p>
+          <p class="prompt struck">Write me 800 words on the causes of World War One.</p>
+        </div>
+      </li>
+      <li class="stop">
+        <p class="lab">12:30 to 2:30 · Spark Boost</p>
+        <h3>Accelerate learning, not replace thinking.</h3>
+        <details class="more">
+          <summary>What they learn<span class="plus" aria-hidden="true">+</span></summary>
+          <ol class="outs">
+            <li><div><b>Ask better questions.</b><span>One simple method for writing a request that gets a useful answer the first time.</span></div></li>
+            <li><div><b>Turn their notes into a revision pack.</b><span>They upload notes or a textbook chapter from one of their subjects and get a summary, key terms and practice questions built from their own material.</span></div></li>
+            <li><div><b>Get help when they're stuck, without being handed the answer.</b><span>They set AI up as a tutor that explains step by step and asks them questions back, so they still do the thinking.</span></div></li>
+            <li><div><b>Check what AI tells them.</b><span>They test answers against their own sources and learn to spot when AI gets something wrong or makes it up.</span></div></li>
+            <li><div><b>Use AI safely and honestly.</b><span>What's fine to share, what never to paste in, and how to stay within their school's rules on AI.</span></div></li>
+          </ol>
+        </details>
+        <hr class="rule">
+      </li>
+      <li class="stop">
+        <time class="st"><span aria-hidden="true"><span class="w"><b>2</b><b class="n">:</b><b>3</b><b>0</b></span></span><span style="position:absolute;clip:rect(0 0 0 0);clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap">2:30</span></time>
+        <p class="lab">Break</p>
+        <h3>Bubble tea on us 🧋</h3>
+        <p>30 minutes to recharge.</p>
+      </li>
+      <li class="stop">
+        <time class="st"><span aria-hidden="true"><span class="w"><b>3</b><b class="n">:</b><b>0</b><b>0</b></span></span><span style="position:absolute;clip:rect(0 0 0 0);clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap">3:00</span></time>
+        <p class="lab">3:00 to 5:00 · Spark Build</p>
+        <h3>From idea to execution with AI.</h3>
+        <details class="more">
+          <summary>What they learn<span class="plus" aria-hidden="true">+</span></summary>
+          <ol class="outs">
+            <li><div><b>Plan before they build.</b><span>They pick a topic they're studying and break the idea into steps, the same skill they need for coursework and projects.</span></div></li>
+            <li><div><b>Turn class material into a review game.</b><span>They build a quiz game that tests them on that topic and brings back the questions they keep getting wrong.</span></div></li>
+            <li><div><b>Test it and fix it.</b><span>They try their game, find what doesn't work and improve it.</span></div></li>
+            <li><div><b>Explain what they made.</b><span>They present their game and how it works in two minutes.</span></div></li>
+          </ol>
+        </details>
+        <hr class="rule">
+      </li>
+      <li class="stop">
+        <time class="st"><span aria-hidden="true"><span class="w"><b>5</b><b class="n">:</b><b>0</b><b>0</b></span></span><span style="position:absolute;clip:rect(0 0 0 0);clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap">5:00</span></time>
+        <p class="lab">They leave thinking</p>
+        <p class="think">“I can learn so much, so quickly, with this.”</p>
+        <div class="typed">
+          <p class="lab">A typical prompt at 5:00</p>
+          <p class="prompt">Here are my notes on the causes of World War One. Quiz me on them, one question at a time. Don't give me the answers.</p>
+        </div>
+        <div class="home">
+          <p class="lab">And they go home with</p>
+          <ul>
+            <li><b>Proof it works on their own schoolwork.</b><span>A revision notebook and a review game, both built from their own class material.</span></li>
+            <li><b>A tutor for any subject, any night.</b><span>A setup that explains, asks them questions and makes them do the thinking.</span></li>
+            <li><b>The habit of checking.</b><span>They test what AI tells them before they believe it.</span></li>
+            <li><b>Something to show you.</b><span>Ask them at pick-up. They will want to.</span></li>
+          </ul>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="paper" id="students">
+  <div class="wrap">
+    <h2 class="st"><span aria-hidden="true"><span class="w"><b>W</b><b>h</b><b>a</b><b class="h">t</b></span><i></i><span class="w"><b>s</b><b class="h">t</b><b>u</b><b>d</b><b>e</b><b>n</b><b class="h">t</b><b>s</b></span><i></i><span class="w"><b>s</b><b>a</b><b class="h">y</b></span></span><span style="position:absolute;clip:rect(0 0 0 0);clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap">What students say</span></h2>
+    <ul class="quotes">
+      <li>“I learnt to use AI without becoming dependent on it.”<span class="who">Asma, 15, student</span></li>
+      <li>“I learnt how to communicate with AI to get exactly what I need.”<span class="who">Mandy, 17, student</span></li>
+      <li>“Your classes are fun, and you teach really well.”<span class="who">Alex, 15, student</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="rates">
+  <div class="wrap">
+    <h2 class="st"><span aria-hidden="true"><span class="w"><b>R</b><b>a</b><b class="h">t</b><b>e</b><b>s</b></span></span><span style="position:absolute;clip:rect(0 0 0 0);clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap">Rates</span></h2>
+    <ul class="rates">
+      <li data-tier="1"><strong>1 child</strong><span class="price">HKD 1,500</span></li>
+      <li data-tier="2"><strong>Bring a friend<span class="sub">or a brother or sister</span></strong><span class="price">HKD 1,350 <small>each</small></span></li>
+      <li data-tier="3"><strong>3 or more</strong><span class="price">HKD 1,200 <small>each</small></span></li>
+    </ul>
+
+    <div class="calc">
+      <div class="q">
+        <label id="kids-label">How many children?</label>
+        <div class="stepper" role="group" aria-labelledby="kids-label">
+          <button type="button" id="less" aria-label="One fewer child">−</button>
+          <output id="kids" aria-live="polite">1</output>
+          <button type="button" id="more" aria-label="One more child">+</button>
+        </div>
+      </div>
+      <div class="spots" id="spots" aria-hidden="true"><i class="st"><b class="n">1</b></i><i class="st"><b class="">2</b></i><i class="st"><b class="">3</b></i><i class="st"><b class="">4</b></i><i class="st"><b class="">5</b></i><i class="st"><b class="">6</b></i><i class="st"><b class="">7</b></i><i class="st"><b class="">8</b></i><i class="st"><b class="">9</b></i><i class="st"><b class="">10</b></i><i class="st"><b class="n">11</b></i><i class="st"><b class="">12</b></i></div>
+      <p class="spotcap" id="spotcap">12 seats in the room. 1 would be yours.</p>
+      <div class="total">
+        <div><p class="lab">Total</p><p class="sum" id="sum">HKD 1,500</p></div>
+        <p class="each" id="each">HKD 1,500 per child</p>
+      </div>
+      <a class="btn" data-wa="book" href="https://wa.me/85267966993?text=Hi%20Kevin%2C%20I%27d%20like%20to%20book%20the%20Spark%20AI%20Bootcamp.%0AChild%27s%20name%3A%0AAge%3A%0ANumber%20of%20children%3A" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg><span id="calc-label">Book 1 seat on WhatsApp</span></a>
+    </div>
+    <p class="nojs-book"><a class="btn" href="https://wa.me/85267966993?text=Hi%20Kevin%2C%20I%27d%20like%20to%20book%20the%20Spark%20AI%20Bootcamp.%0AChild%27s%20name%3A%0AAge%3A%0ANumber%20of%20children%3A" target="_blank" rel="noopener">Book on WhatsApp</a></p>
+
+    <div class="side">
+      <p class="lab">Coming soon</p>
+      <h3>Have a teen aged 16+?</h3>
+      <p>A bootcamp for older teens is coming soon. Tell us you're interested and we'll message you first when the date is set.</p>
+      <a class="btn plain" href="https://wa.me/85267966993?text=Hi%20Kevin%2C%20I%27m%20interested%20in%20the%20Spark%20AI%20Bootcamp%20for%20older%20teens.%0AChild%27s%20age%3A" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>Register interest on WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<section class="paper teacher" id="teacher">
+  <div class="wrap">
+    <h2 class="st"><span aria-hidden="true"><span class="w"><b>W</b><b>h</b><b>o</b></span><i></i><span class="w"><b class="h">t</b><b>e</b><b>a</b><b>c</b><b>h</b><b>e</b><b>s</b></span></span><span style="position:absolute;clip:rect(0 0 0 0);clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap">Who teaches</span></h2>
+    <div class="frame"><img src="kevin.jpg" alt="Kevin Farley" width="720" height="644"></div>
+    <p class="name">Kevin Farley</p>
+    <p class="role">Head of Adaptig for Education</p>
+    <div class="stats">
+      <div><b class="st"><span aria-hidden="true"><span class="w"><b class="n">1</b><b>5</b></span></span><span style="position:absolute;clip:rect(0 0 0 0);clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap">15</span></b><span>years as a teacher</span></div>
+      <div><b class="st"><span aria-hidden="true"><span class="w"><b>2</b><b>0</b><b>2</b><b>2</b></span></span><span style="position:absolute;clip:rect(0 0 0 0);clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap">2022</span></b><span>teaching AI since</span></div>
+      <div><b class="st"><span aria-hidden="true"><span class="w"><b class="n">1</b><b class="n">,</b><b>0</b><b>0</b><b>0</b><b class="n">+</b></span></span><span style="position:absolute;clip:rect(0 0 0 0);clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap">1,000+</span></b><span>people trained in AI</span></div>
+    </div>
+    <p class="pull">“In 2022 I caught a student cheating with ChatGPT. I have been teaching AI ever since.”</p>
+    <div class="story">
+      <p>I taught IB Economics. The IB accepts AI use, but a school I worked at told students “no AI”, knowing they used it every day. Many schools still do, and students tell me nobody shows them how to use it.</p>
+      <p>So I started teaching students to use it safely, ethically and effectively. Since 2022 I have trained over 1,000 people, including 500 teachers for Taiwan's Ministry of Education and hundreds of my own students.</p>
+      <p>Students who learn to use AI this way will be far ahead of those who use it as a brain replacement. I want to help as many of them as I can.</p>
+    </div>
+    <p class="org">Spark for Students is run by Adaptig, a global AI training company. Adaptig trains teams at companies like HSBC, Bank of China, the Hong Kong Jockey Club and Mattel, and at schools and colleges like Kellett School and Hong Kong College of Technology.</p>
+
+    <div class="side">
+      <p class="lab">Free webinar · Date to be confirmed</p>
+      <h3>Not ready to book yet?</h3>
+      <p>Join Kevin's free webinar for parents, “Parenting in the Age of AI”: what your child is doing with AI, and what you can do about it at home.</p>
+      <a class="btn plain" href="https://wa.me/85267966993?text=Hi%20Kevin%2C%20I%27m%20interested%20in%20the%20Parenting%20in%20the%20Age%20of%20AI%20webinar." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>Register interest on WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<section class="paper" id="bring" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="st"><span aria-hidden="true"><span class="w"><b>W</b><b>h</b><b>a</b><b class="h">t</b></span><i></i><span class="w"><b class="h">t</b><b>o</b></span><i></i><span class="w"><b>b</b><b>r</b><b class="n">i</b><b>n</b><b>g</b></span></span><span style="position:absolute;clip:rect(0 0 0 0);clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap">What to bring</span></h2>
+    <ul class="bring">
+      <li><span class="st"><span aria-hidden="true"><span class="w"><b class="n">1</b></span></span><span style="position:absolute;clip:rect(0 0 0 0);clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap">1</span></span><div><b>A laptop, fully charged</b><span>Any Windows or Mac laptop works.</span></div></li>
+      <li><span class="st"><span aria-hidden="true"><span class="w"><b>2</b></span></span><span style="position:absolute;clip:rect(0 0 0 0);clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap">2</span></span><div><b>A Google account</b><span>We'll send setup steps on WhatsApp before the day.</span></div></li>
+      <li><span class="st"><span aria-hidden="true"><span class="w"><b>3</b></span></span><span style="position:absolute;clip:rect(0 0 0 0);clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap">3</span></span><div><b>Notes from one subject</b><span>A chapter or their own notes from something they're studying now, as photos or a PDF.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="paper faq" id="questions" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="st"><span aria-hidden="true"><span class="w"><b>Q</b><b>u</b><b>e</b><b>s</b><b class="h">t</b><b class="n">i</b><b>o</b><b>n</b><b>s</b></span></span><span style="position:absolute;clip:rect(0 0 0 0);clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap">Questions</span></h2>
+    <details>
+      <summary>Does my child need any AI experience?<span class="plus" aria-hidden="true">+</span></summary>
+      <p>No. We start with the basics and build up through the afternoon.</p>
+    </details>
+    <details>
+      <summary>How do I book and pay?<span class="plus" aria-hidden="true">+</span></summary>
+      <p>Tap Book on WhatsApp and send the message. Kevin replies with FPS and PayMe details. The seat is confirmed once payment arrives.</p>
+    </details>
+    <details>
+      <summary>How does the friend rate work?<span class="plus" aria-hidden="true">+</span></summary>
+      <p>Book two or more children together in the same WhatsApp chat, and each one gets the lower rate.</p>
+    </details>
+    <details>
+      <summary>Should they eat before they come?<span class="plus" aria-hidden="true">+</span></summary>
+      <p>Yes, have lunch before 12:30. Each student picks a bubble tea at the break, on us.</p>
+    </details>
+  </div>
+</section>
+
+<section class="close">
+  <div class="wrap">
+    <h2 class="st"><span aria-hidden="true"><span class="w"><b class="n">1</b><b>2</b></span><i></i><span class="w"><b>s</b><b>e</b><b>a</b><b class="h">t</b><b>s</b><b class="n">.</b></span></span><span style="position:absolute;clip:rect(0 0 0 0);clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap">12 seats.</span><br><span aria-hidden="true"><span class="w"><b>B</b><b>o</b><b>o</b><b>k</b></span><i></i><span class="w"><b class="h">y</b><b>o</b><b>u</b><b>r</b><b>s</b></span></span><span style="position:absolute;clip:rect(0 0 0 0);clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap">Book yours</span><br><span aria-hidden="true"><span class="w"><b class="h">t</b><b>o</b><b>d</b><b>a</b><b class="h">y</b><b class="n">.</b></span></span><span style="position:absolute;clip:rect(0 0 0 0);clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap">today.</span></h2>
+    <p>Message Kevin on WhatsApp at <span style="white-space:nowrap">+852 6796 6993</span>.</p>
+    <a class="btn" data-wa="book" href="https://wa.me/85267966993?text=Hi%20Kevin%2C%20I%27d%20like%20to%20book%20the%20Spark%20AI%20Bootcamp.%0AChild%27s%20name%3A%0AAge%3A%0ANumber%20of%20children%3A" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>Book on WhatsApp</a>
+    <p class="note">Pay by FPS or PayMe.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Spark for Students by Adaptig · Hong Kong</div>
+</footer>
+
+<div class="bar">
+  <div class="inner">
+    <p class="info"><b>From HKD 1,200</b>Ages 12–15 · 12:30–5pm</p>
+    <a class="btn" data-wa="book" href="https://wa.me/85267966993?text=Hi%20Kevin%2C%20I%27d%20like%20to%20book%20the%20Spark%20AI%20Bootcamp.%0AChild%27s%20name%3A%0AAge%3A%0ANumber%20of%20children%3A" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>Book</a>
+  </div>
+</div>
+
+<script>
+(function(){
+  var d=document, $=function(id){return d.getElementById(id)};
+  d.documentElement.classList.add('js');
+  /* Rates: pick the number of children, see the total, book that many seats. */
+  var n=1, kids=$('kids'), sum=$('sum'), each=$('each'), cap=$('spotcap'), lab=$('calc-label');
+  var spots=$('spots').children, rows=d.querySelectorAll('.rates li');
+  var base="Hi Kevin, I'd like to book the Spark AI Bootcamp.\nChild's name:\nAge:\nNumber of children:";
+  function hk(x){return 'HKD '+x.toLocaleString('en-US');}
+  function draw(setLinks){
+    var per=n===1?1500:n===2?1350:1200, tot=per*n, save=1500*n-tot, tier=Math.min(n,3);
+    kids.textContent=n; sum.textContent=hk(tot);
+    each.innerHTML=hk(per)+' per child'+(save?'<b>You save '+hk(save)+'</b>':'');
+    cap.textContent='12 seats in the room. '+n+' would be yours.';
+    lab.textContent='Book '+n+(n===1?' seat':' seats')+' on WhatsApp';
+    for(var i=0;i<spots.length;i++)spots[i].classList.toggle('mine',i<n);
+    rows.forEach(function(r){r.classList.toggle('on',+r.dataset.tier===tier);});
+    $('less').disabled=n<=1; $('more').disabled=n>=12;
+    if(setLinks){
+      var href='https://wa.me/85267966993?text='+encodeURIComponent(base+' '+n);
+      d.querySelectorAll('a[data-wa="book"]').forEach(function(a){a.href=href;});
+    }
+  }
+  $('less').addEventListener('click',function(){if(n>1){n--;draw(true);}});
+  $('more').addEventListener('click',function(){if(n<12){n++;draw(true);}});
+  draw(false);
+})();
+</script>
+</body>
+</html>
