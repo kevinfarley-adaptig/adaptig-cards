@@ -658,3 +658,12 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
 .foot-nav { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 8px 22px; margin-bottom: 16px; font-size: 15px; }
 .foot-nav a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 4px; }
 .foot-nav a:hover { text-decoration-color: var(--ink); }
+/* privacy page and the line under each form */
+.prose-page { min-height: 52vh; }
+.prose { max-width: 40em; }
+.prose h2 { font-weight: 800; font-size: 22px; margin-top: 34px; }
+.prose h2:first-child { margin-top: 0; }
+.prose p { margin-top: 12px; }
+.prose a { color: var(--board); }
+.form .form-note { font-size: 15px; line-height: 1.5; color: var(--ink-soft); }
+.form .form-note a { color: var(--board); }
