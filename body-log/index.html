@@ -61,6 +61,7 @@ html[lang=en] #metric{align-items:stretch}
   <button type="button" class="x" id="lang" aria-label="Switch language / 切換語言">中文</button>
 </header>
 <div id="note" class="small" role="status">Loading your readings…</div>
+<section class="card" id="undo" hidden><div id="undomsg" role="status" style="font-weight:700"></div><button type="button" class="btn ghost" id="undob" data-t="undo">Undo</button></section>
 <div id="metric" role="group" aria-label="What to show">
   <button type="button" data-m="bp"><span data-t="bp">Blood pressure</span><b class="num"></b></button>
   <button type="button" data-m="bs"><span data-t="bs">Blood sugar</span><b class="num"></b></button>
@@ -82,6 +83,8 @@ input::placeholder{color:#6b7370;font-weight:400;opacity:1}
     <input type="text" id="firstname" maxlength="24" placeholder="Name" data-tp="name" autocomplete="off" aria-label="Name of the first person">
     <button class="btn" type="submit" data-t="add">Add</button>
   </form>
+  <p class="muted" style="margin:0" data-t="orpaste">Already have readings in your notes? Paste them all at once.</p>
+  <button type="button" class="btn ghost" id="popen1" data-t="paste">Paste notes</button>
 </section>
 
 <style>
@@ -141,6 +144,7 @@ input::placeholder{color:#6b7370;font-weight:400;opacity:1}
   <button type="button" class="btn ghost" id="together" aria-pressed="false">Show all three together</button>
 </section>
 <div id="tiles" hidden></div>
+<button type="button" class="btn ghost" id="popen" data-t="paste" hidden>Paste notes</button>
 
 <style>
 #history,#people{display:flex;flex-direction:column}
@@ -194,10 +198,10 @@ input::placeholder{color:#6b7370;font-weight:400;opacity:1}
 <style>
 #fab{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:5;width:calc(100% - 32px);max-width:568px;min-height:68px;padding:10px 20px;border-radius:20px;border:0;font-family:var(--display);font-weight:600;font-size:24px;color:#fff;background:var(--act)}
 body:has(#fab:not([hidden]))::after{content:"";position:fixed;left:0;right:0;bottom:0;height:96px;z-index:4;background:var(--bg);border-top:2px solid var(--edge);transition:background-color .3s}
-#sheet{position:fixed;inset:0;z-index:10;display:flex;justify-content:center;background:var(--bg)}
-#panel{width:100%;max-width:600px;height:100%;overflow:auto;background:#fff;padding:14px 16px 28px;display:flex;flex-direction:column;gap:18px}
-#panel .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
-#panel h2{font-size:26px}
+#sheet,#psheet{position:fixed;inset:0;z-index:10;display:flex;justify-content:center;background:var(--bg)}
+#panel,#ppanel{width:100%;max-width:600px;height:100%;overflow:auto;background:#fff;padding:14px 16px 28px;display:flex;flex-direction:column;gap:18px}
+#panel .top,#ppanel .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#panel h2,#ppanel h2{font-size:26px}
 #logform{display:flex;flex-direction:column;gap:18px}
 .fields{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
 .fields label,.lab{display:flex;flex-direction:column;gap:6px;font-size:18px;font-weight:700;min-width:0}
@@ -214,6 +218,23 @@ body:has(#fab:not([hidden]))::after{content:"";position:fixed;left:0;right:0;bot
 .dt{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:12px}
 .dt input{padding:10px 8px;font-size:18px}
 #saved:empty{display:none}
+#ptext{font:inherit;font-size:20px;line-height:1.5;width:100%;min-height:300px;padding:14px;border-radius:16px;border:2px solid var(--line);background:#fff;color:inherit;resize:vertical}
+#plist{display:flex;flex-direction:column;gap:14px}
+.pday{border:2px solid var(--edge);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.pday.check{border-color:#b85c00;background:#fff6e8}
+.pday h3{margin:0;font-size:19px}
+.pick{display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 12px;border-radius:14px;background:#f3f6f3;text-align:left;border:2px solid transparent;width:100%}
+.pick::before{content:"";width:28px;height:28px;border-radius:8px;border:3px solid var(--line);background:#fff;flex:none}
+.pick[aria-checked=true]{background:var(--soft);border-color:var(--act)}
+.pick[aria-checked=true]::before{background:var(--act) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.500 4.500L19 7.500' fill='none' stroke='white' stroke-width='3.500' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/22px no-repeat;border-color:var(--act)}
+.pick b{font-family:var(--display);font-size:22px;font-weight:600}
+.pick small{display:block;font-size:17px;color:var(--muted)}
+.pday summary{min-height:56px;display:flex;align-items:center;font-weight:700;color:var(--act);cursor:pointer}
+.pday pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:17px/1.5 var(--body)}
+#psum{font-size:20px;font-weight:700}
+#pmsg{font-weight:700}#pmsg:empty{display:none}
+#ppanel .savebar .btn{width:100%;min-height:68px;font-size:24px}
+#undo{display:flex;flex-direction:column;gap:12px}
 #saved{font-size:20px;font-weight:700;color:var(--ink);scroll-margin:20px}
 #saved:not(:empty){padding:14px 16px;border-radius:16px;background:var(--soft);border:2px solid var(--act)}
 </style>
@@ -231,12 +252,30 @@ body:has(#fab:not([hidden]))::after{content:"";position:fixed;left:0;right:0;bot
       </div>
       <div class="dt"><label class="lab"><span data-t="day">Day</span><input type="date" id="day" required></label><label class="lab"><span data-t="time">Time</span><input type="time" id="time"></label></div>
       <div id="ask" hidden></div>
-      <label class="lab"><span data-t="note">Note, if you want one</span><input type="text" id="memo" maxlength="80" autocomplete="off" placeholder="After breakfast, left arm…" data-tp="noteph"></label>
+      <label class="lab"><span data-t="note">Note, if you want one</span><input type="text" id="memo" maxlength="200" autocomplete="off" placeholder="After breakfast, left arm…" data-tp="noteph"></label>
       <div class="savebar"><button class="btn" type="submit" id="savebtn" data-t="save">Save</button></div>
     </form>
   </div>
 </div>
 
+<div id="psheet" hidden>
+  <div id="ppanel" role="dialog" aria-modal="true" aria-labelledby="ptitle">
+    <div class="top"><h2 id="ptitle" data-t="paste">Paste notes</h2><button type="button" class="x" id="pclose" aria-label="Close" style="font-size:26px;line-height:1">&#215;</button></div>
+    <div id="pin" style="display:flex;flex-direction:column;gap:16px">
+      <p style="margin:0" data-t="pastehelp">Copy everything from your notes app and paste it below. Start each day with its date, such as 8/1.</p>
+      <textarea id="ptext" data-tp="pasteph" aria-label="Notes" autocomplete="off" autocorrect="off" spellcheck="false"></textarea>
+      <div id="pmsg" role="status"></div>
+      <div class="savebar"><button type="button" class="btn" id="pread" data-t="pread">Read my notes</button></div>
+    </div>
+    <div id="pout" style="display:flex;flex-direction:column;gap:16px" hidden>
+      <div id="psum" role="status"></div>
+      <p class="muted" style="margin:0" data-t="pcheck">Tap a reading to leave it out. Please check the orange days.</p>
+      <div id="plist"></div>
+      <button type="button" class="btn ghost" id="pback" data-t="pback">Back to the text</button>
+      <div class="savebar"><button type="button" class="btn" id="psave">Save</button></div>
+    </div>
+  </div>
+</div>
 <script>
 // Everything is kept on this phone, in this browser. Nothing is sent anywhere.
 const store=(()=>{
@@ -270,7 +309,7 @@ const I18N={en:{title:'Body log',w:'Weight',bp:'Blood pressure',bs:'Blood sugar'
   del:'Delete?',delaria:'Delete ',remove:'Remove',delall:'Delete all their readings?',pickday:'Pick today or an earlier day.',bperr:'Type the upper and lower numbers, for example 117 and 77.',
   pulseerr:'Pulse should be between 20 and 250, or left empty.',werr:'Type the weight in kilograms, for example 72.4.',bserr:'Type the reading in mmol/L, for example 6.4.',tryagain:'That did not save. Try again.',other:'\u4e2d\u6587',
   time:'Time',picktime:'That time has not happened yet.',edit:'Edit',editt:'Edit reading',skip:'You can skip any of these.',
-  exp:'Export and backup',bkhelp:'Readings are kept only on this phone. A backup lets you move them to a new one.',bk:'Save a backup',rs:'Restore a backup',restored:'Backup restored.',badfile:'Those earlier readings could not be opened.',exphelp:'Every reading and answer for everyone, as a spreadsheet file (CSV).',dl:'Download spreadsheet',cp:'Copy the data',copied:'Copied. Paste it into a spreadsheet or a message.',saveddl:'File ready.',nodl:'Could not save the file. Use Copy the data.',nocp:'Could not copy here.'},
+  exp:'Export and backup',bkhelp:'Readings are kept only on this phone. A backup lets you move them to a new one.',bk:'Save a backup',paste:'Paste notes',orpaste:'Already have readings in your notes? Paste them all at once.',pastehelp:'Copy everything from your notes app and paste it below. Start each day with its date, such as 8/1.',pasteph:'8/1\n120/75/70\nblood sugar 6.4',pread:'Read my notes',pcheck:'Tap a reading to leave it out. Please check the orange days.',pback:'Back to the text',pnone:'No readings found. Start each day with its date, such as 8/1, with the numbers below it.',phave:'Already saved',pguess:'Arm guessed from the layout',porig:'Show the original note',undo:'Undo',undone:'Undone.',lefta:'left arm',righta:'right arm',rs:'Restore a backup',restored:'Backup restored.',badfile:'Those earlier readings could not be opened.',exphelp:'Every reading and answer for everyone, as a spreadsheet file (CSV).',dl:'Download spreadsheet',cp:'Copy the data',copied:'Copied. Paste it into a spreadsheet or a message.',saveddl:'File ready.',nodl:'Could not save the file. Use Copy the data.',nocp:'Could not copy here.'},
 zh:{title:'\u8eab\u9ad4\u7d00\u9304',w:'\u9ad4\u91cd',bp:'\u8840\u58d3',bs:'\u8840\u7cd6',logw:'\u8a18\u9304\u9ad4\u91cd',logbp:'\u8a18\u9304\u8840\u58d3',logbs:'\u8a18\u9304\u8840\u7cd6',
   loading:'正在載入紀錄\u2026',slowload:'仍在嘗試連接已儲存的紀錄，請檢查網絡。',stale:'現在顯示這部手機上次儲存的版本，可能不是最新。',
   unreach:'無法讀取已儲存的紀錄。請關閉再重新打開。',full:'儲存空間已滿，請刪除一些舊紀錄再試。',nosave:'未能儲存，請再試。',
@@ -282,12 +321,12 @@ zh:{title:'\u8eab\u9ad4\u7d00\u9304',w:'\u9ad4\u91cd',bp:'\u8840\u58d3',bs:'\u88
   del:'刪除？',delaria:'刪除 ',remove:'移除',delall:'刪除此人全部紀錄？',pickday:'請選今天或之前的日期。',bperr:'請輸入上壓和下壓，例如 117 和 77。',
   pulseerr:'脈搏應在 20 至 250 之間，或留空。',werr:'請輸入公斤體重，例如 72.4。',bserr:'請輸入 mmol/L 讀數，例如 6.4。',tryagain:'未能儲存，請再試。',other:'EN',
   time:'時間',picktime:'這個時間還未到。',edit:'修改',editt:'修改紀錄',skip:'以下問題都可以跳過。',
-  exp:'匯出和備份',bkhelp:'紀錄只存放在這部手機。備份後可搬到新手機。',bk:'儲存備份',rs:'還原備份',restored:'已還原備份。',badfile:'未能打開之前的紀錄。',exphelp:'所有人的全部讀數和答案，匯出為試算表檔案（CSV）。',dl:'下載試算表',cp:'複製資料',copied:'已複製，可貼到試算表或訊息。',saveddl:'檔案已準備好。',nodl:'未能儲存檔案。請用「複製資料」。',nocp:'這裡未能複製。'}};
+  exp:'匯出和備份',bkhelp:'紀錄只存放在這部手機。備份後可搬到新手機。',bk:'儲存備份',paste:'貼上筆記',orpaste:'筆記裡已有紀錄？可以一次過貼上。',pastehelp:'在筆記 App 複製全部內容，貼在下面。每天以日期開頭，例如 8/1。',pasteph:'8/1\n120/75/70\n血糖 6.4',pread:'讀取筆記',pcheck:'不要的讀數按一下取消。橙色的日子請核對。',pback:'返回修改文字',pnone:'找不到讀數。請每天以日期開頭，例如 8/1，下面寫數字。',phave:'已有紀錄',pguess:'左右手是按排版推斷的',porig:'顯示原來的筆記',undo:'撤銷',undone:'已撤銷。',lefta:'左手',righta:'右手',rs:'還原備份',restored:'已還原備份。',badfile:'未能打開之前的紀錄。',exphelp:'所有人的全部讀數和答案，匯出為試算表檔案（CSV）。',dl:'下載試算表',cp:'複製資料',copied:'已複製，可貼到試算表或訊息。',saveddl:'檔案已準備好。',nodl:'未能儲存檔案。請用「複製資料」。',nocp:'這裡未能複製。'}};
 const ZH=()=>ui.lang==='zh',tr=k=>I18N[ui.lang][k]??I18N.en[k];
 const ZDOW=['日','一','二','三','四','五','六'];
 // Optional questions. Codes are what is saved; [code, English, Chinese]. multi = several answers allowed.
 const Q={
-  when:{m:['bs'],two:1,q:['When was this?','什麼時候量度？'],o:[['fasting','Fasting','空腹'],['before_meal','Before a meal','餐前'],['after_meal_2h','About 2 hours after a meal','餐後約2小時'],['other','Another time','其他時間']]},
+  when:{m:['bs'],two:1,q:['When was this?','什麼時候量度？'],o:[['fasting','Fasting','空腹'],['before_meal','Before a meal','餐前'],['after_meal','After a meal','餐後'],['other','Another time','其他時間']]},
   meal:{m:['bs'],two:1,q:['Which meal?','哪一餐？'],o:[['breakfast','Breakfast','早餐'],['lunch','Lunch','午餐'],['dinner','Dinner','晚餐'],['snack','Snack','小食']]},
   food:{m:['bs'],multi:1,two:1,q:['What did you eat? Choose all that fit.','吃了什麼？可選多項。'],o:[['rice','Rice','飯'],['noodles','Noodles','粉麵'],['congee','Congee','粥'],['bread','Bread','麵包'],['meat_veg','Meat, vegetables','肉、菜'],['fruit','Fruit','生果'],['sweets','Sweet food','甜食'],['sweet_drink','Sweet drink','甜飲品']]},
   arm:{m:['bp'],two:1,q:['Which arm?','哪隻手？'],o:[['left','Left','左手'],['right','Right','右手']]},
@@ -420,7 +459,7 @@ function renderTiles(){
 }
 
 const mean=(l,k)=>l.reduce((n,p)=>n+p[k],0)/l.length;
-const fed=p=>p.when==='after_meal_2h'?2:p.when==='fasting'||p.when==='before_meal'?1:0;
+const fed=p=>p.when==='after_meal'?2:p.when==='fasting'||p.when==='before_meal'?1:0;
 function mark(k,x,y,c){return k===2?s('circle',{cx:x,cy:y,r:7,fill:c,stroke:'#fff','stroke-width':1.5}):k===1?s('circle',{cx:x,cy:y,r:6,fill:'#fff',stroke:c,'stroke-width':4}):s('circle',{cx:x,cy:y,r:6,fill:c,opacity:.45})}
 
 // Blood pressure: one bar per reading, day, week or month, whichever leaves room to tell bars apart.
@@ -478,7 +517,7 @@ function avgRows(title,groups,m,need){
 }
 function averages(m,pts){
   const L=ZH()?1:0,by=k=>Q[k].o.map(o=>[o[L+1],o[0]]);
-  if(m==='bs')return [...avgRows(tr('avgbs'),by('when').map(o=>[o[0],pts.filter(p=>p.when===o[1])]),m,true),...avgRows(tr('avgfood'),by('food').map(o=>[o[0],pts.filter(p=>p.when==='after_meal_2h'&&(p.food||[]).includes(o[1]))]),m,false)];
+  if(m==='bs')return [...avgRows(tr('avgbs'),by('when').map(o=>[o[0],pts.filter(p=>p.when===o[1])]),m,true),...avgRows(tr('avgfood'),by('food').map(o=>[o[0],pts.filter(p=>p.when==='after_meal'&&(p.food||[]).includes(o[1]))]),m,false)];
   if(m==='bp')return avgRows(tr('avgbp'),[['morning',0,12],['afternoon',12,18],['evening',18,24]].map(z=>[tr(z[0]),pts.filter(p=>p.t&&+p.t.slice(0,2)>=z[1]&&+p.t.slice(0,2)<z[2])]),m,true);
   return [];
 }
@@ -565,7 +604,7 @@ function render(){
   applyLang();renderNote();
   const has=ids().length>0,ready=loaded&&!failed;
   $('first').hidden=!ready||has;
-  $('exportcard').hidden=$('view').hidden=$('peoplecard').hidden=$('fab').hidden=!has;
+  $('popen').hidden=$('exportcard').hidden=$('view').hidden=$('peoplecard').hidden=$('fab').hidden=!has;
   $('savebtn').disabled=!ready;
   renderTop();
   if(has){renderView();renderPeople();if(!$('sheet').hidden)renderSheet()}else{$('histcard').hidden=$('tiles').hidden=true}
@@ -602,7 +641,7 @@ const numIn=id=>parseFloat($(id).value.replace(',','.'));
 function say(x){$('saved').textContent=x;$('panel').scrollTop=0}
 $('logform').addEventListener('submit',async e=>{
   e.preventDefault();if(busy)return;clock();
-  const m=ui.metric,id=ui.active,day=$('day').value,tm=HM.test($('time').value.slice(0,5))?$('time').value.slice(0,5):null,n=$('memo').value.trim().slice(0,80)||null;
+  const m=ui.metric,id=ui.active,day=$('day').value,tm=HM.test($('time').value.slice(0,5))?$('time').value.slice(0,5):null,n=$('memo').value.trim().slice(0,200)||null;
   if(!id||!people[id])return;
   if(!/^\d{4}-\d{2}-\d{2}$/.test(day)||day>todayIso()){say(tr('pickday'));return}
   if(tm&&day===todayIso()&&tm>nowHm()){say(tr('picktime'));return}
@@ -646,6 +685,129 @@ async function arrive(){
   history.replaceState(null,'',location.pathname)}
 // Long-press shortcuts on the home screen icon open straight on the form.
 function jump(){const k={'#log-bp':'bp','#log-sugar':'bs','#log-weight':'w'}[location.hash];if(!k)return;history.replaceState(null,'',location.pathname);if(ids().length){ui.metric=k;fitRange();render();openSheet()}}
+// Reads notes the way she writes them: a date line, then readings under it. Runs on the phone; nothing is sent.
+// Returns days: [{d, raw, items:[{who, m, a, b, c, t, when, meal, arm, n, guess}], check}]. who '我' means the person writing.
+function readNotes(text,names,today,weightOf){
+  const KIN=['老豆','老公','老婆','老媽','阿媽','阿爸','爸爸','媽媽','妹妹','姐姐','哥哥','弟弟','家姐','大佬','細佬','細妹','妹','我'];
+  const known=[...new Set([...names,...KIN])].sort((a,b)=>b.length-a.length),esc=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  const WHO='('+known.map(esc).join('|')+'|[A-Z][A-Za-z]{1,14})',NUM='(\\d{1,3}(?:\\.\\d{1,2})?)(?![\\d]|\\s*(?:碗|小|個|粒|點|杯|次|日前|分鐘))';
+  const MEAL=[[/空腹|fasting/i,'fasting',null],[/早(?:餐)?後|早飯後|after breakfast/i,'after_meal','breakfast'],[/早餐前|早飯前|before breakfast/i,'before_meal','breakfast'],[/午(?:餐|飯)後|after lunch/i,'after_meal','lunch'],[/午(?:餐|飯)前|before lunch/i,'before_meal','lunch'],[/晚(?:餐|飯)後|after dinner/i,'after_meal','dinner'],[/晚(?:餐|飯)前|before dinner/i,'before_meal','dinner'],[/[餐飯]後|after (?:a )?(?:meal|food)/i,'after_meal',null],[/[餐飯]前|before (?:a )?(?:meal|food)/i,'before_meal',null]];
+  const mealIn=x=>{const f=MEAL.find(q=>q[0].test(x));return f&&{when:f[1],meal:f[2]}};
+  const ok=(d,m)=>m>=1&&m<=12&&d>=1&&d<=[31,29,31,30,31,30,31,31,30,31,30,31][m-1];
+  const days=[];let cur=null;
+  for(const orig of text.replace(/\r/g,'').split('\n')){
+    const l=orig.normalize('NFKC').replace(/\u00a0|\t/g,' ');let x;
+    let hit=null,rest='';
+    if((x=/^\s*(20\d\d)[-\/.年](\d{1,2})[-\/.月](\d{1,2})日?(?!\d)(.*)$/.exec(l))&&ok(+x[3],+x[2]))hit={y:+x[1],m:+x[2],d:+x[3]},rest=x[4];
+    else if((x=/^\s*(\d{1,2})\s*\/\s*(\d{1,2})\s*\/\s*(20\d\d)(?!\d)(.*)$/.exec(l))&&ok(+x[1],+x[2]))hit={y:+x[3],m:+x[2],d:+x[1]},rest=x[4];
+    else if((x=/^\s*(\d{1,2})\s*月\s*(\d{1,2})\s*[日號]?(?!\d)(.*)$/.exec(l))&&ok(+x[2],+x[1]))hit={m:+x[1],d:+x[2]},rest=x[3];
+    else if((x=/^\s*(\d{1,2})\s*\/\s*(\d{1,2})(?!\s*\/|\d|\.\d)(.*)$/.exec(l))&&ok(+x[1],+x[2]))hit={m:+x[2],d:+x[1]},rest=x[3];
+    if(hit){cur={...hit,raw:[orig],lines:[rest]};days.push(cur)}
+    else if(cur){cur.raw.push(orig);cur.lines.push(l)}
+    else if(l.trim())days.lost=(days.lost||0)+(/\d/.test(l)?1:0);
+  }
+  // Years are not written: the last date is the latest one not after today, and each earlier date steps back when the calendar would jump forward.
+  const ty=+today.slice(0,4),p2=n=>String(n).padStart(2,'0');let next=null;
+  for(let i=days.length-1;i>=0;i--){const q=days[i];
+    if(!q.y){const md=p2(q.m)+'-'+p2(q.d);let y=next?+next.slice(0,4):ty;
+      if(!next){if(ty+'-'+md>today)y--}else{const gap=(Date.parse(y+'-'+md)-Date.parse(next))/864e5;if(gap>150)y--;else if(gap<-215&&(y+1)+'-'+md<=today)y++}
+      q.y=y}
+    q.date=q.y+'-'+p2(q.m)+'-'+p2(q.d);next=q.date}
+  return Object.assign(days.map(q=>readDay(q)),{lost:days.lost||0});
+
+  function readDay(q){
+    const items=[];let time=null,sugar=false,meal=null,hold=null,two=false;const left=[];
+    for(let l of q.lines){
+      const eat=(re,fn)=>{l=l.replace(re,(...a)=>{const r=fn(...a);return r===false?a[0]:' \u0001 '})};
+      eat(/(^|[^\d])([01]?\d|2[0-3]):([0-5]\d)(?!\d)/g,(z,p,h,mi)=>{time=h.padStart(2,'0')+':'+mi});
+      const here=mealIn(l);if(here)meal=here;
+      const n0=items.length;const add=o=>items.push({t:time,when:null,meal:null,arm:null,n:null,...o});
+      const sweet=(who,a)=>add({who,m:'bs',a,...(meal||{})});
+      // blood pressure, one or two to a line, with 左 / 右 written before or after
+      const trip=/(^|[^\d.])(\d{2,3})\s*[\/ ]\s*(\d{2,3})(?:\s*[\/ ]\s*(\d{2,3}))?(?![\d.])/g,found=[];let g;const src=l;
+      while((g=trip.exec(src))){let [a,b,c]=[+g[2],+g[3],g[4]?+g[4]:null];const slash=/\//.test(g[0]);
+        if(!(a>=70&&a<=260&&b>=35&&b<=160&&a>b)||(c===null&&!slash)||(c!==null&&(c<30||c>220)))continue;
+        found.push({a,b,c,at:g.index+g[1].length,end:g.index+g[0].length})}
+      if(found.length){
+        const marks=[...src.matchAll(/左|右|\bleft\b|\bright\b/gi)].map(z=>z[0]),arm=z=>/左|left/i.test(z)?'left':'right',other=z=>z==='left'?'right':'left';
+        found.forEach((f,i)=>{let s=null,guess=false;
+          if(marks[i])s=arm(marks[i]);
+          else if(marks.length&&i>0){s=other(arm(marks[i-1]||marks[0]));guess=true}
+          else if(!marks.length&&hold&&found.length===1){s=hold}
+          else if(!marks.length&&two&&found.length===2){s=i?'right':'left';guess=true}
+          else if(!marks.length&&two&&/^\s{12,}/.test(src)){s='right';guess=true}
+          add({who:'我',m:'bp',a:f.a,b:f.b,c:f.c,arm:s,guess})});
+        if(found.length===2&&marks.length)two=true;hold=null;
+        let o='',k=0;for(const f of found){o+=src.slice(k,f.at)+' \u0001 ';k=f.end}l=o+src.slice(k);
+        if(marks.length)l=l.replace(/[左右]手?|\b(?:left|right)(?: arm)?\b/gi,' ');
+      }else if((x2=/^\s*(左|右)手?\s*$/.exec(l))){hold=x2[1]==='左'?'left':'right';continue}
+      // "my husband and I the same, after lunch 6.4"
+      eat(new RegExp(WHO+'\\s*[同和跟]\\s*'+WHO+'\\s*(一樣|都係|都是)([^\\d]*)'+NUM,'g'),(z,p,r,s1,mid,n)=>{if(+n>33||+n<1)return false;sweet(p,+n);sweet(r,+n)});
+      // blood sugar, by keyword
+      const parts=l.split(/(血糖|blood sugar|glucose)/i);l=parts[0];
+      l=named(l);
+      for(let i=1;i<parts.length;i+=2){sugar=true;let seg=parts[i+1];
+        const y=new RegExp('^([^\\d]{0,10}?)'+NUM).exec(seg);
+        if(y&&+y[2]>=1&&+y[2]<=33&&!new RegExp(WHO+'\\s*$').test(y[1])){sweet('我',+y[2]);seg=' \u0001 '+y[1]+seg.slice(y[0].length)}
+        l+=' '+named(seg)}
+      // a meal word with a number, no keyword: "空腹 5.6"
+      if(here&&!items.some(z=>z.m==='bs'&&z.line===q))eat(new RegExp('(空腹|[餐飯早]後|[餐飯]前|fasting|after \\w+|before \\w+)\\s*'+NUM,'i'),(z,w,n)=>{if(+n<1||+n>33)return false;sweet('我',+n);left.push(w)});
+      // a number alone on the line is her weight
+      eat(/(^|\s)(\d{2,3}(?:\.\d{1,2})?)(?=\s|$)/g,(z,p,n)=>{if(+n<30||+n>150||/[^\s\u0001\d.,]/.test(l))return false;add({who:'我',m:'w',a:+n})});
+      left.push(l);
+      if(items.slice(n0).some(z=>z.m==='bs'))meal=null;
+      function named(v){return v.replace(new RegExp(WHO+'\\s*[::]?\\s*'+NUM+'\\.?','g'),(z,who,n)=>{const a=+n,w=weightOf(who);
+        const isW=w?Math.abs(a-w)/w<.3:!(sugar&&a<=33);
+        if(!isW&&a>=1&&a<=33)sweet(who,a);else if(a>=.5&&a<=300)add({who,m:'w',a});else return z;return ' \u0001 '})}
+    }
+    const note=left.join(' ').replace(/\u0001/g,' ').replace(/血壓|上壓|下壓|脈搏|體重|\bBP\b|blood pressure|\bpulse\b|\bweight\b|mmol\/L|mmHg|\bkg\b/gi,' ').replace(/\s+/g,' ').replace(/(^| )[,，.。、:：;；日]+(?= |$)/g,' ').replace(/\s+/g,' ').trim();
+    // The words go with her first pressure and first sugar reading of the day, or with whatever there is.
+    if(note){const mine=items.filter(z=>z.who==='我');let put=['bp','bs'].map(k=>mine.find(z=>z.m===k)).filter(Boolean);if(!put.length)put=(mine.length?mine:items).slice(0,1);for(const z of put)z.n=note.slice(0,200)}
+    return {d:q.date,raw:q.raw.join('\n').trim(),items,check:items.some(z=>z.guess)||!items.length||/(^|[^\d.])(\d{2,3}|\d+\.\d+)(?![\d.])/.test(note)};
+  }
+  var x2;
+}
+
+let plan=[],before=null;
+function me(){return ids().find(i=>people[i].name==='我')||ids()[0]||null}
+function whoId(name){return ids().find(i=>people[i].name===name)||(name==='我'?me():null)}
+function openPaste(){$('pmsg').textContent='';$('pin').hidden=false;$('pout').hidden=true;$('psheet').hidden=false;$('ppanel').scrollTop=0}
+function closePaste(){$('psheet').hidden=true}
+function readPaste(){
+  const w=n=>{const i=whoId(n),l=i&&rd[i].w[rd[i].w.length-1];return l?l.a:null};
+  const days=readNotes($('ptext').value,ids().map(i=>people[i].name),todayIso(),w),seen={};plan=[];
+  for(const q of days)for(const z of q.items){
+    const i=whoId(z.who),same=e=>e.d===q.d&&e.a===z.a&&(z.m!=='bp'||e.b===z.b)&&(z.t==null||e.t==null||e.t===z.t);
+    z.d=q.d;z.have=!!(i&&rd[i][z.m].some(same));const k=[z.who,z.m,z.d,z.t,z.a,z.b,z.c,z.arm].join();if(seen[k])z.have=true;seen[k]=1;z.on=!z.have;plan.push(z)}
+  if(!plan.length){$('pmsg').textContent=tr('pnone');return}
+  $('plist').replaceChildren(...days.filter(q=>q.raw).map(q=>h('section',{class:'pday'+(q.check?' check':'')},h('h3',{class:'num',text:long(q.d)}),
+    q.items.map(z=>{const i=whoId(z.who),nm=i?people[i].name:z.who,g=[z.t,z.arm?tr(z.arm==='left'?'lefta':'righta'):null,...tags({when:z.when,meal:z.meal}),z.have?tr('phave'):null,z.guess?tr('pguess'):null].filter(Boolean).join(ZH()?'、':', ');
+      return h('button',{type:'button',class:'pick',role:'checkbox','aria-checked':String(z.on),onclick:ev=>{z.on=!z.on;ev.currentTarget.setAttribute('aria-checked',String(z.on));count()}},
+        h('span',{},h('span',{text:nm+' '+tr(z.m)+' '}),h('b',{class:'num',text:val(z.m,z)}),h('span',{text:z.m==='bp'&&z.c?' '+tr('pulseval')+z.c:' '+M[z.m].unit}),g?h('small',{text:g}):null))}),
+    q.items.find(z=>z.n)?h('div',{class:'small',text:q.items.find(z=>z.n).n}):null,
+    h('details',{},h('summary',{text:tr('porig')}),h('pre',{text:q.raw})))));
+  $('pin').hidden=true;$('pout').hidden=false;$('ppanel').scrollTop=0;count()}
+function count(){const n=plan.filter(z=>z.on).length,o=plan.filter(z=>z.have).length;
+  $('psum').textContent=ZH()?'找到 '+plan.length+' 筆讀數'+(o?'，其中 '+o+' 筆已有':'')+'。':'Found '+plan.length+(plan.length===1?' reading':' readings')+(o?', '+o+' already saved':'')+'.';
+  $('psave').textContent=ZH()?'儲存 '+n+' 筆':'Save '+n;$('psave').disabled=!n}
+function savePaste(){
+  const add=plan.filter(z=>z.on);if(!add.length)return;before=JSON.stringify(store.read());const d=JSON.parse(before),newId2=()=>newId().slice(1),map={};
+  add.forEach((z,k)=>{
+    let i=map[z.who]||whoId(z.who);
+    if(!i){i='p'+newId2();const used=new Set(Object.values(d.people).map(p=>p.color|0));let c=0;while(used.has(c)&&c<PAL.length-1)c++;
+      d.people[i]={name:z.who,color:c,created:z.who==='我'?1:Date.now()+k,w:{},bp:{},bs:{}}}
+    map[z.who]=i;const key=i+'_'+z.d.slice(0,7),rec={m:z.m,d:z.d,t:z.t||null,a:z.a,n:z.n||null,at:Date.now()+k};
+    if(z.m==='bp'){rec.b=z.b;rec.c=z.c||null;rec.arm=z.arm||null}if(z.m==='bs'){rec.when=z.when||null;rec.meal=z.meal||null}
+    d.log[key]=d.log[key]||{who:i,month:z.d.slice(0,7),r:{}};d.log[key].r[newId()]=rec});
+  try{store.save(d)}catch(e){fail(e);closePaste();return}
+  store.fireAll();$('ptext').value='';plan=[];closePaste();fitRange();render();
+  $('undomsg').textContent=ZH()?'已加入 '+add.length+' 筆紀錄。':'Added '+add.length+(add.length===1?' reading.':' readings.');$('undob').hidden=false;$('undo').hidden=false;scrollTo(0,0)}
+for(const i of ['popen','popen1'])$(i).addEventListener('click',openPaste);
+$('pclose').addEventListener('click',closePaste);$('pread').addEventListener('click',readPaste);$('psave').addEventListener('click',savePaste);
+$('pback').addEventListener('click',()=>{$('pin').hidden=false;$('pout').hidden=true});
+$('undob').addEventListener('click',()=>{if(!before)return;store.save(JSON.parse(before));before=null;store.fireAll();$('undomsg').textContent=tr('undone');$('undob').hidden=true});
+// Undo is only offered until something else is saved, so it can never take a newer reading with it.
+$('fab').addEventListener('click',()=>{before=null;$('undo').hidden=true});$('history').addEventListener('click',()=>{before=null;$('undo').hidden=true});
 $('bk').addEventListener('click',()=>{dls.save({filename:'body-log-backup-'+todayIso()+'.json',data:JSON.stringify(store.read())});$('expnote').textContent=tr('saveddl')});
 $('rs').addEventListener('click',()=>$('rsf').click());
 $('rsf').addEventListener('change',async()=>{const f=$('rsf').files[0];$('rsf').value='';if(!f)return;try{mergeIn(JSON.parse(await f.text()));store.fireAll();$('expnote').textContent=tr('restored')}catch(e){$('expnote').textContent=tr('badfile')}});
@@ -668,7 +830,7 @@ let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(ids
 addEventListener('claude:export',e=>e.detail.setRows('#history',exportRows));
 
 const DAY=/^\d{4}-\d{2}-\d{2}$/,isN=v=>typeof v==='number'&&isFinite(v);
-function extra(v){const o={t:typeof v.t==='string'&&HM.test(v.t)?v.t:null};
+function extra(v){if(v.when==='after_meal_2h')v=Object.assign({},v,{when:'after_meal'});const o={t:typeof v.t==='string'&&HM.test(v.t)?v.t:null};
   for(const k in Q){const ok=c=>Q[k].o.some(x=>x[0]===c);if(Q[k].multi){const l=Array.isArray(v[k])?v[k].filter(ok):[];if(l.length)o[k]=l}else if(ok(v[k]))o[k]=v[k]}return o}
 function cleanLog(o){const r={};if(o&&typeof o==='object')for(const id in o){const v=o[id];
   if(!v||typeof v!=='object'||!Object.hasOwn(M,v.m)||typeof v.d!=='string'||!DAY.test(v.d)||!isN(v.a)||(v.m==='bp'&&!isN(v.b)))continue;
