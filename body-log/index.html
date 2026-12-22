@@ -77,15 +77,21 @@ input::placeholder{color:#6b7370;font-weight:400;opacity:1}
 .btn:disabled{background:#5d6664;cursor:default}
 .btn.ghost{background:#fff;color:var(--act);border:2px solid var(--act)}
 </style>
-<section class="card" id="first" hidden>
-  <h2 data-t="whofirst">Who is being tracked?</h2>
-  <form class="row" id="firstform">
-    <input type="text" id="firstname" maxlength="24" placeholder="Name" data-tp="name" autocomplete="off" aria-label="Name of the first person">
-    <button class="btn" type="submit" data-t="add">Add</button>
-  </form>
-  <p class="muted" style="margin:0" data-t="orpaste">Already have readings in your notes? Paste them all at once.</p>
-  <button type="button" class="btn ghost" id="popen1" data-t="paste">Paste notes</button>
-</section>
+<div id="first" hidden>
+  <section class="card">
+    <h2 data-t="firstpaste">Paste your old notes</h2>
+    <p style="margin:0" data-t="pastehelp">Copy everything from your notes app and paste it below. Start each day with its date, such as 8/1.</p>
+    <textarea id="ptext1" data-tp="pasteph" aria-label="Notes" autocomplete="off" autocorrect="off" spellcheck="false"></textarea>
+    <button type="button" class="btn" id="pread1" data-t="pread">Read my notes</button>
+  </section>
+  <section class="card">
+    <h2 data-t="firstone">Or log one at a time</h2>
+    <form class="row" id="firstform">
+      <input type="text" id="firstname" maxlength="24" placeholder="Name" data-tp="yourname" autocomplete="off" aria-label="Your name">
+      <button class="btn ghost" type="submit" data-t="begin">Start</button>
+    </form>
+  </section>
+</div>
 
 <style>
 #tiles{background:var(--card);border-radius:20px;padding:4px 16px}
@@ -218,7 +224,9 @@ body:has(#fab:not([hidden]))::after{content:"";position:fixed;left:0;right:0;bot
 .dt{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:12px}
 .dt input{padding:10px 8px;font-size:18px}
 #saved:empty{display:none}
-#ptext{font:inherit;font-size:20px;line-height:1.5;width:100%;min-height:300px;padding:14px;border-radius:16px;border:2px solid var(--line);background:#fff;color:inherit;resize:vertical}
+#first{display:flex;flex-direction:column;gap:14px}
+#ptext1{min-height:190px!important}
+#ptext,#ptext1{font:inherit;font-size:20px;line-height:1.5;width:100%;min-height:300px;padding:14px;border-radius:16px;border:2px solid var(--line);background:#fff;color:inherit;resize:vertical}
 #plist{display:flex;flex-direction:column;gap:14px}
 .pday{border:2px solid var(--edge);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
 .pday.check{border-color:#b85c00;background:#fff6e8}
@@ -309,7 +317,7 @@ const I18N={en:{title:'Body log',w:'Weight',bp:'Blood pressure',bs:'Blood sugar'
   del:'Delete?',delaria:'Delete ',remove:'Remove',delall:'Delete all their readings?',pickday:'Pick today or an earlier day.',bperr:'Type the upper and lower numbers, for example 117 and 77.',
   pulseerr:'Pulse should be between 20 and 250, or left empty.',werr:'Type the weight in kilograms, for example 72.4.',bserr:'Type the reading in mmol/L, for example 6.4.',tryagain:'That did not save. Try again.',other:'\u4e2d\u6587',
   time:'Time',picktime:'That time has not happened yet.',edit:'Edit',editt:'Edit reading',skip:'You can skip any of these.',
-  exp:'Export and backup',bkhelp:'Readings are kept only on this phone. A backup lets you move them to a new one.',bk:'Save a backup',paste:'Paste notes',orpaste:'Already have readings in your notes? Paste them all at once.',pastehelp:'Copy everything from your notes app and paste it below. Start each day with its date, such as 8/1.',pasteph:'8/1\n120/75/70\nblood sugar 6.4',pread:'Read my notes',pcheck:'Tap a reading to leave it out. Please check the orange days.',pback:'Back to the text',pnone:'No readings found. Start each day with its date, such as 8/1, with the numbers below it.',phave:'Already saved',pguess:'Arm guessed from the layout',porig:'Show the original note',undo:'Undo',undone:'Undone.',lefta:'left arm',righta:'right arm',rs:'Restore a backup',restored:'Backup restored.',badfile:'Those earlier readings could not be opened.',exphelp:'Every reading and answer for everyone, as a spreadsheet file (CSV).',dl:'Download spreadsheet',cp:'Copy the data',copied:'Copied. Paste it into a spreadsheet or a message.',saveddl:'File ready.',nodl:'Could not save the file. Use Copy the data.',nocp:'Could not copy here.'},
+  exp:'Export and backup',bkhelp:'Readings are kept only on this phone. A backup lets you move them to a new one.',bk:'Save a backup',paste:'Paste notes',firstpaste:'Paste your old notes',firstone:'Or log one at a time',yourname:'Your name',begin:'Start',pastehelp:'Copy everything from your notes app and paste it below. Start each day with its date, such as 8/1.',pasteph:'8/1\n120/75/70\nblood sugar 6.4',pread:'Read my notes',pcheck:'Tap a reading to leave it out. Please check the orange days.',pback:'Back to the text',pnone:'No readings found. Start each day with its date, such as 8/1, with the numbers below it.',phave:'Already saved',pguess:'Arm guessed from the layout',porig:'Show the original note',undo:'Undo',undone:'Undone.',lefta:'left arm',righta:'right arm',rs:'Restore a backup',restored:'Backup restored.',badfile:'Those earlier readings could not be opened.',exphelp:'Every reading and answer for everyone, as a spreadsheet file (CSV).',dl:'Download spreadsheet',cp:'Copy the data',copied:'Copied. Paste it into a spreadsheet or a message.',saveddl:'File ready.',nodl:'Could not save the file. Use Copy the data.',nocp:'Could not copy here.'},
 zh:{title:'\u8eab\u9ad4\u7d00\u9304',w:'\u9ad4\u91cd',bp:'\u8840\u58d3',bs:'\u8840\u7cd6',logw:'\u8a18\u9304\u9ad4\u91cd',logbp:'\u8a18\u9304\u8840\u58d3',logbs:'\u8a18\u9304\u8840\u7cd6',
   loading:'正在載入紀錄\u2026',slowload:'仍在嘗試連接已儲存的紀錄，請檢查網絡。',stale:'現在顯示這部手機上次儲存的版本，可能不是最新。',
   unreach:'無法讀取已儲存的紀錄。請關閉再重新打開。',full:'儲存空間已滿，請刪除一些舊紀錄再試。',nosave:'未能儲存，請再試。',
@@ -321,7 +329,7 @@ zh:{title:'\u8eab\u9ad4\u7d00\u9304',w:'\u9ad4\u91cd',bp:'\u8840\u58d3',bs:'\u88
   del:'刪除？',delaria:'刪除 ',remove:'移除',delall:'刪除此人全部紀錄？',pickday:'請選今天或之前的日期。',bperr:'請輸入上壓和下壓，例如 117 和 77。',
   pulseerr:'脈搏應在 20 至 250 之間，或留空。',werr:'請輸入公斤體重，例如 72.4。',bserr:'請輸入 mmol/L 讀數，例如 6.4。',tryagain:'未能儲存，請再試。',other:'EN',
   time:'時間',picktime:'這個時間還未到。',edit:'修改',editt:'修改紀錄',skip:'以下問題都可以跳過。',
-  exp:'匯出和備份',bkhelp:'紀錄只存放在這部手機。備份後可搬到新手機。',bk:'儲存備份',paste:'貼上筆記',orpaste:'筆記裡已有紀錄？可以一次過貼上。',pastehelp:'在筆記 App 複製全部內容，貼在下面。每天以日期開頭，例如 8/1。',pasteph:'8/1\n120/75/70\n血糖 6.4',pread:'讀取筆記',pcheck:'不要的讀數按一下取消。橙色的日子請核對。',pback:'返回修改文字',pnone:'找不到讀數。請每天以日期開頭，例如 8/1，下面寫數字。',phave:'已有紀錄',pguess:'左右手是按排版推斷的',porig:'顯示原來的筆記',undo:'撤銷',undone:'已撤銷。',lefta:'左手',righta:'右手',rs:'還原備份',restored:'已還原備份。',badfile:'未能打開之前的紀錄。',exphelp:'所有人的全部讀數和答案，匯出為試算表檔案（CSV）。',dl:'下載試算表',cp:'複製資料',copied:'已複製，可貼到試算表或訊息。',saveddl:'檔案已準備好。',nodl:'未能儲存檔案。請用「複製資料」。',nocp:'這裡未能複製。'}};
+  exp:'匯出和備份',bkhelp:'紀錄只存放在這部手機。備份後可搬到新手機。',bk:'儲存備份',paste:'貼上筆記',firstpaste:'貼上舊筆記',firstone:'或者逐次記錄',yourname:'你的名字',begin:'開始',pastehelp:'在筆記 App 複製全部內容，貼在下面。每天以日期開頭，例如 8/1。',pasteph:'8/1\n120/75/70\n血糖 6.4',pread:'讀取筆記',pcheck:'不要的讀數按一下取消。橙色的日子請核對。',pback:'返回修改文字',pnone:'找不到讀數。請每天以日期開頭，例如 8/1，下面寫數字。',phave:'已有紀錄',pguess:'左右手是按排版推斷的',porig:'顯示原來的筆記',undo:'撤銷',undone:'已撤銷。',lefta:'左手',righta:'右手',rs:'還原備份',restored:'已還原備份。',badfile:'未能打開之前的紀錄。',exphelp:'所有人的全部讀數和答案，匯出為試算表檔案（CSV）。',dl:'下載試算表',cp:'複製資料',copied:'已複製，可貼到試算表或訊息。',saveddl:'檔案已準備好。',nodl:'未能儲存檔案。請用「複製資料」。',nocp:'這裡未能複製。'}};
 const ZH=()=>ui.lang==='zh',tr=k=>I18N[ui.lang][k]??I18N.en[k];
 const ZDOW=['日','一','二','三','四','五','六'];
 // Optional questions. Codes are what is saved; [code, English, Chinese]. multi = several answers allowed.
@@ -603,11 +611,12 @@ function renderView(){renderTop();renderTiles();renderChart();renderHistory()}
 function render(){
   applyLang();renderNote();
   const has=ids().length>0,ready=loaded&&!failed;
-  $('first').hidden=!ready||has;
-  $('popen').hidden=$('exportcard').hidden=$('view').hidden=$('peoplecard').hidden=$('fab').hidden=!has;
+  const none=!ids().some(i=>Object.keys(M).some(m=>rd[i][m].length));$('first').hidden=!ready||!none;$('firstform').parentNode.hidden=has;$('metric').hidden=none;
+  $('popen').hidden=$('view').hidden=none||!has;
+  $('exportcard').hidden=$('peoplecard').hidden=$('fab').hidden=!has;
   $('savebtn').disabled=!ready;
   renderTop();
-  if(has){renderView();renderPeople();if(!$('sheet').hidden)renderSheet()}else{$('histcard').hidden=$('tiles').hidden=true}
+  if(none)$('histcard').hidden=true;if(has){renderView();renderPeople();if(none)$('histcard').hidden=true;if(!$('sheet').hidden)renderSheet()}else{$('histcard').hidden=$('tiles').hidden=true}
 }
 
 // Day and time follow the clock until someone changes them.
@@ -635,7 +644,7 @@ $('metric').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 $('range').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ui.range=+b.dataset.r;keepUi();renderView()});
 $('together').addEventListener('click',()=>{ui.all=!ui.all;keepUi();renderView()});
 $('more').addEventListener('click',()=>{shown+=60;renderHistory()});
-$('firstform').addEventListener('submit',e=>{e.preventDefault();const v=$('firstname').value;$('firstname').value='';addPerson(v)});
+$('firstform').addEventListener('submit',e=>{e.preventDefault();const v=$('firstname').value;$('firstname').value='';addPerson(v).then(()=>{if(ids().length)openSheet()})});
 $('addform').addEventListener('submit',e=>{e.preventDefault();const v=$('newname').value;$('newname').value='';addPerson(v)});
 const numIn=id=>parseFloat($(id).value.replace(',','.'));
 function say(x){$('saved').textContent=x;$('panel').scrollTop=0}
@@ -800,9 +809,10 @@ function savePaste(){
     if(z.m==='bp'){rec.b=z.b;rec.c=z.c||null;rec.arm=z.arm||null}if(z.m==='bs'){rec.when=z.when||null;rec.meal=z.meal||null}
     d.log[key]=d.log[key]||{who:i,month:z.d.slice(0,7),r:{}};d.log[key].r[newId()]=rec});
   try{store.save(d)}catch(e){fail(e);closePaste();return}
-  store.fireAll();$('ptext').value='';plan=[];closePaste();fitRange();render();
+  store.fireAll();$('ptext').value=$('ptext1').value='';plan=[];closePaste();fitRange();render();
   $('undomsg').textContent=ZH()?'已加入 '+add.length+' 筆紀錄。':'Added '+add.length+(add.length===1?' reading.':' readings.');$('undob').hidden=false;$('undo').hidden=false;scrollTo(0,0)}
-for(const i of ['popen','popen1'])$(i).addEventListener('click',openPaste);
+$('popen').addEventListener('click',openPaste);
+$('pread1').addEventListener('click',()=>{$('ptext').value=$('ptext1').value;openPaste();readPaste()});
 $('pclose').addEventListener('click',closePaste);$('pread').addEventListener('click',readPaste);$('psave').addEventListener('click',savePaste);
 $('pback').addEventListener('click',()=>{$('pin').hidden=false;$('pout').hidden=true});
 $('undob').addEventListener('click',()=>{if(!before)return;store.save(JSON.parse(before));before=null;store.fireAll();$('undomsg').textContent=tr('undone');$('undob').hidden=true});
